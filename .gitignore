@@ -25,3 +25,9 @@ Thumbs.db
 # Optional working files for unprocessed source assets
 /assets/raw/
 *.blend[0-9]*
+
+# Source art and uncompressed video masters
+/assets/**/*.psb
+/assets/**/*.psd
+/assets/**/*.mov
+/assets/**/*.avi
