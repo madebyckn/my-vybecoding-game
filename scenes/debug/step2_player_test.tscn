@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/core/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_prompt_hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/interaction/test_interactable_prop.gd" id="3_prop"]
+
+[sub_resource type="Environment" id="Dusk"]
+background_mode = 1
+background_color = Color(0.08, 0.11, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.55, 0.72, 1)
+ambient_light_energy = 0.32
+fog_enabled = true
+fog_light_color = Color(0.27, 0.35, 0.46, 1)
+fog_light_energy = 0.28
+fog_density = 0.025
+
+[sub_resource type="StandardMaterial3D" id="Slate"]
+albedo_color = Color(0.21,0.24,0.26,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Plaster"]
+albedo_color = Color(0.32,0.36,0.38,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Charcoal"]
+albedo_color = Color(0.15,0.16,0.18,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+albedo_color = Color(0.43,0.28,0.17,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Switch"]
+albedo_color = Color(0.72,0.33,0.12,1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Clue"]
+albedo_color = Color(0.39,0.61,0.57,1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="Cube"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="Hit"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Step2PlayerTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Dusk")
+
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0,-0.1,0)
+size = Vector3(8,0.2,8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Slate")
+
+[node name="Ceiling" type="CSGBox3D" parent="."]
+position = Vector3(0,4.1,0)
+size = Vector3(8,0.2,8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Charcoal")
+
+[node name="West" type="CSGBox3D" parent="."]
+position = Vector3(-4.1,2,0)
+size = Vector3(0.2,4,8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Plaster")
+
+[node name="North" type="CSGBox3D" parent="."]
+position = Vector3(0,2,-4.1)
+size = Vector3(8.4,4,0.2)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Plaster")
+
+[node name="LeftFoot" type="CSGBox3D" parent="."]
+position = Vector3(-1.1,0.05,0)
+size = Vector3(0.86,0.1,0.86)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="LeftColumn" type="CSGBox3D" parent="."]
+position = Vector3(-1.1,0.55,0)
+size = Vector3(0.59,0.9,0.59)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Charcoal")
+
+[node name="LeftCap" type="CSGBox3D" parent="."]
+position = Vector3(-1.1,1.05,0)
+size = Vector3(0.8,0.1,0.8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="East" type="CSGBox3D" parent="."]
+position = Vector3(4.1,2,0)
+size = Vector3(0.2,4,8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Plaster")
+
+[node name="South" type="CSGBox3D" parent="."]
+position = Vector3(0,2,4.1)
+size = Vector3(8.4,4,0.2)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Plaster")
+
+[node name="RightFoot" type="CSGBox3D" parent="."]
+position = Vector3(1.1,0.05,0)
+size = Vector3(0.86,0.1,0.86)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="RightColumn" type="CSGBox3D" parent="."]
+position = Vector3(1.1,0.55,0)
+size = Vector3(0.59,0.9,0.59)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Charcoal")
+
+[node name="RightCap" type="CSGBox3D" parent="."]
+position = Vector3(1.1,1.05,0)
+size = Vector3(0.8,0.1,0.8)
+use_collision = true
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="Pendant" type="CSGBox3D" parent="."]
+position = Vector3(0,3.82,0)
+size = Vector3(0.54,0.36,0.54)
+use_collision = false
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="Sconce" type="CSGBox3D" parent="."]
+position = Vector3(-1.1,1.96,-3.92)
+size = Vector3(0.42,0.68,0.14)
+use_collision = false
+metadata/psx_disable = true
+material = SubResource("Bronze")
+
+[node name="Overhead" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.48, 0)
+light_color = Color(1, 0.64, 0.34, 1)
+light_energy = 1.4
+omni_range = 5.8
+shadow_enabled = true
+
+[node name="WallLamp" type="OmniLight3D" parent="."]
+visible = false
+position = Vector3(-1.1, 1.96, -3.55)
+light_color = Color(1, 0.53, 0.21, 1)
+light_energy = 4.0
+omni_range = 4.6
+shadow_enabled = true
+
+[node name="TestSwitchCube" type="StaticBody3D" parent="." node_paths=PackedStringArray("light")]
+position = Vector3(-1.1, 1.35, 0)
+collision_layer = 2
+script = ExtResource("3_prop")
+target_id = "test_switch"
+light = NodePath("../WallLamp")
+
+[node name="Mesh" type="MeshInstance3D" parent="TestSwitchCube"]
+mesh = SubResource("Cube")
+surface_material_override/0 = SubResource("Switch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestSwitchCube"]
+shape = SubResource("Hit")
+
+[node name="TestClueCube" type="StaticBody3D" parent="."]
+position = Vector3(1.1, 1.35, 0)
+collision_layer = 2
+script = ExtResource("3_prop")
+target_id = "test_clue"
+mode = 1
+prompt_text = "[E] Inspect"
+supports_focus = true
+focus_prompt_text = "[Hold RMB] Focus"
+clue_id = "test_clue_01"
+
+[node name="Mesh" type="MeshInstance3D" parent="TestClueCube"]
+mesh = SubResource("Cube")
+surface_material_override/0 = SubResource("Clue")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestClueCube"]
+shape = SubResource("Hit")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.05, 2.9)
+
+[node name="DebugPromptHUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_hud")]
+player = NodePath("../Player")
