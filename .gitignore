@@ -1,0 +1,27 @@
+# Godot 4 generated data and local credentials
+.godot/
+*.translation
+export_credentials.cfg
+.android/
+
+# Export destinations
+/build/
+/builds/
+/export/
+/exports/
+*.pck
+
+# Temporary files and editor state
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+
+# Optional working files for unprocessed source assets
+/assets/raw/
+*.blend[0-9]*
