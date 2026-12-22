@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/interactable_3d.gd" id="phone"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/10_ad8447.tres" id="m10"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/11_232326.tres" id="m11"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/16_171921.tres" id="m16"]
+
+[sub_resource type="BoxShape3D" id="R0"]
+size = Vector3(0.45, 0.31, 0.34)
+
+[sub_resource type="BoxMesh" id="R1"]
+material = ExtResource("m11")
+size = Vector3(0.42, 0.13, 0.32)
+
+[sub_resource type="CylinderMesh" id="R2"]
+material = ExtResource("m10")
+top_radius = 0.119
+bottom_radius = 0.119
+height = 0.021
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R3"]
+material = ExtResource("m16")
+top_radius = 0.062
+bottom_radius = 0.062
+height = 0.021
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R4"]
+material = ExtResource("m11")
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.016
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R5"]
+material = ExtResource("m11")
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.39
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R6"]
+material = ExtResource("m11")
+top_radius = 0.05
+bottom_radius = 0.077
+height = 0.15
+radial_segments = 12
+rings = 1
+
+[node name="Telephone" type="StaticBody3D"]
+script = ExtResource("phone")
+target_id = "rotary_phone"
+prompt_text = "[E] Telephone — the line is silent."
+
+[node name="Collision1" parent="." type="CollisionShape3D"]
+position = Vector3(0, 0.155, 0)
+shape = SubResource("R0")
+
+[node name="Detail2" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.064, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Turned3" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.144, 0.032)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Turned4" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.16, 0.032)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R3")
+
+[node name="Turned5" parent="." type="MeshInstance3D"]
+position = Vector3(0.092, 0.16, 0.032)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned6" parent="." type="MeshInstance3D"]
+position = Vector3(0.07695, 0.16, 0.08242)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned7" parent="." type="MeshInstance3D"]
+position = Vector3(0.03674, 0.16, 0.11635)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned8" parent="." type="MeshInstance3D"]
+position = Vector3(-0.01549, 0.16, 0.12269)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned9" parent="." type="MeshInstance3D"]
+position = Vector3(-0.06266, 0.16, 0.09937)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned10" parent="." type="MeshInstance3D"]
+position = Vector3(-0.08933, 0.16, 0.05401)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned11" parent="." type="MeshInstance3D"]
+position = Vector3(-0.08678, 0.16, 0.00146)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned12" parent="." type="MeshInstance3D"]
+position = Vector3(-0.05585, 0.16, -0.04111)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned13" parent="." type="MeshInstance3D"]
+position = Vector3(-0.00665, 0.16, -0.05976)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned14" parent="." type="MeshInstance3D"]
+position = Vector3(0.04472, 0.16, -0.0484)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Turned15" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.275, -0.105)
+rotation = Vector3(0, 0, 1.5708)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Turned16" parent="." type="MeshInstance3D"]
+position = Vector3(-0.17, 0.222, -0.105)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R6")
+
+[node name="Turned17" parent="." type="MeshInstance3D"]
+position = Vector3(0.17, 0.222, -0.105)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R6")

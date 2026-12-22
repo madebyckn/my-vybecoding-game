@@ -1,0 +1,4660 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/apartment/window_exterior.tscn" id="Exterior"]
+[ext_resource type="Shader" path="res://shaders/rain_window.gdshader" id="rain"]
+[ext_resource type="Script" path="res://scripts/interaction/door_3d.gd" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_desk.tscn" id="Desk580"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_rotary_phone.tscn" id="RotaryPhone581"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_armchair.tscn" id="Armchair582"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_armchair.tscn" id="Armchair583"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_rug.tscn" id="Rug584"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_bookshelf.tscn" id="Bookshelf585"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_tiled_stove.tscn" id="TiledStove586"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_framed_painting.tscn" id="FramedPainting587"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_couch.tscn" id="Couch588"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_armchair.tscn" id="Armchair589"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_tiled_stove.tscn" id="TiledStove590"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_bookshelf.tscn" id="Bookshelf591"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_grandfather_clock.tscn" id="GrandfatherClock592"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_rug.tscn" id="Rug593"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_framed_painting.tscn" id="FramedPainting594"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_framed_painting.tscn" id="FramedPainting595"]
+[ext_resource type="PackedScene" path="res://scenes/apartment/props/prop_grandfather_clock.tscn" id="GrandfatherClock596"]
+[ext_resource type="PackedScene" path="res://scenes/core/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_prompt_hud.tscn" id="hud"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/00_parquet_herringbone.tres" id="m0"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/01_wallpaper_spb_green.tres" id="m1"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/02_wallpaper_corridor.tres" id="m2"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/03_plaster_worn.tres" id="m3"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/04_tile_bathroom.tres" id="m4"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/05_wood_dark_walnut.tres" id="m5"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/06_stove_tiles_white.tres" id="m6"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/09_32221b.tres" id="m9"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/10_ad8447.tres" id="m10"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/11_232326.tres" id="m11"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/12_67332c.tres" id="m12"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/14_ddcba4.tres" id="m14"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/16_171921.tres" id="m16"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/20_25313e.tres" id="m20"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/25_ffbd65.tres" id="m25"]
+
+[sub_resource type="Environment" id="R0"]
+background_mode = 1
+background_color = Color(0.078, 0.113, 0.174, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.59, 0.69, 0.88, 1)
+ambient_light_energy = 0.39
+fog_enabled = true
+fog_light_color = Color(0.36, 0.47, 0.61, 1)
+fog_light_energy = 0.43
+fog_density = 0.024
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="R1"]
+material = ExtResource("m5")
+size = Vector3(6.0, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R2"]
+material = ExtResource("m9")
+size = Vector3(6.0, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R3"]
+material = ExtResource("m5")
+size = Vector3(6.0, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R4"]
+material = ExtResource("m10")
+size = Vector3(6.0, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R5"]
+material = ExtResource("m14")
+size = Vector3(6.0, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R6"]
+material = ExtResource("m3")
+size = Vector3(6.0, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R7"]
+material = ExtResource("m9")
+size = Vector3(0.047, 0.8, 0.206)
+
+[sub_resource type="BoxMesh" id="R8"]
+material = ExtResource("m5")
+size = Vector3(2.4, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R9"]
+material = ExtResource("m9")
+size = Vector3(2.4, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R10"]
+material = ExtResource("m5")
+size = Vector3(2.4, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R11"]
+material = ExtResource("m10")
+size = Vector3(2.4, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R12"]
+material = ExtResource("m14")
+size = Vector3(2.4, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R13"]
+material = ExtResource("m3")
+size = Vector3(2.4, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R14"]
+material = ExtResource("m5")
+size = Vector3(3.2, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R15"]
+material = ExtResource("m9")
+size = Vector3(3.2, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R16"]
+material = ExtResource("m5")
+size = Vector3(3.2, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R17"]
+material = ExtResource("m10")
+size = Vector3(3.2, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R18"]
+material = ExtResource("m14")
+size = Vector3(3.2, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R19"]
+material = ExtResource("m3")
+size = Vector3(3.2, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R20"]
+material = ExtResource("m5")
+size = Vector3(1.05, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R21"]
+material = ExtResource("m9")
+size = Vector3(1.05, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R22"]
+material = ExtResource("m5")
+size = Vector3(1.05, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R23"]
+material = ExtResource("m10")
+size = Vector3(1.05, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R24"]
+material = ExtResource("m14")
+size = Vector3(1.05, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R25"]
+material = ExtResource("m3")
+size = Vector3(1.05, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R26"]
+material = ExtResource("m5")
+size = Vector3(0.95, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R27"]
+material = ExtResource("m9")
+size = Vector3(0.95, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R28"]
+material = ExtResource("m5")
+size = Vector3(0.95, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R29"]
+material = ExtResource("m10")
+size = Vector3(0.95, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R30"]
+material = ExtResource("m14")
+size = Vector3(0.95, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R31"]
+material = ExtResource("m3")
+size = Vector3(0.95, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R32"]
+material = ExtResource("m5")
+size = Vector3(1.9, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R33"]
+material = ExtResource("m9")
+size = Vector3(1.9, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R34"]
+material = ExtResource("m5")
+size = Vector3(1.9, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R35"]
+material = ExtResource("m10")
+size = Vector3(1.9, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R36"]
+material = ExtResource("m14")
+size = Vector3(1.9, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R37"]
+material = ExtResource("m3")
+size = Vector3(1.9, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R38"]
+material = ExtResource("m5")
+size = Vector3(2.9, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R39"]
+material = ExtResource("m9")
+size = Vector3(2.9, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R40"]
+material = ExtResource("m5")
+size = Vector3(2.9, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R41"]
+material = ExtResource("m10")
+size = Vector3(2.9, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R42"]
+material = ExtResource("m14")
+size = Vector3(2.9, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R43"]
+material = ExtResource("m3")
+size = Vector3(2.9, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R44"]
+material = ExtResource("m5")
+size = Vector3(2.8, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R45"]
+material = ExtResource("m9")
+size = Vector3(2.8, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R46"]
+material = ExtResource("m5")
+size = Vector3(2.8, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R47"]
+material = ExtResource("m10")
+size = Vector3(2.8, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R48"]
+material = ExtResource("m14")
+size = Vector3(2.8, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R49"]
+material = ExtResource("m3")
+size = Vector3(2.8, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R50"]
+material = ExtResource("m5")
+size = Vector3(2.0, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R51"]
+material = ExtResource("m9")
+size = Vector3(2.0, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R52"]
+material = ExtResource("m5")
+size = Vector3(2.0, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R53"]
+material = ExtResource("m10")
+size = Vector3(2.0, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R54"]
+material = ExtResource("m14")
+size = Vector3(2.0, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R55"]
+material = ExtResource("m3")
+size = Vector3(2.0, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R56"]
+material = ExtResource("m5")
+size = Vector3(2.5, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R57"]
+material = ExtResource("m9")
+size = Vector3(2.5, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R58"]
+material = ExtResource("m5")
+size = Vector3(2.5, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R59"]
+material = ExtResource("m10")
+size = Vector3(2.5, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R60"]
+material = ExtResource("m14")
+size = Vector3(2.5, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R61"]
+material = ExtResource("m3")
+size = Vector3(2.5, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R62"]
+material = ExtResource("m5")
+size = Vector3(1.7, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R63"]
+material = ExtResource("m9")
+size = Vector3(1.7, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R64"]
+material = ExtResource("m5")
+size = Vector3(1.7, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R65"]
+material = ExtResource("m10")
+size = Vector3(1.7, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R66"]
+material = ExtResource("m14")
+size = Vector3(1.7, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R67"]
+material = ExtResource("m3")
+size = Vector3(1.7, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R68"]
+material = ExtResource("m5")
+size = Vector3(0.9, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R69"]
+material = ExtResource("m9")
+size = Vector3(0.9, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R70"]
+material = ExtResource("m5")
+size = Vector3(0.9, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R71"]
+material = ExtResource("m10")
+size = Vector3(0.9, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R72"]
+material = ExtResource("m14")
+size = Vector3(0.9, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R73"]
+material = ExtResource("m3")
+size = Vector3(0.9, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R74"]
+material = ExtResource("m5")
+size = Vector3(0.7, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R75"]
+material = ExtResource("m9")
+size = Vector3(0.7, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R76"]
+material = ExtResource("m5")
+size = Vector3(0.7, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R77"]
+material = ExtResource("m10")
+size = Vector3(0.7, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R78"]
+material = ExtResource("m14")
+size = Vector3(0.7, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R79"]
+material = ExtResource("m3")
+size = Vector3(0.7, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R80"]
+material = ExtResource("m5")
+size = Vector3(1.15, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R81"]
+material = ExtResource("m9")
+size = Vector3(1.15, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R82"]
+material = ExtResource("m5")
+size = Vector3(1.15, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R83"]
+material = ExtResource("m10")
+size = Vector3(1.15, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R84"]
+material = ExtResource("m14")
+size = Vector3(1.15, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R85"]
+material = ExtResource("m3")
+size = Vector3(1.15, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R86"]
+material = ExtResource("m5")
+size = Vector3(1, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R87"]
+material = ExtResource("m9")
+size = Vector3(1, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R88"]
+material = ExtResource("m5")
+size = Vector3(1, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R89"]
+material = ExtResource("m10")
+size = Vector3(1, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R90"]
+material = ExtResource("m14")
+size = Vector3(1, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R91"]
+material = ExtResource("m3")
+size = Vector3(1, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R92"]
+material = ExtResource("m5")
+size = Vector3(2, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R93"]
+material = ExtResource("m9")
+size = Vector3(2, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R94"]
+material = ExtResource("m5")
+size = Vector3(2, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R95"]
+material = ExtResource("m10")
+size = Vector3(2, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R96"]
+material = ExtResource("m14")
+size = Vector3(2, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R97"]
+material = ExtResource("m3")
+size = Vector3(2, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R98"]
+material = ExtResource("m5")
+size = Vector3(1.14, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R99"]
+material = ExtResource("m9")
+size = Vector3(1.14, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R100"]
+material = ExtResource("m5")
+size = Vector3(1.14, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R101"]
+material = ExtResource("m10")
+size = Vector3(1.14, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R102"]
+material = ExtResource("m14")
+size = Vector3(1.14, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R103"]
+material = ExtResource("m3")
+size = Vector3(1.14, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R104"]
+material = ExtResource("m5")
+size = Vector3(1.75, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R105"]
+material = ExtResource("m9")
+size = Vector3(1.75, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R106"]
+material = ExtResource("m5")
+size = Vector3(1.75, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R107"]
+material = ExtResource("m10")
+size = Vector3(1.75, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R108"]
+material = ExtResource("m14")
+size = Vector3(1.75, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R109"]
+material = ExtResource("m3")
+size = Vector3(1.75, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R110"]
+material = ExtResource("m5")
+size = Vector3(4.12, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R111"]
+material = ExtResource("m9")
+size = Vector3(4.12, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R112"]
+material = ExtResource("m5")
+size = Vector3(4.12, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R113"]
+material = ExtResource("m10")
+size = Vector3(4.12, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R114"]
+material = ExtResource("m14")
+size = Vector3(4.12, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R115"]
+material = ExtResource("m3")
+size = Vector3(4.12, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R116"]
+material = ExtResource("m5")
+size = Vector3(0.67, 0.96, 0.185)
+
+[sub_resource type="BoxMesh" id="R117"]
+material = ExtResource("m9")
+size = Vector3(0.67, 0.18, 0.26)
+
+[sub_resource type="BoxMesh" id="R118"]
+material = ExtResource("m5")
+size = Vector3(0.67, 0.075, 0.24)
+
+[sub_resource type="BoxMesh" id="R119"]
+material = ExtResource("m10")
+size = Vector3(0.67, 0.03, 0.206)
+
+[sub_resource type="BoxMesh" id="R120"]
+material = ExtResource("m14")
+size = Vector3(0.67, 0.15, 0.23)
+
+[sub_resource type="BoxMesh" id="R121"]
+material = ExtResource("m3")
+size = Vector3(0.67, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="R122"]
+material = ExtResource("m5")
+size = Vector3(4.19, 0.095, 0.48)
+
+[sub_resource type="ShaderMaterial" id="R123"]
+shader = ExtResource("rain")
+shader_parameter/frost = 0.0
+
+[sub_resource type="BoxMesh" id="R124"]
+material = SubResource("R123")
+size = Vector3(4, 2.99, 0.015)
+
+[sub_resource type="BoxShape3D" id="R125"]
+size = Vector3(4, 2.99, 0.055)
+
+[sub_resource type="BoxMesh" id="R126"]
+material = ExtResource("m5")
+size = Vector3(0.089, 2.99, 0.19)
+
+[sub_resource type="BoxMesh" id="R127"]
+material = ExtResource("m5")
+size = Vector3(4, 0.084, 0.19)
+
+[sub_resource type="BoxMesh" id="R128"]
+material = ExtResource("m5")
+size = Vector3(0.28, 0.068, 0.14)
+
+[sub_resource type="BoxMesh" id="R129"]
+material = ExtResource("m12")
+size = Vector3(0.078, 3.19, 0.125)
+
+[sub_resource type="BoxMesh" id="R130"]
+material = ExtResource("m5")
+size = Vector3(1.49, 0.095, 0.48)
+
+[sub_resource type="ShaderMaterial" id="R131"]
+shader = ExtResource("rain")
+shader_parameter/frost = 0.94
+
+[sub_resource type="BoxMesh" id="R132"]
+material = SubResource("R131")
+size = Vector3(1.3, 1.43, 0.015)
+
+[sub_resource type="BoxShape3D" id="R133"]
+size = Vector3(1.3, 1.43, 0.055)
+
+[sub_resource type="BoxMesh" id="R134"]
+material = ExtResource("m5")
+size = Vector3(0.089, 1.43, 0.19)
+
+[sub_resource type="BoxMesh" id="R135"]
+material = ExtResource("m5")
+size = Vector3(1.3, 0.084, 0.19)
+
+[sub_resource type="BoxMesh" id="R136"]
+material = ExtResource("m5")
+size = Vector3(2.25, 0.095, 0.48)
+
+[sub_resource type="BoxMesh" id="R137"]
+material = SubResource("R123")
+size = Vector3(2.06, 2.02, 0.015)
+
+[sub_resource type="BoxShape3D" id="R138"]
+size = Vector3(2.06, 2.02, 0.055)
+
+[sub_resource type="BoxMesh" id="R139"]
+material = ExtResource("m5")
+size = Vector3(0.089, 2.02, 0.19)
+
+[sub_resource type="BoxMesh" id="R140"]
+material = ExtResource("m5")
+size = Vector3(2.06, 0.084, 0.19)
+
+[sub_resource type="BoxMesh" id="R141"]
+material = ExtResource("m5")
+size = Vector3(1.34, 0.17, 0.3)
+
+[sub_resource type="BoxMesh" id="R142"]
+material = ExtResource("m5")
+size = Vector3(0.088, 2.52, 0.28)
+
+[sub_resource type="BoxShape3D" id="R143"]
+size = Vector3(1.182, 2.48, 0.084)
+
+[sub_resource type="BoxMesh" id="R144"]
+material = ExtResource("m5")
+size = Vector3(1.182, 2.48, 0.084)
+
+[sub_resource type="BoxMesh" id="R145"]
+material = ExtResource("m9")
+size = Vector3(0.97, 0.76, 0.115)
+
+[sub_resource type="BoxMesh" id="R146"]
+material = ExtResource("m5")
+size = Vector3(0.844, 0.634, 0.13768)
+
+[sub_resource type="BoxMesh" id="R147"]
+material = ExtResource("m9")
+size = Vector3(0.97, 1.1, 0.115)
+
+[sub_resource type="BoxMesh" id="R148"]
+material = ExtResource("m5")
+size = Vector3(0.844, 0.974, 0.13768)
+
+[sub_resource type="BoxMesh" id="R149"]
+material = ExtResource("m10")
+size = Vector3(0.09, 0.25, 0.042)
+
+[sub_resource type="CylinderMesh" id="R150"]
+material = ExtResource("m10")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.087
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="R151"]
+material = ExtResource("m5")
+size = Vector3(1.04, 0.17, 0.3)
+
+[sub_resource type="BoxShape3D" id="R152"]
+size = Vector3(0.882, 2.48, 0.084)
+
+[sub_resource type="BoxMesh" id="R153"]
+material = ExtResource("m5")
+size = Vector3(0.882, 2.48, 0.084)
+
+[sub_resource type="BoxMesh" id="R154"]
+material = ExtResource("m9")
+size = Vector3(0.67, 0.76, 0.115)
+
+[sub_resource type="BoxMesh" id="R155"]
+material = ExtResource("m5")
+size = Vector3(0.544, 0.634, 0.13768)
+
+[sub_resource type="BoxMesh" id="R156"]
+material = ExtResource("m9")
+size = Vector3(0.67, 1.1, 0.115)
+
+[sub_resource type="BoxMesh" id="R157"]
+material = ExtResource("m5")
+size = Vector3(0.544, 0.974, 0.13768)
+
+[sub_resource type="CylinderMesh" id="R158"]
+material = ExtResource("m10")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.19
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R159"]
+material = ExtResource("m16")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="R160"]
+material = ExtResource("m14")
+size = Vector3(0.76, 0.07, 1.71)
+
+[sub_resource type="BoxMesh" id="R161"]
+material = ExtResource("m20")
+size = Vector3(0.51, 0.025, 1.39)
+
+[sub_resource type="BoxMesh" id="R162"]
+material = ExtResource("m6")
+size = Vector3(0.09, 0.21, 1.62)
+
+[sub_resource type="CylinderMesh" id="R163"]
+material = ExtResource("m11")
+top_radius = 0.179
+bottom_radius = 0.179
+height = 0.042
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R164"]
+material = ExtResource("m10")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.64
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R165"]
+material = ExtResource("m10")
+top_radius = 0.055
+bottom_radius = 0.19
+height = 0.15
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="R166"]
+material = ExtResource("m10")
+size = Vector3(0.036, 0.041, 0.39)
+
+[sub_resource type="CylinderMesh" id="R167"]
+material = ExtResource("m25")
+top_radius = 0.11
+bottom_radius = 0.067
+height = 0.18
+radial_segments = 12
+rings = 1
+
+[node name="Apartment" type="Node3D"]
+
+
+[node name="Twilight" parent="." type="WorldEnvironment"]
+environment = SubResource("R0")
+
+[node name="Exterior" parent="." instance=ExtResource("Exterior")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Slab3" parent="." type="CSGBox3D"]
+position = Vector3(0, -0.1, -3)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(12, 0.2, 8.4)
+use_collision = true
+material = ExtResource("m0")
+
+[node name="Slab4" parent="." type="CSGBox3D"]
+position = Vector3(0, 4.1, -3)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(12, 0.2, 8.4)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Slab5" parent="." type="CSGBox3D"]
+position = Vector3(-3, -0.1, -7.77)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.2, 1.14)
+use_collision = true
+material = ExtResource("m0")
+
+[node name="Slab6" parent="." type="CSGBox3D"]
+position = Vector3(-3, 4.1, -7.77)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.2, 1.14)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Slab7" parent="." type="CSGBox3D"]
+position = Vector3(-4.5, -0.1, 2.8)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(3, 0.2, 3.2)
+use_collision = true
+material = ExtResource("m0")
+
+[node name="Slab8" parent="." type="CSGBox3D"]
+position = Vector3(-4.5, 4.1, 2.8)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(3, 0.2, 3.2)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Slab9" parent="." type="CSGBox3D"]
+position = Vector3(1.5, -0.1, 2.8)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(9, 0.2, 3.2)
+use_collision = true
+material = ExtResource("m4")
+
+[node name="Slab10" parent="." type="CSGBox3D"]
+position = Vector3(1.5, 4.1, 2.8)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(9, 0.2, 3.2)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Partition11" parent="." type="CSGBox3D"]
+position = Vector3(-6, 2, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(6.0, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim12" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.48, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Trim13" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.09, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Trim14" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.96, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R3")
+
+[node name="Trim15" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 1.01, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Trim16" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.81, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Trim17" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.94, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R6")
+
+[node name="Detail18" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -1.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail19" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -2.24)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail20" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -2.94)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail21" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -3.64)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail22" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -4.34)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail23" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -5.04)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail24" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -5.74)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail25" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -6.44)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition26" parent="." type="CSGBox3D"]
+position = Vector3(-6, 2, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(2.4, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim27" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.48, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Trim28" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.09, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Trim29" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.96, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Trim30" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 1.01, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Trim31" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.81, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R12")
+
+[node name="Trim32" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.94, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R13")
+
+[node name="Detail33" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 0.86)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail34" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 0.16)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail35" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, -0.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition36" parent="." type="CSGBox3D"]
+position = Vector3(6, 2, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(6.0, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim37" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.48, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Trim38" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.09, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Trim39" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.96, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R3")
+
+[node name="Trim40" parent="." type="MeshInstance3D"]
+position = Vector3(6, 1.01, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Trim41" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.81, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Trim42" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.94, -4.2)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R6")
+
+[node name="Detail43" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -1.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail44" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -2.24)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail45" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -2.94)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail46" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -3.64)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail47" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -4.34)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail48" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -5.04)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail49" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -5.74)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail50" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -6.44)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition51" parent="." type="CSGBox3D"]
+position = Vector3(6, 2, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(2.4, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim52" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.48, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Trim53" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.09, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Trim54" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.96, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Trim55" parent="." type="MeshInstance3D"]
+position = Vector3(6, 1.01, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Trim56" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.81, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R12")
+
+[node name="Trim57" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.94, 0.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R13")
+
+[node name="Detail58" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, 0.86)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail59" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, 0.16)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail60" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, -0.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition61" parent="." type="CSGBox3D"]
+position = Vector3(-6, 2, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(3.2, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim62" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.48, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R14")
+
+[node name="Trim63" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.09, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R15")
+
+[node name="Trim64" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 0.96, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R16")
+
+[node name="Trim65" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 1.01, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R17")
+
+[node name="Trim66" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.81, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R18")
+
+[node name="Trim67" parent="." type="MeshInstance3D"]
+position = Vector3(-6, 3.94, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R19")
+
+[node name="Detail68" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 4.06)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail69" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 3.36)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail70" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 2.66)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail71" parent="." type="MeshInstance3D"]
+position = Vector3(-6.0, 0.52, 1.96)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition72" parent="." type="CSGBox3D"]
+position = Vector3(6, 2, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(1.05, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim73" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.48, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R20")
+
+[node name="Trim74" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.09, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R21")
+
+[node name="Trim75" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.96, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R22")
+
+[node name="Trim76" parent="." type="MeshInstance3D"]
+position = Vector3(6, 1.01, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R23")
+
+[node name="Trim77" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.81, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R24")
+
+[node name="Trim78" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.94, 1.725)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R25")
+
+[node name="Detail79" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, 1.91)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition80" parent="." type="CSGBox3D"]
+position = Vector3(6, 2, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(0.95, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim81" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.48, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R26")
+
+[node name="Trim82" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.09, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R27")
+
+[node name="Trim83" parent="." type="MeshInstance3D"]
+position = Vector3(6, 0.96, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R28")
+
+[node name="Trim84" parent="." type="MeshInstance3D"]
+position = Vector3(6, 1.01, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R29")
+
+[node name="Trim85" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.81, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R30")
+
+[node name="Trim86" parent="." type="MeshInstance3D"]
+position = Vector3(6, 3.94, 3.925)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R31")
+
+[node name="Detail87" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 0.52, 4.06)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition88" parent="." type="CSGBox3D"]
+position = Vector3(-3, 2, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(3.2, 4, 0.16)
+use_collision = true
+material = ExtResource("m4")
+
+[node name="Trim89" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 0.48, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R14")
+
+[node name="Trim90" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 0.09, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R15")
+
+[node name="Trim91" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 0.96, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R16")
+
+[node name="Trim92" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 1.01, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R17")
+
+[node name="Trim93" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 3.81, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R18")
+
+[node name="Trim94" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 3.94, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R19")
+
+[node name="Detail95" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 0.52, 4.06)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail96" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 0.52, 3.36)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail97" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 0.52, 2.66)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail98" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 0.52, 1.96)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition99" parent="." type="CSGBox3D"]
+position = Vector3(0, 2, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(3.2, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim100" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.48, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R14")
+
+[node name="Trim101" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.09, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R15")
+
+[node name="Trim102" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.96, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R16")
+
+[node name="Trim103" parent="." type="MeshInstance3D"]
+position = Vector3(0, 1.01, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R17")
+
+[node name="Trim104" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.81, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R18")
+
+[node name="Trim105" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.94, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R19")
+
+[node name="Detail106" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 0.52, 4.06)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail107" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 0.52, 3.36)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail108" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.52, 2.66)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail109" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.52, 1.96)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition110" parent="." type="CSGBox3D"]
+position = Vector3(2.6, 2, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(3.2, 4, 0.16)
+use_collision = true
+material = ExtResource("m4")
+
+[node name="Trim111" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.48, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R14")
+
+[node name="Trim112" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.09, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R15")
+
+[node name="Trim113" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.96, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R16")
+
+[node name="Trim114" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 1.01, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R17")
+
+[node name="Trim115" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 3.81, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R18")
+
+[node name="Trim116" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 3.94, 2.8)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R19")
+
+[node name="Detail117" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.52, 4.06)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail118" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.52, 3.36)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail119" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.52, 2.66)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail120" parent="." type="MeshInstance3D"]
+position = Vector3(2.6, 0.52, 1.96)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition121" parent="." type="CSGBox3D"]
+position = Vector3(-5.05, 2, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim122" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 0.48, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R32")
+
+[node name="Trim123" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 0.09, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R33")
+
+[node name="Trim124" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 0.96, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R34")
+
+[node name="Trim125" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 1.01, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R35")
+
+[node name="Trim126" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 3.81, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R36")
+
+[node name="Trim127" parent="." type="MeshInstance3D"]
+position = Vector3(-5.05, 3.94, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R37")
+
+[node name="Detail128" parent="." type="MeshInstance3D"]
+position = Vector3(-5.66, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail129" parent="." type="MeshInstance3D"]
+position = Vector3(-4.96, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition130" parent="." type="CSGBox3D"]
+position = Vector3(-1.45, 2, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim131" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 0.48, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R38")
+
+[node name="Trim132" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 0.09, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R39")
+
+[node name="Trim133" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 0.96, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R40")
+
+[node name="Trim134" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 1.01, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R41")
+
+[node name="Trim135" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 3.81, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R42")
+
+[node name="Trim136" parent="." type="MeshInstance3D"]
+position = Vector3(-1.45, 3.94, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R43")
+
+[node name="Detail137" parent="." type="MeshInstance3D"]
+position = Vector3(-2.56, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail138" parent="." type="MeshInstance3D"]
+position = Vector3(-1.86, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail139" parent="." type="MeshInstance3D"]
+position = Vector3(-1.16, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail140" parent="." type="MeshInstance3D"]
+position = Vector3(-0.46, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition141" parent="." type="CSGBox3D"]
+position = Vector3(1.4, 2, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2.8, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim142" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 0.48, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R44")
+
+[node name="Trim143" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 0.09, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R45")
+
+[node name="Trim144" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 0.96, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R46")
+
+[node name="Trim145" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 1.01, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R47")
+
+[node name="Trim146" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 3.81, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R48")
+
+[node name="Trim147" parent="." type="MeshInstance3D"]
+position = Vector3(1.4, 3.94, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R49")
+
+[node name="Detail148" parent="." type="MeshInstance3D"]
+position = Vector3(0.34, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail149" parent="." type="MeshInstance3D"]
+position = Vector3(1.04, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail150" parent="." type="MeshInstance3D"]
+position = Vector3(1.74, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail151" parent="." type="MeshInstance3D"]
+position = Vector3(2.44, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition152" parent="." type="CSGBox3D"]
+position = Vector3(5.0, 2, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2.0, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim153" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 0.48, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R50")
+
+[node name="Trim154" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 0.09, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R51")
+
+[node name="Trim155" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 0.96, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R52")
+
+[node name="Trim156" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 1.01, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R53")
+
+[node name="Trim157" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 3.81, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R54")
+
+[node name="Trim158" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 3.94, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R55")
+
+[node name="Detail159" parent="." type="MeshInstance3D"]
+position = Vector3(4.34, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail160" parent="." type="MeshInstance3D"]
+position = Vector3(5.04, 0.52, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition161" parent="." type="CSGBox3D"]
+position = Vector3(0, 2, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(2.5, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim162" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.48, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R56")
+
+[node name="Trim163" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.09, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R57")
+
+[node name="Trim164" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.96, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R58")
+
+[node name="Trim165" parent="." type="MeshInstance3D"]
+position = Vector3(0, 1.01, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R59")
+
+[node name="Trim166" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.81, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R60")
+
+[node name="Trim167" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.94, -5.95)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R61")
+
+[node name="Detail168" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 0.52, -5.04)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail169" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 0.52, -5.74)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail170" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.52, -6.44)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition171" parent="." type="CSGBox3D"]
+position = Vector3(0, 2, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(1.7, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim172" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.48, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R62")
+
+[node name="Trim173" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.09, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R63")
+
+[node name="Trim174" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.96, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R64")
+
+[node name="Trim175" parent="." type="MeshInstance3D"]
+position = Vector3(0, 1.01, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R65")
+
+[node name="Trim176" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.81, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R66")
+
+[node name="Trim177" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.94, -2.05)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R67")
+
+[node name="Detail178" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 0.52, -1.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail179" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.52, -2.24)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition180" parent="." type="CSGBox3D"]
+position = Vector3(-5.55, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim181" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R68")
+
+[node name="Trim182" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R69")
+
+[node name="Trim183" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R70")
+
+[node name="Trim184" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R71")
+
+[node name="Trim185" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R72")
+
+[node name="Trim186" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R73")
+
+[node name="Detail187" parent="." type="MeshInstance3D"]
+position = Vector3(-5.66, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition188" parent="." type="CSGBox3D"]
+position = Vector3(-3.45, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim189" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R68")
+
+[node name="Trim190" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R69")
+
+[node name="Trim191" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R70")
+
+[node name="Trim192" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R71")
+
+[node name="Trim193" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R72")
+
+[node name="Trim194" parent="." type="MeshInstance3D"]
+position = Vector3(-3.45, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R73")
+
+[node name="Detail195" parent="." type="MeshInstance3D"]
+position = Vector3(-3.56, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition196" parent="." type="CSGBox3D"]
+position = Vector3(-2.55, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim197" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R68")
+
+[node name="Trim198" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R69")
+
+[node name="Trim199" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R70")
+
+[node name="Trim200" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R71")
+
+[node name="Trim201" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R72")
+
+[node name="Trim202" parent="." type="MeshInstance3D"]
+position = Vector3(-2.55, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R73")
+
+[node name="Detail203" parent="." type="MeshInstance3D"]
+position = Vector3(-2.66, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition204" parent="." type="CSGBox3D"]
+position = Vector3(-0.45, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim205" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R68")
+
+[node name="Trim206" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R69")
+
+[node name="Trim207" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R70")
+
+[node name="Trim208" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R71")
+
+[node name="Trim209" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R72")
+
+[node name="Trim210" parent="." type="MeshInstance3D"]
+position = Vector3(-0.45, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R73")
+
+[node name="Detail211" parent="." type="MeshInstance3D"]
+position = Vector3(-0.56, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition212" parent="." type="CSGBox3D"]
+position = Vector3(0.35, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.7, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim213" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R74")
+
+[node name="Trim214" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R75")
+
+[node name="Trim215" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R76")
+
+[node name="Trim216" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R77")
+
+[node name="Trim217" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R78")
+
+[node name="Trim218" parent="." type="MeshInstance3D"]
+position = Vector3(0.35, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R79")
+
+[node name="Detail219" parent="." type="MeshInstance3D"]
+position = Vector3(0.34, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition220" parent="." type="CSGBox3D"]
+position = Vector3(2.25, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.7, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim221" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R74")
+
+[node name="Trim222" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R75")
+
+[node name="Trim223" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R76")
+
+[node name="Trim224" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R77")
+
+[node name="Trim225" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R78")
+
+[node name="Trim226" parent="." type="MeshInstance3D"]
+position = Vector3(2.25, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R79")
+
+[node name="Detail227" parent="." type="MeshInstance3D"]
+position = Vector3(2.24, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition228" parent="." type="CSGBox3D"]
+position = Vector3(3.125, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.05, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim229" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R20")
+
+[node name="Trim230" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R21")
+
+[node name="Trim231" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R22")
+
+[node name="Trim232" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R23")
+
+[node name="Trim233" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R24")
+
+[node name="Trim234" parent="." type="MeshInstance3D"]
+position = Vector3(3.125, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R25")
+
+[node name="Detail235" parent="." type="MeshInstance3D"]
+position = Vector3(2.94, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition236" parent="." type="CSGBox3D"]
+position = Vector3(5.425, 2, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.15, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim237" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 0.48, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R80")
+
+[node name="Trim238" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 0.09, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R81")
+
+[node name="Trim239" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 0.96, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R82")
+
+[node name="Trim240" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 1.01, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R83")
+
+[node name="Trim241" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 3.81, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R84")
+
+[node name="Trim242" parent="." type="MeshInstance3D"]
+position = Vector3(5.425, 3.94, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R85")
+
+[node name="Detail243" parent="." type="MeshInstance3D"]
+position = Vector3(5.19, 0.52, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition244" parent="." type="CSGBox3D"]
+position = Vector3(-5.5, 2, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim245" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 0.48, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R86")
+
+[node name="Trim246" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 0.09, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R87")
+
+[node name="Trim247" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 0.96, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R88")
+
+[node name="Trim248" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 1.01, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R89")
+
+[node name="Trim249" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 3.81, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R90")
+
+[node name="Trim250" parent="." type="MeshInstance3D"]
+position = Vector3(-5.5, 3.94, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R91")
+
+[node name="Detail251" parent="." type="MeshInstance3D"]
+position = Vector3(-5.66, 0.52, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition252" parent="." type="CSGBox3D"]
+position = Vector3(0.0, 2, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim253" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.48, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R92")
+
+[node name="Trim254" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.09, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R93")
+
+[node name="Trim255" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 0.96, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R94")
+
+[node name="Trim256" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 1.01, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Trim257" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 3.81, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Trim258" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 3.94, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R97")
+
+[node name="Detail259" parent="." type="MeshInstance3D"]
+position = Vector3(-0.66, 0.52, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail260" parent="." type="MeshInstance3D"]
+position = Vector3(0.04, 0.52, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition261" parent="." type="CSGBox3D"]
+position = Vector3(5.5, 2, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim262" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 0.48, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R86")
+
+[node name="Trim263" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 0.09, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R87")
+
+[node name="Trim264" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 0.96, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R88")
+
+[node name="Trim265" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 1.01, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R89")
+
+[node name="Trim266" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 3.81, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R90")
+
+[node name="Trim267" parent="." type="MeshInstance3D"]
+position = Vector3(5.5, 3.94, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R91")
+
+[node name="Detail268" parent="." type="MeshInstance3D"]
+position = Vector3(5.34, 0.52, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition269" parent="." type="CSGBox3D"]
+position = Vector3(-5, 2, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(1.14, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim270" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 0.48, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R98")
+
+[node name="Trim271" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 0.09, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R99")
+
+[node name="Trim272" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 0.96, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R100")
+
+[node name="Trim273" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 1.01, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R101")
+
+[node name="Trim274" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 3.81, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R102")
+
+[node name="Trim275" parent="." type="MeshInstance3D"]
+position = Vector3(-5, 3.94, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R103")
+
+[node name="Detail276" parent="." type="MeshInstance3D"]
+position = Vector3(-5.0, 0.52, -7.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition277" parent="." type="CSGBox3D"]
+position = Vector3(-1, 2, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(1.14, 4, 0.16)
+use_collision = true
+material = ExtResource("m1")
+
+[node name="Trim278" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 0.48, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R98")
+
+[node name="Trim279" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 0.09, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R99")
+
+[node name="Trim280" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 0.96, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R100")
+
+[node name="Trim281" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 1.01, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R101")
+
+[node name="Trim282" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 3.81, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R102")
+
+[node name="Trim283" parent="." type="MeshInstance3D"]
+position = Vector3(-1, 3.94, -7.77)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R103")
+
+[node name="Detail284" parent="." type="MeshInstance3D"]
+position = Vector3(-1.0, 0.52, -7.54)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition285" parent="." type="CSGBox3D"]
+position = Vector3(-5.55, 2, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 4, 0.16)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Trim286" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.48, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R68")
+
+[node name="Trim287" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.09, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R69")
+
+[node name="Trim288" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 0.96, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R70")
+
+[node name="Trim289" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 1.01, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R71")
+
+[node name="Trim290" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 3.81, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R72")
+
+[node name="Trim291" parent="." type="MeshInstance3D"]
+position = Vector3(-5.55, 3.94, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R73")
+
+[node name="Detail292" parent="." type="MeshInstance3D"]
+position = Vector3(-5.66, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition293" parent="." type="CSGBox3D"]
+position = Vector3(-3.025, 2, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.75, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim294" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 0.48, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R104")
+
+[node name="Trim295" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 0.09, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R105")
+
+[node name="Trim296" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 0.96, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R106")
+
+[node name="Trim297" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 1.01, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R107")
+
+[node name="Trim298" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 3.81, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R108")
+
+[node name="Trim299" parent="." type="MeshInstance3D"]
+position = Vector3(-3.025, 3.94, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R109")
+
+[node name="Detail300" parent="." type="MeshInstance3D"]
+position = Vector3(-3.56, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail301" parent="." type="MeshInstance3D"]
+position = Vector3(-2.86, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition302" parent="." type="CSGBox3D"]
+position = Vector3(1.21, 2, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4.12, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim303" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 0.48, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R110")
+
+[node name="Trim304" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 0.09, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R111")
+
+[node name="Trim305" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 0.96, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R112")
+
+[node name="Trim306" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 1.01, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R113")
+
+[node name="Trim307" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 3.81, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R114")
+
+[node name="Trim308" parent="." type="MeshInstance3D"]
+position = Vector3(1.21, 3.94, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R115")
+
+[node name="Detail309" parent="." type="MeshInstance3D"]
+position = Vector3(-0.51, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail310" parent="." type="MeshInstance3D"]
+position = Vector3(0.19, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail311" parent="." type="MeshInstance3D"]
+position = Vector3(0.89, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail312" parent="." type="MeshInstance3D"]
+position = Vector3(1.59, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail313" parent="." type="MeshInstance3D"]
+position = Vector3(2.29, 0.52, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Partition314" parent="." type="CSGBox3D"]
+position = Vector3(5.665, 2, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.67, 4, 0.16)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Trim315" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 0.48, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R116")
+
+[node name="Trim316" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 0.09, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R117")
+
+[node name="Trim317" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 0.96, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R118")
+
+[node name="Trim318" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 1.01, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R119")
+
+[node name="Trim319" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 3.81, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R120")
+
+[node name="Trim320" parent="." type="MeshInstance3D"]
+position = Vector3(5.665, 3.94, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R121")
+
+[node name="Spandrel321" parent="." type="CSGBox3D"]
+position = Vector3(-3, 0.325, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.65, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Spandrel322" parent="." type="CSGBox3D"]
+position = Vector3(-3, 3.82, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.36, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Detail323" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 0.65, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R122")
+
+[node name="Rain324" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R124")
+
+[node name="Guard325" parent="." type="StaticBody3D"]
+position = Vector3(-3, 2.145, -8.34)
+
+[node name="Collision326" parent="Guard325" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("R125")
+
+[node name="Detail327" parent="." type="MeshInstance3D"]
+position = Vector3(-5.0, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail328" parent="." type="MeshInstance3D"]
+position = Vector3(-4.0, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail329" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail330" parent="." type="MeshInstance3D"]
+position = Vector3(-2.0, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail331" parent="." type="MeshInstance3D"]
+position = Vector3(-1.0, 2.145, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail332" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 0.68, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail333" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 2.7729, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail334" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 3.64, -8.34)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail335" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0383, 2.83878, -8.34)
+rotation = Vector3(0, 0, 1.7017)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail336" parent="." type="MeshInstance3D"]
+position = Vector3(-3.10384, 3.06824, -8.34)
+rotation = Vector3(0, 0, 1.9635)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail337" parent="." type="MeshInstance3D"]
+position = Vector3(-3.23045, 3.27397, -8.34)
+rotation = Vector3(0, 0, 2.22529)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail338" parent="." type="MeshInstance3D"]
+position = Vector3(-3.4095, 3.44195, -8.34)
+rotation = Vector3(0, 0, 2.48709)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail339" parent="." type="MeshInstance3D"]
+position = Vector3(-3.6288, 3.56073, -8.34)
+rotation = Vector3(0, 0, 2.74889)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail340" parent="." type="MeshInstance3D"]
+position = Vector3(-3.87339, 3.62221, -8.34)
+rotation = Vector3(0, 0, 3.01069)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail341" parent="." type="MeshInstance3D"]
+position = Vector3(-4.12661, 3.62221, -8.34)
+rotation = Vector3(0, 0, 3.27249)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail342" parent="." type="MeshInstance3D"]
+position = Vector3(-4.3712, 3.56073, -8.34)
+rotation = Vector3(0, 0, 3.53429)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail343" parent="." type="MeshInstance3D"]
+position = Vector3(-4.5905, 3.44195, -8.34)
+rotation = Vector3(0, 0, 3.79609)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail344" parent="." type="MeshInstance3D"]
+position = Vector3(-4.76955, 3.27397, -8.34)
+rotation = Vector3(0, 0, 4.05789)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail345" parent="." type="MeshInstance3D"]
+position = Vector3(-4.89616, 3.06824, -8.34)
+rotation = Vector3(0, 0, 4.31969)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail346" parent="." type="MeshInstance3D"]
+position = Vector3(-4.9617, 2.83878, -8.34)
+rotation = Vector3(0, 0, 4.58149)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail347" parent="." type="MeshInstance3D"]
+position = Vector3(-1.0383, 2.83878, -8.34)
+rotation = Vector3(0, 0, 1.7017)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail348" parent="." type="MeshInstance3D"]
+position = Vector3(-1.10384, 3.06824, -8.34)
+rotation = Vector3(0, 0, 1.9635)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail349" parent="." type="MeshInstance3D"]
+position = Vector3(-1.23045, 3.27397, -8.34)
+rotation = Vector3(0, 0, 2.22529)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail350" parent="." type="MeshInstance3D"]
+position = Vector3(-1.4095, 3.44195, -8.34)
+rotation = Vector3(0, 0, 2.48709)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail351" parent="." type="MeshInstance3D"]
+position = Vector3(-1.6288, 3.56073, -8.34)
+rotation = Vector3(0, 0, 2.74889)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail352" parent="." type="MeshInstance3D"]
+position = Vector3(-1.87339, 3.62221, -8.34)
+rotation = Vector3(0, 0, 3.01069)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail353" parent="." type="MeshInstance3D"]
+position = Vector3(-2.12661, 3.62221, -8.34)
+rotation = Vector3(0, 0, 3.27249)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail354" parent="." type="MeshInstance3D"]
+position = Vector3(-2.3712, 3.56073, -8.34)
+rotation = Vector3(0, 0, 3.53429)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail355" parent="." type="MeshInstance3D"]
+position = Vector3(-2.5905, 3.44195, -8.34)
+rotation = Vector3(0, 0, 3.79609)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail356" parent="." type="MeshInstance3D"]
+position = Vector3(-2.76955, 3.27397, -8.34)
+rotation = Vector3(0, 0, 4.05789)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail357" parent="." type="MeshInstance3D"]
+position = Vector3(-2.89616, 3.06824, -8.34)
+rotation = Vector3(0, 0, 4.31969)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail358" parent="." type="MeshInstance3D"]
+position = Vector3(-2.9617, 2.83878, -8.34)
+rotation = Vector3(0, 0, 4.58149)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail359" parent="." type="MeshInstance3D"]
+position = Vector3(-5.0, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail360" parent="." type="MeshInstance3D"]
+position = Vector3(-4.944, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail361" parent="." type="MeshInstance3D"]
+position = Vector3(-4.888, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail362" parent="." type="MeshInstance3D"]
+position = Vector3(-4.832, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail363" parent="." type="MeshInstance3D"]
+position = Vector3(-4.776, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail364" parent="." type="MeshInstance3D"]
+position = Vector3(-4.72, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail365" parent="." type="MeshInstance3D"]
+position = Vector3(-1.0, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail366" parent="." type="MeshInstance3D"]
+position = Vector3(-1.056, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail367" parent="." type="MeshInstance3D"]
+position = Vector3(-1.112, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail368" parent="." type="MeshInstance3D"]
+position = Vector3(-1.168, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail369" parent="." type="MeshInstance3D"]
+position = Vector3(-1.224, 2.18, -8.15)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail370" parent="." type="MeshInstance3D"]
+position = Vector3(-1.28, 2.18, -8.089)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Spandrel371" parent="." type="CSGBox3D"]
+position = Vector3(3, 0.325, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.65, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Spandrel372" parent="." type="CSGBox3D"]
+position = Vector3(3, 3.82, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(4, 0.36, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Detail373" parent="." type="MeshInstance3D"]
+position = Vector3(3, 0.65, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R122")
+
+[node name="Rain374" parent="." type="MeshInstance3D"]
+position = Vector3(3, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R124")
+
+[node name="Guard375" parent="." type="StaticBody3D"]
+position = Vector3(3, 2.145, -7.2)
+
+[node name="Collision376" parent="Guard375" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("R125")
+
+[node name="Detail377" parent="." type="MeshInstance3D"]
+position = Vector3(1.0, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail378" parent="." type="MeshInstance3D"]
+position = Vector3(2.0, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail379" parent="." type="MeshInstance3D"]
+position = Vector3(3.0, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail380" parent="." type="MeshInstance3D"]
+position = Vector3(4.0, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail381" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 2.145, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R126")
+
+[node name="Detail382" parent="." type="MeshInstance3D"]
+position = Vector3(3, 0.68, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail383" parent="." type="MeshInstance3D"]
+position = Vector3(3, 2.7729, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail384" parent="." type="MeshInstance3D"]
+position = Vector3(3, 3.64, -7.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R127")
+
+[node name="Detail385" parent="." type="MeshInstance3D"]
+position = Vector3(2.9617, 2.83878, -7.2)
+rotation = Vector3(0, 0, 1.7017)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail386" parent="." type="MeshInstance3D"]
+position = Vector3(2.89616, 3.06824, -7.2)
+rotation = Vector3(0, 0, 1.9635)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail387" parent="." type="MeshInstance3D"]
+position = Vector3(2.76955, 3.27397, -7.2)
+rotation = Vector3(0, 0, 2.22529)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail388" parent="." type="MeshInstance3D"]
+position = Vector3(2.5905, 3.44195, -7.2)
+rotation = Vector3(0, 0, 2.48709)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail389" parent="." type="MeshInstance3D"]
+position = Vector3(2.3712, 3.56073, -7.2)
+rotation = Vector3(0, 0, 2.74889)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail390" parent="." type="MeshInstance3D"]
+position = Vector3(2.12661, 3.62221, -7.2)
+rotation = Vector3(0, 0, 3.01069)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail391" parent="." type="MeshInstance3D"]
+position = Vector3(1.87339, 3.62221, -7.2)
+rotation = Vector3(0, 0, 3.27249)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail392" parent="." type="MeshInstance3D"]
+position = Vector3(1.6288, 3.56073, -7.2)
+rotation = Vector3(0, 0, 3.53429)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail393" parent="." type="MeshInstance3D"]
+position = Vector3(1.4095, 3.44195, -7.2)
+rotation = Vector3(0, 0, 3.79609)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail394" parent="." type="MeshInstance3D"]
+position = Vector3(1.23045, 3.27397, -7.2)
+rotation = Vector3(0, 0, 4.05789)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail395" parent="." type="MeshInstance3D"]
+position = Vector3(1.10384, 3.06824, -7.2)
+rotation = Vector3(0, 0, 4.31969)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail396" parent="." type="MeshInstance3D"]
+position = Vector3(1.0383, 2.83878, -7.2)
+rotation = Vector3(0, 0, 4.58149)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail397" parent="." type="MeshInstance3D"]
+position = Vector3(4.9617, 2.83878, -7.2)
+rotation = Vector3(0, 0, 1.7017)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail398" parent="." type="MeshInstance3D"]
+position = Vector3(4.89616, 3.06824, -7.2)
+rotation = Vector3(0, 0, 1.9635)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail399" parent="." type="MeshInstance3D"]
+position = Vector3(4.76955, 3.27397, -7.2)
+rotation = Vector3(0, 0, 2.22529)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail400" parent="." type="MeshInstance3D"]
+position = Vector3(4.5905, 3.44195, -7.2)
+rotation = Vector3(0, 0, 2.48709)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail401" parent="." type="MeshInstance3D"]
+position = Vector3(4.3712, 3.56073, -7.2)
+rotation = Vector3(0, 0, 2.74889)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail402" parent="." type="MeshInstance3D"]
+position = Vector3(4.12661, 3.62221, -7.2)
+rotation = Vector3(0, 0, 3.01069)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail403" parent="." type="MeshInstance3D"]
+position = Vector3(3.87339, 3.62221, -7.2)
+rotation = Vector3(0, 0, 3.27249)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail404" parent="." type="MeshInstance3D"]
+position = Vector3(3.6288, 3.56073, -7.2)
+rotation = Vector3(0, 0, 3.53429)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail405" parent="." type="MeshInstance3D"]
+position = Vector3(3.4095, 3.44195, -7.2)
+rotation = Vector3(0, 0, 3.79609)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail406" parent="." type="MeshInstance3D"]
+position = Vector3(3.23045, 3.27397, -7.2)
+rotation = Vector3(0, 0, 4.05789)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail407" parent="." type="MeshInstance3D"]
+position = Vector3(3.10384, 3.06824, -7.2)
+rotation = Vector3(0, 0, 4.31969)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail408" parent="." type="MeshInstance3D"]
+position = Vector3(3.0383, 2.83878, -7.2)
+rotation = Vector3(0, 0, 4.58149)
+metadata/psx_disable = true
+mesh = SubResource("R128")
+
+[node name="Detail409" parent="." type="MeshInstance3D"]
+position = Vector3(1.0, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail410" parent="." type="MeshInstance3D"]
+position = Vector3(1.056, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail411" parent="." type="MeshInstance3D"]
+position = Vector3(1.112, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail412" parent="." type="MeshInstance3D"]
+position = Vector3(1.168, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail413" parent="." type="MeshInstance3D"]
+position = Vector3(1.224, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail414" parent="." type="MeshInstance3D"]
+position = Vector3(1.28, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail415" parent="." type="MeshInstance3D"]
+position = Vector3(5.0, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail416" parent="." type="MeshInstance3D"]
+position = Vector3(4.944, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail417" parent="." type="MeshInstance3D"]
+position = Vector3(4.888, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail418" parent="." type="MeshInstance3D"]
+position = Vector3(4.832, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail419" parent="." type="MeshInstance3D"]
+position = Vector3(4.776, 2.18, -7.01)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Detail420" parent="." type="MeshInstance3D"]
+position = Vector3(4.72, 2.18, -6.949)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R129")
+
+[node name="Spandrel421" parent="." type="CSGBox3D"]
+position = Vector3(-1.5, 0.73, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.3, 1.46, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Spandrel422" parent="." type="CSGBox3D"]
+position = Vector3(-1.5, 3.445, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.3, 1.11, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Detail423" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 1.46, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R130")
+
+[node name="Rain424" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 2.175, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R132")
+
+[node name="Guard425" parent="." type="StaticBody3D"]
+position = Vector3(-1.5, 2.175, 4.4)
+
+[node name="Collision426" parent="Guard425" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("R133")
+
+[node name="Detail427" parent="." type="MeshInstance3D"]
+position = Vector3(-2.15, 2.175, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R134")
+
+[node name="Detail428" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 2.175, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R134")
+
+[node name="Detail429" parent="." type="MeshInstance3D"]
+position = Vector3(-0.85, 2.175, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R134")
+
+[node name="Detail430" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 1.49, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R135")
+
+[node name="Detail431" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 2.4753, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R135")
+
+[node name="Detail432" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 2.89, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R135")
+
+[node name="Spandrel433" parent="." type="CSGBox3D"]
+position = Vector3(4.3, 0.49, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2.06, 0.98, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Spandrel434" parent="." type="CSGBox3D"]
+position = Vector3(4.3, 3.5, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(2.06, 1.0, 0.19)
+use_collision = true
+material = ExtResource("m3")
+
+[node name="Detail435" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 0.98, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R136")
+
+[node name="Rain436" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 1.99, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R137")
+
+[node name="Guard437" parent="." type="StaticBody3D"]
+position = Vector3(4.3, 1.99, 4.4)
+
+[node name="Collision438" parent="Guard437" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("R138")
+
+[node name="Detail439" parent="." type="MeshInstance3D"]
+position = Vector3(3.27, 1.99, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R139")
+
+[node name="Detail440" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 1.99, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R139")
+
+[node name="Detail441" parent="." type="MeshInstance3D"]
+position = Vector3(5.33, 1.99, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R139")
+
+[node name="Detail442" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 1.01, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R140")
+
+[node name="Detail443" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 2.4142, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R140")
+
+[node name="Detail444" parent="." type="MeshInstance3D"]
+position = Vector3(4.3, 3.0, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R140")
+
+[node name="Lintel445" parent="." type="CSGBox3D"]
+position = Vector3(-3.5, 3.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail446" parent="." type="MeshInstance3D"]
+position = Vector3(-3.5, 2.55, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail447" parent="." type="MeshInstance3D"]
+position = Vector3(-4.1, 1.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail448" parent="." type="MeshInstance3D"]
+position = Vector3(-2.9, 1.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Study" parent="." type="StaticBody3D"]
+position = Vector3(-4.1, 0, -1.2)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "Study"
+open_angle_deg = 95.0
+starts_open = true
+
+[node name="Collision450" parent="Study" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail451" parent="Study" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail452" parent="Study" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail453" parent="Study" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail454" parent="Study" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail455" parent="Study" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail456" parent="Study" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned457" parent="Study" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail458" parent="Study" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned459" parent="Study" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel460" parent="." type="CSGBox3D"]
+position = Vector3(3.4, 3.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail461" parent="." type="MeshInstance3D"]
+position = Vector3(3.4, 2.55, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail462" parent="." type="MeshInstance3D"]
+position = Vector3(2.8, 1.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail463" parent="." type="MeshInstance3D"]
+position = Vector3(4.0, 1.25, -1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Salon" parent="." type="StaticBody3D"]
+position = Vector3(2.8, 0, -1.2)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "Salon"
+open_angle_deg = 95.0
+
+[node name="Collision465" parent="Salon" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail466" parent="Salon" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail467" parent="Salon" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail468" parent="Salon" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail469" parent="Salon" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail470" parent="Salon" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail471" parent="Salon" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned472" parent="Salon" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail473" parent="Salon" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned474" parent="Salon" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel475" parent="." type="CSGBox3D"]
+position = Vector3(0.0, 3.25, -3.35)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail476" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 2.55, -3.35)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R151")
+
+[node name="Detail477" parent="." type="MeshInstance3D"]
+position = Vector3(-0.0, 1.25, -2.9)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="EnfiladeSouth" parent="." node_paths=PackedStringArray("paired_leaf") type="StaticBody3D"]
+position = Vector3(-0.0, 0, -2.9)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("door")
+target_id = "EnfiladeSouth"
+open_angle_deg = -95.0
+starts_open = true
+paired_leaf = NodePath("../EnfiladeNorth")
+
+[node name="Collision479" parent="EnfiladeSouth" type="CollisionShape3D"]
+position = Vector3(0.45, 1.24, 0)
+shape = SubResource("R152")
+
+[node name="Detail480" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.45, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R153")
+
+[node name="Detail481" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.45, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R154")
+
+[node name="Detail482" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.45, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R155")
+
+[node name="Detail483" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.45, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R156")
+
+[node name="Detail484" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.45, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R157")
+
+[node name="Detail485" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.76, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned486" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.76, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail487" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.76, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned488" parent="EnfiladeSouth" type="MeshInstance3D"]
+position = Vector3(0.76, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel489" parent="." type="CSGBox3D"]
+position = Vector3(0.0, 3.25, -4.25)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(0.9, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail490" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 2.55, -4.25)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R151")
+
+[node name="Detail491" parent="." type="MeshInstance3D"]
+position = Vector3(0.0, 1.25, -4.7)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="EnfiladeNorth" parent="." node_paths=PackedStringArray("paired_leaf") type="StaticBody3D"]
+position = Vector3(0.0, 0, -4.7)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("door")
+target_id = "EnfiladeNorth"
+open_angle_deg = 95.0
+starts_open = true
+paired_leaf = NodePath("../EnfiladeSouth")
+
+[node name="Collision493" parent="EnfiladeNorth" type="CollisionShape3D"]
+position = Vector3(-0.45, 1.24, 0)
+shape = SubResource("R152")
+
+[node name="Detail494" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.45, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R153")
+
+[node name="Detail495" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.45, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R154")
+
+[node name="Detail496" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.45, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R155")
+
+[node name="Detail497" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.45, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R156")
+
+[node name="Detail498" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.45, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R157")
+
+[node name="Detail499" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.76, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned500" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.76, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail501" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.76, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned502" parent="EnfiladeNorth" type="MeshInstance3D"]
+position = Vector3(-0.76, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel503" parent="." type="CSGBox3D"]
+position = Vector3(-4.5, 3.25, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail504" parent="." type="MeshInstance3D"]
+position = Vector3(-4.5, 2.55, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail505" parent="." type="MeshInstance3D"]
+position = Vector3(-5.1, 1.25, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail506" parent="." type="MeshInstance3D"]
+position = Vector3(-3.9, 1.25, 4.4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="FrontDoor" parent="." type="StaticBody3D"]
+position = Vector3(-5.1, 0, 4.4)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "FrontDoor"
+open_angle_deg = 95.0
+is_locked = true
+locked_message = "The night reception has just begun."
+prompt_text = "[E] Look through peephole"
+
+[node name="Collision508" parent="FrontDoor" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail509" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail510" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail511" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail512" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail513" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail514" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned515" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail516" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned517" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Turned518" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 1.6, 0)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R158")
+
+[node name="Turned519" parent="FrontDoor" type="MeshInstance3D"]
+position = Vector3(0.6, 1.6, 0)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R159")
+
+[node name="Lintel520" parent="." type="CSGBox3D"]
+position = Vector3(-1.5, 3.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail521" parent="." type="MeshInstance3D"]
+position = Vector3(-1.5, 2.55, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail522" parent="." type="MeshInstance3D"]
+position = Vector3(-2.1, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail523" parent="." type="MeshInstance3D"]
+position = Vector3(-0.9, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Bathroom" parent="." type="StaticBody3D"]
+position = Vector3(-2.1, 0, 1.2)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "Bathroom"
+open_angle_deg = -95.0
+
+[node name="Collision525" parent="Bathroom" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail526" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail527" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail528" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail529" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail530" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail531" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned532" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail533" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned534" parent="Bathroom" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel535" parent="." type="CSGBox3D"]
+position = Vector3(1.3, 3.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail536" parent="." type="MeshInstance3D"]
+position = Vector3(1.3, 2.55, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail537" parent="." type="MeshInstance3D"]
+position = Vector3(0.7, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail538" parent="." type="MeshInstance3D"]
+position = Vector3(1.9, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Pantry" parent="." type="StaticBody3D"]
+position = Vector3(0.7, 0, 1.2)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "Pantry"
+open_angle_deg = 95.0
+is_locked = true
+locked_message = "Sealed from the inside. Wait — why?"
+prompt_text = "[E] Try door"
+
+[node name="Collision540" parent="Pantry" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail541" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail542" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail543" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail544" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail545" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail546" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned547" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail548" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned549" parent="Pantry" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel550" parent="." type="CSGBox3D"]
+position = Vector3(4.25, 3.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail551" parent="." type="MeshInstance3D"]
+position = Vector3(4.25, 2.55, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail552" parent="." type="MeshInstance3D"]
+position = Vector3(3.65, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail553" parent="." type="MeshInstance3D"]
+position = Vector3(4.85, 1.25, 1.2)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Kitchen" parent="." type="StaticBody3D"]
+position = Vector3(3.65, 0, 1.2)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("door")
+target_id = "Kitchen"
+open_angle_deg = -95.0
+
+[node name="Collision555" parent="Kitchen" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail556" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail557" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail558" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail559" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail560" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail561" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned562" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail563" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned564" parent="Kitchen" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Lintel565" parent="." type="CSGBox3D"]
+position = Vector3(6.0, 3.25, 2.85)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+size = Vector3(1.2, 1.5, 0.18)
+use_collision = true
+material = ExtResource("m2")
+
+[node name="Detail566" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 2.55, 2.85)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R141")
+
+[node name="Detail567" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 1.25, 3.45)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="Detail568" parent="." type="MeshInstance3D"]
+position = Vector3(6.0, 1.25, 2.25)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R142")
+
+[node name="BackStairs" parent="." type="StaticBody3D"]
+position = Vector3(6.0, 0, 3.45)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("door")
+target_id = "BackStairs"
+open_angle_deg = 95.0
+is_locked = true
+locked_message = "Cold draft coming from the black staircase."
+prompt_text = "[E] Try door"
+
+[node name="Collision570" parent="BackStairs" type="CollisionShape3D"]
+position = Vector3(0.6, 1.24, 0)
+shape = SubResource("R143")
+
+[node name="Detail571" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(0.6, 1.24, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R144")
+
+[node name="Detail572" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R145")
+
+[node name="Detail573" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(0.6, 0.56, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R146")
+
+[node name="Detail574" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R147")
+
+[node name="Detail575" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(0.6, 1.76, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R148")
+
+[node name="Detail576" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, -0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned577" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, -0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Detail578" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(1.06, 1.08, 0.062)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R149")
+
+[node name="Turned579" parent="BackStairs" type="MeshInstance3D"]
+position = Vector3(1.06, 1.11, 0.112)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R150")
+
+[node name="Desk580" parent="." instance=ExtResource("Desk580")]
+position = Vector3(-3.36, 0, -5.14)
+rotation = Vector3(0, 0, 0)
+
+[node name="RotaryPhone581" parent="." instance=ExtResource("RotaryPhone581")]
+position = Vector3(-3.32, 0.83, -4.87)
+rotation = Vector3(0, 0, 0)
+
+[node name="Armchair582" parent="." instance=ExtResource("Armchair582")]
+position = Vector3(-3.45, 0, -6.34)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Armchair583" parent="." instance=ExtResource("Armchair583")]
+position = Vector3(-4.53, 0, -3.77)
+rotation = Vector3(0, 2.45, 0)
+
+[node name="Rug584" parent="." instance=ExtResource("Rug584")]
+position = Vector3(-3.22, 0, -4.41)
+rotation = Vector3(0, 0, 0)
+
+[node name="Bookshelf585" parent="." instance=ExtResource("Bookshelf585")]
+position = Vector3(-5.61, 0, -5.79)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="TiledStove586" parent="." instance=ExtResource("TiledStove586")]
+position = Vector3(-5.21, 0, -2.02)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="FramedPainting587" parent="." instance=ExtResource("FramedPainting587")]
+position = Vector3(-5.79, 2.19, -3.72)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Couch588" parent="." instance=ExtResource("Couch588")]
+position = Vector3(5.34, 0, -4.47)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Armchair589" parent="." instance=ExtResource("Armchair589")]
+position = Vector3(2.02, 0, -5.79)
+rotation = Vector3(0, 0.68, 0)
+
+[node name="TiledStove590" parent="." instance=ExtResource("TiledStove590")]
+position = Vector3(5.26, 0, -2.02)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Bookshelf591" parent="." instance=ExtResource("Bookshelf591")]
+position = Vector3(0.39, 0, -5.97)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="GrandfatherClock592" parent="." instance=ExtResource("GrandfatherClock592")]
+position = Vector3(0.63, 0, -1.78)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Rug593" parent="." instance=ExtResource("Rug593")]
+position = Vector3(3.23, 0, -4.16)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="FramedPainting594" parent="." instance=ExtResource("FramedPainting594")]
+position = Vector3(5.81, 2.26, -4.47)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="FramedPainting595" parent="." instance=ExtResource("FramedPainting595")]
+position = Vector3(-0.8, 2.16, -1.05)
+rotation = Vector3(0, 0, 0)
+
+[node name="GrandfatherClock596" parent="." instance=ExtResource("GrandfatherClock596")]
+position = Vector3(-5.55, 0, 2.26)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Cabinet597" parent="." type="CSGBox3D"]
+position = Vector3(-2.29, 0.44, 2.93)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.69, 0.87, 1.61)
+use_collision = true
+material = ExtResource("m6")
+
+[node name="Detail598" parent="." type="MeshInstance3D"]
+position = Vector3(-2.29, 0.9, 2.93)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R160")
+
+[node name="Detail599" parent="." type="MeshInstance3D"]
+position = Vector3(-2.29, 0.94, 2.93)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R161")
+
+[node name="Detail600" parent="." type="MeshInstance3D"]
+position = Vector3(-2.59, 1, 2.93)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R162")
+
+[node name="Detail601" parent="." type="MeshInstance3D"]
+position = Vector3(-1.99, 1, 2.93)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R162")
+
+[node name="Cabinet602" parent="." type="CSGBox3D"]
+position = Vector3(3.11, 0.44, 3.39)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+size = Vector3(0.69, 0.87, 1.61)
+use_collision = true
+material = ExtResource("m5")
+
+[node name="Detail603" parent="." type="MeshInstance3D"]
+position = Vector3(3.11, 0.9, 3.39)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R160")
+
+[node name="Turned604" parent="." type="MeshInstance3D"]
+position = Vector3(3.11, 0.957, 3.05)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R163")
+
+[node name="Turned605" parent="." type="MeshInstance3D"]
+position = Vector3(3.11, 0.957, 3.71)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R163")
+
+[node name="Turned606" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 3.68, -3.65)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R164")
+
+[node name="Turned607" parent="." type="MeshInstance3D"]
+position = Vector3(-3, 3.36, -3.65)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R165")
+
+[node name="Detail608" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 3.21, -3.475)
+rotation = Vector3(0, 0.0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned609" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 3.28, -3.3)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail610" parent="." type="MeshInstance3D"]
+position = Vector3(-2.825, 3.21, -3.65)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned611" parent="." type="MeshInstance3D"]
+position = Vector3(-2.65, 3.28, -3.65)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail612" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 3.21, -3.825)
+rotation = Vector3(0, 3.14159, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned613" parent="." type="MeshInstance3D"]
+position = Vector3(-3.0, 3.28, -4.0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail614" parent="." type="MeshInstance3D"]
+position = Vector3(-3.175, 3.21, -3.65)
+rotation = Vector3(0, 4.71239, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned615" parent="." type="MeshInstance3D"]
+position = Vector3(-3.35, 3.28, -3.65)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Pendant616" parent="." type="OmniLight3D"]
+position = Vector3(-3, 3.04, -3.65)
+light_color = Color(1.0,0.7176,0.451,1)
+light_energy = 3.4
+omni_range = 5.6
+shadow_enabled = true
+
+[node name="Turned617" parent="." type="MeshInstance3D"]
+position = Vector3(3, 3.68, -4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R164")
+
+[node name="Turned618" parent="." type="MeshInstance3D"]
+position = Vector3(3, 3.36, -4)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R165")
+
+[node name="Detail619" parent="." type="MeshInstance3D"]
+position = Vector3(3.0, 3.21, -3.825)
+rotation = Vector3(0, 0.0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned620" parent="." type="MeshInstance3D"]
+position = Vector3(3.0, 3.28, -3.65)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail621" parent="." type="MeshInstance3D"]
+position = Vector3(3.175, 3.21, -4.0)
+rotation = Vector3(0, 1.5708, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned622" parent="." type="MeshInstance3D"]
+position = Vector3(3.35, 3.28, -4.0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail623" parent="." type="MeshInstance3D"]
+position = Vector3(3.0, 3.21, -4.175)
+rotation = Vector3(0, 3.14159, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned624" parent="." type="MeshInstance3D"]
+position = Vector3(3.0, 3.28, -4.35)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Detail625" parent="." type="MeshInstance3D"]
+position = Vector3(2.825, 3.21, -4.0)
+rotation = Vector3(0, 4.71239, 0)
+metadata/psx_disable = true
+mesh = SubResource("R166")
+
+[node name="Turned626" parent="." type="MeshInstance3D"]
+position = Vector3(2.65, 3.28, -4.0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Pendant627" parent="." type="OmniLight3D"]
+position = Vector3(3, 3.04, -4)
+light_color = Color(1.0,0.7176,0.451,1)
+light_energy = 3.65
+omni_range = 5.8
+shadow_enabled = true
+
+[node name="Turned628" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.68, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R164")
+
+[node name="Turned629" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.36, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R165")
+
+[node name="Turned630" parent="." type="MeshInstance3D"]
+position = Vector3(0, 3.28, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Pendant631" parent="." type="OmniLight3D"]
+position = Vector3(0, 3.04, 0)
+light_color = Color(1.0,0.7176,0.451,1)
+light_energy = 1.6
+omni_range = 4.65
+shadow_enabled = true
+
+[node name="Turned632" parent="." type="MeshInstance3D"]
+position = Vector3(4.42, 3.68, 2.76)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R164")
+
+[node name="Turned633" parent="." type="MeshInstance3D"]
+position = Vector3(4.42, 3.36, 2.76)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R165")
+
+[node name="Turned634" parent="." type="MeshInstance3D"]
+position = Vector3(4.42, 3.28, 2.76)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R167")
+
+[node name="Pendant635" parent="." type="OmniLight3D"]
+position = Vector3(4.42, 3.04, 2.76)
+light_color = Color(1.0,0.7176,0.451,1)
+light_energy = 2.3
+omni_range = 3.86
+shadow_enabled = true
+
+[node name="Skylight636" parent="." type="OmniLight3D"]
+position = Vector3(-3, 2.52, -7.84)
+light_color = Color(0.5686,0.7255,0.9608,1)
+light_energy = 1.16
+omni_range = 3.6
+shadow_enabled = false
+
+[node name="Skylight637" parent="." type="OmniLight3D"]
+position = Vector3(3, 2.52, -6.75)
+light_color = Color(0.5686,0.7255,0.9608,1)
+light_energy = 1.16
+omni_range = 3.6
+shadow_enabled = false
+
+[node name="Skylight638" parent="." type="OmniLight3D"]
+position = Vector3(4.38, 2.52, 4.03)
+light_color = Color(0.5686,0.7255,0.9608,1)
+light_energy = 1.16
+omni_range = 3.6
+shadow_enabled = false
+
+[node name="Skylight639" parent="." type="OmniLight3D"]
+position = Vector3(-1.5, 2.52, 4)
+light_color = Color(0.5686,0.7255,0.9608,1)
+light_energy = 1.16
+omni_range = 3.6
+shadow_enabled = false
+
+[node name="Player" parent="." instance=ExtResource("Player")]
+position = Vector3(-3.38, 0.06, -1.82)
+rotation = Vector3(0, 0, 0)
+
+[node name="DebugPromptHUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("hud")]
+player = NodePath("../Player")

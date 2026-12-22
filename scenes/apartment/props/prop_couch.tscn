@@ -1,0 +1,327 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/apartment/materials/05_wood_dark_walnut.tres" id="m5"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/10_ad8447.tres" id="m10"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/12_67332c.tres" id="m12"]
+
+[sub_resource type="BoxShape3D" id="R0"]
+size = Vector3(2.18, 0.87, 0.82)
+
+[sub_resource type="CylinderMesh" id="R1"]
+material = ExtResource("m5")
+top_radius = 0.067
+bottom_radius = 0.038
+height = 0.32
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R2"]
+material = ExtResource("m10")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.035
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="R3"]
+material = ExtResource("m5")
+size = Vector3(2.18, 0.14, 0.82)
+
+[sub_resource type="BoxMesh" id="R4"]
+material = ExtResource("m12")
+size = Vector3(2.0, 0.19, 0.72)
+
+[sub_resource type="BoxMesh" id="R5"]
+material = ExtResource("m12")
+size = Vector3(2.06, 0.79, 0.19)
+
+[sub_resource type="BoxMesh" id="R6"]
+material = ExtResource("m5")
+size = Vector3(2.18, 0.07, 0.21)
+
+[sub_resource type="BoxMesh" id="R7"]
+material = ExtResource("m12")
+size = Vector3(0.14, 0.47, 0.81)
+
+[sub_resource type="CylinderMesh" id="R8"]
+material = ExtResource("m5")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.89
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R9"]
+material = ExtResource("m10")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.018
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="R10"]
+material = ExtResource("m10")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.025
+radial_segments = 12
+rings = 1
+
+[node name="Couch" type="StaticBody3D"]
+
+
+[node name="Collision1" parent="." type="CollisionShape3D"]
+position = Vector3(0, 0.435, 0)
+shape = SubResource("R0")
+
+[node name="Turned2" parent="." type="MeshInstance3D"]
+position = Vector3(-0.99, 0.16, -0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Turned3" parent="." type="MeshInstance3D"]
+position = Vector3(-0.99, 0.055, -0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Turned4" parent="." type="MeshInstance3D"]
+position = Vector3(-0.99, 0.16, 0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Turned5" parent="." type="MeshInstance3D"]
+position = Vector3(-0.99, 0.055, 0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Turned6" parent="." type="MeshInstance3D"]
+position = Vector3(0.99, 0.16, -0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Turned7" parent="." type="MeshInstance3D"]
+position = Vector3(0.99, 0.055, -0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Turned8" parent="." type="MeshInstance3D"]
+position = Vector3(0.99, 0.16, 0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R1")
+
+[node name="Turned9" parent="." type="MeshInstance3D"]
+position = Vector3(0.99, 0.055, 0.31)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R2")
+
+[node name="Detail10" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.33, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R3")
+
+[node name="Detail11" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.48, 0.03)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R4")
+
+[node name="Detail12" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.81, -0.32)
+rotation = Vector3(-0.14, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Detail13" parent="." type="MeshInstance3D"]
+position = Vector3(0, 1.21, -0.38)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R6")
+
+[node name="Detail14" parent="." type="MeshInstance3D"]
+position = Vector3(-1.025, 0.59, 0.02)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Turned15" parent="." type="MeshInstance3D"]
+position = Vector3(-1.025, 0.84, 0.02)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Turned16" parent="." type="MeshInstance3D"]
+position = Vector3(-1.025, 0.84, 0.48)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Detail17" parent="." type="MeshInstance3D"]
+position = Vector3(1.025, 0.59, 0.02)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Turned18" parent="." type="MeshInstance3D"]
+position = Vector3(1.025, 0.84, 0.02)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Turned19" parent="." type="MeshInstance3D"]
+position = Vector3(1.025, 0.84, 0.48)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Turned20" parent="." type="MeshInstance3D"]
+position = Vector3(-0.86, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned21" parent="." type="MeshInstance3D"]
+position = Vector3(-0.64, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned22" parent="." type="MeshInstance3D"]
+position = Vector3(-0.42, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned23" parent="." type="MeshInstance3D"]
+position = Vector3(-0.2, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned24" parent="." type="MeshInstance3D"]
+position = Vector3(0.02, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned25" parent="." type="MeshInstance3D"]
+position = Vector3(0.24, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned26" parent="." type="MeshInstance3D"]
+position = Vector3(0.46, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned27" parent="." type="MeshInstance3D"]
+position = Vector3(0.68, 0.69, -0.19)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned28" parent="." type="MeshInstance3D"]
+position = Vector3(-0.86, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned29" parent="." type="MeshInstance3D"]
+position = Vector3(-0.64, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned30" parent="." type="MeshInstance3D"]
+position = Vector3(-0.42, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned31" parent="." type="MeshInstance3D"]
+position = Vector3(-0.2, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned32" parent="." type="MeshInstance3D"]
+position = Vector3(0.02, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned33" parent="." type="MeshInstance3D"]
+position = Vector3(0.24, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned34" parent="." type="MeshInstance3D"]
+position = Vector3(0.46, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned35" parent="." type="MeshInstance3D"]
+position = Vector3(0.68, 0.87, -0.215)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned36" parent="." type="MeshInstance3D"]
+position = Vector3(-0.86, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned37" parent="." type="MeshInstance3D"]
+position = Vector3(-0.64, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned38" parent="." type="MeshInstance3D"]
+position = Vector3(-0.42, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned39" parent="." type="MeshInstance3D"]
+position = Vector3(-0.2, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned40" parent="." type="MeshInstance3D"]
+position = Vector3(0.02, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned41" parent="." type="MeshInstance3D"]
+position = Vector3(0.24, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned42" parent="." type="MeshInstance3D"]
+position = Vector3(0.46, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned43" parent="." type="MeshInstance3D"]
+position = Vector3(0.68, 1.05, -0.24)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
