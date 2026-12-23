@@ -28,7 +28,7 @@ func _on_interacted(_interactor: Node) -> void:
 
 
 func _update_switch() -> void:
-	prompt_text = "[E] Turn lamp off" if light.visible else "[E] Turn lamp on"
+	prompt_text = "ACT_OFF" if light.visible else "ACT_ON"
 	prompt_changed.emit(get_display_prompt())
 
 
@@ -47,5 +47,5 @@ func _discover() -> void:
 
 func _mark_found() -> void:
 	supports_focus = false
-	prompt_text = "[E] Inspect  ·  Clue recorded"
+	prompt_text = "ACT_INSPECT  ·  Clue recorded"
 	prompt_changed.emit(get_display_prompt())

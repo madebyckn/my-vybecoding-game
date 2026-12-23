@@ -1,0 +1,102 @@
+extends CanvasLayer
+
+signal language_changed
+
+const FONT: Font = preload("res://assets/fonts/Serif.ttf")
+const OPTIONS: String = "user://preferences.cfg"
+
+var panel: ColorRect
+var page: VBoxContainer
+var title: Label
+var in_settings: bool = false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 40
+	for locale: String in ["ru", "en"]:
+		var catalog: Translation = load("res://localization/%s.po" % locale) as Translation
+		TranslationServer.add_translation(catalog)
+	var config: ConfigFile = ConfigFile.new()
+	config.load(OPTIONS)
+	TranslationServer.set_locale("en" if config.get_value("ui", "language", "ru") == "en" else "ru")
+	panel = ColorRect.new()
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.color = Color("100f12dc")
+	panel.hide()
+	var center: CenterContainer = CenterContainer.new()
+	panel.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	page = VBoxContainer.new()
+	center.add_child(page)
+	page.add_theme_constant_override("separation", 14)
+	page.custom_minimum_size.x = 430
+	title = Label.new()
+	page.add_child(title)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", FONT)
+	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_color_override("font_color", Color("dfbf83"))
+	page.add_child(HSeparator.new())
+	_menu(false)
+
+
+func _menu(settings: bool) -> void:
+	in_settings = settings
+	while page.get_child_count() > 2:
+		page.get_child(2).free()
+	title.text = "UI_LANGUAGE" if settings else "UI_PAUSE"
+	if settings:
+		_button("Русский", _select.bind("ru"))
+		_button("English", _select.bind("en"))
+		_button("UI_BACK", _menu.bind(false))
+	else:
+		_button("UI_RESUME", _pause.bind(false))
+		_button("UI_SETTINGS", _menu.bind(true))
+		_button("UI_EXIT", get_tree().quit)
+		var hint: Label = Label.new()
+		page.add_child(hint)
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint.add_theme_font_override("font", FONT)
+		hint.text = "UI_KEYS"
+
+
+func _button(key: String, action: Callable) -> void:
+	var button: Button = Button.new()
+	page.add_child(button)
+	button.flat = true
+	button.text = key
+	button.add_theme_font_override("font", FONT)
+	button.add_theme_font_size_override("font_size", 26)
+	button.add_theme_color_override("font_color", Color("f5e8cd"))
+	button.add_theme_color_override("font_hover_color", Color("dbad61"))
+	button.pressed.connect(action, CONNECT_DEFERRED)
+
+
+func _select(locale: String) -> void:
+	TranslationServer.set_locale(locale)
+	var data: ConfigFile = ConfigFile.new()
+	data.load(OPTIONS)
+	data.set_value("ui", "language", locale)
+	if data.save(OPTIONS) != OK:
+		push_warning("Cannot save language")
+	language_changed.emit()
+	_menu(false)
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		if panel.visible and in_settings:
+			_menu(false)
+		else:
+			_pause(not panel.visible)
+
+
+func _pause(value: bool) -> void:
+	panel.visible = value
+	get_tree().paused = value
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
+	if value:
+		_menu(false)

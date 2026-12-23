@@ -55,7 +55,7 @@ rings = 1
 [node name="Telephone" type="StaticBody3D"]
 script = ExtResource("phone")
 target_id = "rotary_phone"
-prompt_text = "[E] Telephone — the line is silent."
+prompt_text = "ACT_PHONE"
 
 [node name="Collision1" parent="." type="CollisionShape3D"]
 position = Vector3(0, 0.155, 0)

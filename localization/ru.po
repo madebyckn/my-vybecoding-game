@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "UI_PAUSE"
+msgstr "Пауза"
+
+msgid "UI_LANGUAGE"
+msgstr "Язык"
+
+msgid "UI_SETTINGS"
+msgstr "Настройки"
+
+msgid "UI_RESUME"
+msgstr "Продолжить"
+
+msgid "UI_EXIT"
+msgstr "Выйти из игры"
+
+msgid "UI_BACK"
+msgstr "Назад"
+
+msgid "UI_KEYS"
+msgstr "WASD — движение   ·   Shift — бег   ·   F — фонарь\nE / ЛКМ — действие   ·   ПКМ — сосредоточиться"
+
+msgid "UI_STATUS"
+msgstr "Фонарь: %s   ·   Рассудок: %.0f   ·   Улики: %d"
+
+msgid "ON"
+msgstr "вкл."
+
+msgid "OFF"
+msgstr "выкл."
+
+msgid "FOUND"
+msgstr "Улика найдена"
+
+msgid "ACT_OPEN"
+msgstr "[E] Открыть"
+
+msgid "ACT_CLOSE"
+msgstr "[E] Закрыть"
+
+msgid "ACT_USE"
+msgstr "[E] Взаимодействовать"
+
+msgid "ACT_INSPECT"
+msgstr "[E] Осмотреть"
+
+msgid "ACT_FOCUS"
+msgstr "[Удерживайте ПКМ] Сосредоточиться"
+
+msgid "ACT_OFF"
+msgstr "[E] Выключить лампу"
+
+msgid "ACT_ON"
+msgstr "[E] Включить лампу"
+
+msgid "ACT_RECORDED"
+msgstr "[E] Осмотреть  ·  Улика записана"
+
+msgid "ACT_LOOK"
+msgstr "[E] Взглянуть в глазок"
+
+msgid "ACT_TRY"
+msgstr "[E] Проверить дверь"
+
+msgid "ACT_ENTRY"
+msgstr "Вечерний приём только начался."
+
+msgid "ACT_STORE"
+msgstr "Заперто изнутри. Почему?"
+
+msgid "ACT_STAIRS"
+msgstr "С чёрной лестницы тянет холодом."
+
+msgid "ACT_PHONE"
+msgstr "[E] Телефон — в трубке тишина."
+
+msgid "ACT_LOCKED"
+msgstr "Заперто."

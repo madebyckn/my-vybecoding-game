@@ -9,7 +9,7 @@ signal focus_completed(interactor: Node)
 signal prompt_changed(text: String)
 
 @export var target_id: String = ""
-@export var prompt_text: String = "[E] Interact"
+@export var prompt_text: String = "ACT_USE"
 @export var focus_prompt_text: String = ""
 @export var can_interact: bool = true
 @export var supports_focus: bool = false

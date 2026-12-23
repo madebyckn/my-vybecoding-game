@@ -3,7 +3,7 @@ extends Interactable3D
 ## The body origin is the hinge, so the collision and handle follow the leaf.
 
 @export var is_locked: bool = false
-@export var locked_message: String = "Locked."
+@export var locked_message: String = "ACT_LOCKED"
 @export var open_angle_deg: float = 95.0
 @export var open_duration: float = 0.65
 @export var paired_leaf: Door3D
@@ -59,5 +59,5 @@ func _finish() -> void:
 
 
 func _update_prompt() -> void:
-	prompt_text = _idle_prompt if is_locked else ("[E] Close" if _open else "[E] Open")
+	prompt_text = _idle_prompt if is_locked else ("ACT_CLOSE" if _open else "ACT_OPEN")
 	prompt_changed.emit(prompt_text)

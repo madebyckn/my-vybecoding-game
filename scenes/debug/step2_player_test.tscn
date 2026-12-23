@@ -183,9 +183,9 @@ collision_layer = 2
 script = ExtResource("3_prop")
 target_id = "test_clue"
 mode = 1
-prompt_text = "[E] Inspect"
+prompt_text = "ACT_INSPECT"
 supports_focus = true
-focus_prompt_text = "[Hold RMB] Focus"
+focus_prompt_text = "ACT_FOCUS"
 clue_id = "test_clue_01"
 
 [node name="Mesh" type="MeshInstance3D" parent="TestClueCube"]

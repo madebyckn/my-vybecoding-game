@@ -16,3 +16,8 @@ The playable scenes use original geometry and Pillow textures. No external downl
 ## Integration
 
 Use the original PSX scenes as the style reference. Put extracted, licensed assets in individual subfolders here. Replace visual children in the matching prop scene while retaining its root, collision, scripts and origin. Use metre units, nearest sampling and 128–256 px maps. Match dark walnut, oxblood, oxidized green and aged brass. Keep mesh detail low and avoid baked modern lighting. The window scene uses compressed distances.
+
+## Step 3.1 shipped resources
+
+- PT Serif Regular by ParaType Ltd., [upstream font](https://github.com/google/fonts/blob/main/ofl/ptserif/PT_Serif-Web-Regular.ttf), SIL OFL 1.1. Renamed file only, assets/fonts/Serif.ttf. Retain assets/fonts/OFL.txt with redistribution including copyright and reserved names.
+- Original project art in assets/models/profiles/*.obj, assets/textures/psx/velvet.png and scenes/apartment. Generated locally with tools/asset_generation, no third-party art or license requirements added. Project rights apply.

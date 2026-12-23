@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "UI_PAUSE"
+msgstr "Pause"
+
+msgid "UI_LANGUAGE"
+msgstr "Language"
+
+msgid "UI_SETTINGS"
+msgstr "Settings"
+
+msgid "UI_RESUME"
+msgstr "Resume"
+
+msgid "UI_EXIT"
+msgstr "Quit Game"
+
+msgid "UI_BACK"
+msgstr "Back"
+
+msgid "UI_KEYS"
+msgstr "WASD — Move   ·   Shift — Sprint   ·   F — Flashlight\nE / LMB — Interact   ·   RMB — Focus"
+
+msgid "UI_STATUS"
+msgstr "Flashlight: %s   ·   Sanity: %.0f   ·   Clues: %d"
+
+msgid "ON"
+msgstr "On"
+
+msgid "OFF"
+msgstr "Off"
+
+msgid "FOUND"
+msgstr "Clue discovered"
+
+msgid "ACT_OPEN"
+msgstr "[E] Open"
+
+msgid "ACT_CLOSE"
+msgstr "[E] Close"
+
+msgid "ACT_USE"
+msgstr "[E] Interact"
+
+msgid "ACT_INSPECT"
+msgstr "[E] Inspect"
+
+msgid "ACT_FOCUS"
+msgstr "[Hold RMB] Focus"
+
+msgid "ACT_OFF"
+msgstr "[E] Turn lamp off"
+
+msgid "ACT_ON"
+msgstr "[E] Turn lamp on"
+
+msgid "ACT_RECORDED"
+msgstr "[E] Inspect  ·  Clue recorded"
+
+msgid "ACT_LOOK"
+msgstr "[E] Look through peephole"
+
+msgid "ACT_TRY"
+msgstr "[E] Try door"
+
+msgid "ACT_ENTRY"
+msgstr "The night reception has just begun."
+
+msgid "ACT_STORE"
+msgstr "Sealed from the inside. Wait — why?"
+
+msgid "ACT_STAIRS"
+msgstr "Cold draft coming from the black staircase."
+
+msgid "ACT_PHONE"
+msgstr "[E] Telephone — the line is silent."
+
+msgid "ACT_LOCKED"
+msgstr "Locked."
