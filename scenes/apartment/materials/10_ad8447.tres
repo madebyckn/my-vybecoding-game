@@ -1,6 +1,11 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/textures/atelier/brass.png" id="1"]
+
 [resource]
-texture_filter = 0
-roughness = 0.86
-albedo_color = Color(0.6784,0.5176,0.2784,1)
+texture_filter = 5
+roughness = 0.47
+albedo_texture = ExtResource("1")
+uv1_triplanar = true
+uv1_scale = Vector3(1, 1, 1)
+metallic = 0.56

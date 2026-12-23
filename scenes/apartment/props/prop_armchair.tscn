@@ -2,8 +2,9 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/profiles/leg.obj" id="leg"]
 [ext_resource type="ArrayMesh" path="res://assets/models/profiles/velvet.obj" id="velvet"]
-[ext_resource type="ArrayMesh" path="res://assets/models/profiles/back.obj" id="back"]
-[ext_resource type="ArrayMesh" path="res://assets/models/profiles/edge.obj" id="edge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/armchair12.obj" id="armchair12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/armchair5.obj" id="armchair5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/armchair10.obj" id="armchair10"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/05_wood_dark_walnut.tres" id="m5"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/10_ad8447.tres" id="m10"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/12_67332c.tres" id="m12"]
@@ -22,22 +23,6 @@ rings = 1
 [sub_resource type="BoxMesh" id="R2"]
 material = ExtResource("m5")
 size = Vector3(0.9, 0.14, 0.82)
-
-[sub_resource type="CylinderMesh" id="R3"]
-material = ExtResource("m10")
-top_radius = 0.055
-bottom_radius = 0.055
-height = 0.018
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="R4"]
-material = ExtResource("m10")
-top_radius = 0.019
-bottom_radius = 0.019
-height = 0.025
-radial_segments = 12
-rings = 1
 
 [node name="Armchair" type="StaticBody3D"]
 
@@ -110,29 +95,13 @@ mesh = SubResource("R2")
 
 [node name="Velvet11" parent="." type="MeshInstance3D"]
 position = Vector3(0, 0.48, 0.03)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.36, 0.115, 0.385)
+rotation = Vector3(0.0, 0, 0.0)
+scale = Vector3(0.36, 0.123, 0.385)
 metadata/psx_disable = true
 mesh = ExtResource("velvet")
 material_override = ExtResource("m12")
 
-[node name="Back12" parent="." type="MeshInstance3D"]
-position = Vector3(0, 0.81, -0.32)
-rotation = Vector3(-0.14, 0, 0)
-scale = Vector3(0.45, 0.445, 0.145)
-metadata/psx_disable = true
-mesh = ExtResource("back")
-material_override = ExtResource("m12")
-
-[node name="Back13" parent="." type="MeshInstance3D"]
-position = Vector3(0, 0.84, -0.419)
-rotation = Vector3(-0.14, 0, 0)
-scale = Vector3(0.4775, 0.46, 0.115)
-metadata/psx_disable = true
-mesh = ExtResource("back")
-material_override = ExtResource("m5")
-
-[node name="Velvet14" parent="." type="MeshInstance3D"]
+[node name="Velvet12" parent="." type="MeshInstance3D"]
 position = Vector3(-0.385, 0.59, 0.02)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.11, 0.245, 0.43)
@@ -140,21 +109,7 @@ metadata/psx_disable = true
 mesh = ExtResource("velvet")
 material_override = ExtResource("m12")
 
-[node name="Edge15" parent="." type="MeshInstance3D"]
-position = Vector3(-0.385, 0.8, 0.02)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.1275, 0.1095, 0.46)
-metadata/psx_disable = true
-mesh = ExtResource("edge")
-material_override = ExtResource("m12")
-
-[node name="Turned16" parent="." type="MeshInstance3D"]
-position = Vector3(-0.385, 0.84, 0.48)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R3")
-
-[node name="Velvet17" parent="." type="MeshInstance3D"]
+[node name="Velvet13" parent="." type="MeshInstance3D"]
 position = Vector3(0.385, 0.59, 0.02)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.11, 0.245, 0.43)
@@ -162,70 +117,20 @@ metadata/psx_disable = true
 mesh = ExtResource("velvet")
 material_override = ExtResource("m12")
 
-[node name="Edge18" parent="." type="MeshInstance3D"]
-position = Vector3(0.385, 0.8, 0.02)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.1275, 0.1095, 0.46)
+[node name="armchair12" parent="." type="MeshInstance3D"]
 metadata/psx_disable = true
-mesh = ExtResource("edge")
+cast_shadow = 0
+mesh = ExtResource("armchair12")
 material_override = ExtResource("m12")
 
-[node name="Turned19" parent="." type="MeshInstance3D"]
-position = Vector3(0.385, 0.84, 0.48)
-rotation = Vector3(1.5708, 0, 0)
+[node name="armchair5" parent="." type="MeshInstance3D"]
 metadata/psx_disable = true
-mesh = SubResource("R3")
+cast_shadow = 0
+mesh = ExtResource("armchair5")
+material_override = ExtResource("m5")
 
-[node name="Turned20" parent="." type="MeshInstance3D"]
-position = Vector3(-0.22, 0.69, -0.156)
-rotation = Vector3(1.5708, 0, 0)
+[node name="armchair10" parent="." type="MeshInstance3D"]
 metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned21" parent="." type="MeshInstance3D"]
-position = Vector3(0.0, 0.69, -0.156)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned22" parent="." type="MeshInstance3D"]
-position = Vector3(0.22, 0.69, -0.156)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned23" parent="." type="MeshInstance3D"]
-position = Vector3(-0.22, 0.87, -0.181)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned24" parent="." type="MeshInstance3D"]
-position = Vector3(0.0, 0.87, -0.181)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned25" parent="." type="MeshInstance3D"]
-position = Vector3(0.22, 0.87, -0.181)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned26" parent="." type="MeshInstance3D"]
-position = Vector3(-0.22, 1.05, -0.206)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned27" parent="." type="MeshInstance3D"]
-position = Vector3(0.0, 1.05, -0.206)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
-
-[node name="Turned28" parent="." type="MeshInstance3D"]
-position = Vector3(0.22, 1.05, -0.206)
-rotation = Vector3(1.5708, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R4")
+cast_shadow = 0
+mesh = ExtResource("armchair10")
+material_override = ExtResource("m10")

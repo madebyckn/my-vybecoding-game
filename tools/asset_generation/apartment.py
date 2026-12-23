@@ -1,86 +1,38 @@
 from pathlib import Path
 from math import *
 import random as r
-from PIL import Image, ImageDraw
+
 r.seed(73)
 base=Path('scenes/apartment')
-tex=Path('assets/textures/psx')
-for p in (base/'props',tex,base/'materials'): p.mkdir(parents=True,exist_ok=True)
-names='parquet_herringbone wallpaper_spb_green wallpaper_corridor plaster_worn tile_bathroom wood_dark_walnut stove_tiles_white rug_vintage dusk'.split()
+import ornaments as art
 def rgb(h):return tuple(bytes.fromhex(h))
-for n,h in enumerate('935938 445949 673939 b1a38b 8f9992 75432c d5cbb3 842932 576377'.split()):
- im=Image.new('RGB',(256,256),rgb(h)); d=ImageDraw.Draw(im)
- for y in range(256):
-  for x in range(256):
-   a,b=x%64,y%64
-   v=0
-   if n==0:
-    u,w=(x+y)%256,(x-y)%256
-    if (u//16-w//16)%8>=4:u,w=w,(u+16)%256
-    v=sin(w*6+sin(u*pi/32))*9+((w//16*37+((u//16-w//16)%16)//8*13)%46)-21
-    if w%16<2 or (u-w//16*16)%256<2 or (u-w//16*16)%128<2:v=-46
-   if n==1:
-    t=abs((a+32*(y//64))%64-32)
-    v=18 if abs(t-13-8*cos(b*pi/32))<1.7 or t<2 or (t-6)**2+(b-29)**2*.42<21 or (t-9)**2+(b-44)**2<10 else -3
-   if n==2:v=19 if a in (2,5,28,31) else (-18 if a<32 else 0)
-   if n in [4,6]:
-    v=-58 if min(a,b)<3 else (24 if min(a,b)<6 else -18 if max(a,b)>60 else 0)
-    if n==4 and abs(a-32)+abs(b-32)<10:v=-46
-    if n==6 and (abs(max(abs(a-32),abs(b-32))-21)<1 or abs(hypot(a-32,b-32)-12)<1):v=-25
-   if n==5:v=sin(.2454369*x+sin(y*pi/128)+2*sin(x*pi/32))*14+sin(x*pi/4+sin(y*pi/64))*7
-   if n==7:
-    t=abs(a-32)+abs(b-32);edge=min(x,y,255-x,255-y)
-    if edge in [3,6,21,24] or t in [9,10,24,26,30,31] or (edge<19 and (x+y)%8<3):im.putpixel((x,y),rgb('c49359'))
-    elif t<22 or edge<18:im.putpixel((x,y),rgb('343639'))
-   c=im.getpixel((x,y));im.putpixel((x,y),tuple(int(k+v) for k in c))
- if n==3:
-  for j in range(24):
-   x,y=r.randrange(256),r.randrange(256)
-   for k in range(30):
-    x+=r.choice([-1,0,1]);y+=r.randrange(2);d.point((x%256,y%256),'#807465')
- if n==8:
-  d.ellipse((144,48,180,84),'#ccab77')
-  for i in range(3):
-   for x in range(256):
-    y=int(115+i*34+15*sin(x*.034+i)+r.random()*9)
-    d.line((x,y,x,256),['#384856','#242c3a','#181822'][i])
-  for x in [21,39,60,202,221]:
-   y=r.randrange(25,118);d.polygon([(x,y),(x-15,203),(x+14,203)],'#141620')
- noise=Image.new('L',(16,16));noise.putdata([r.randint(105,150) for _ in range(256)])
- for j in range(16):
-  noise.putpixel((15,j),noise.getpixel((0,j)));noise.putpixel((j,15),noise.getpixel((j,0)))
- noise=noise.resize(im.size,Image.Resampling.BICUBIC)
- for y in range(256):
-  for x in range(256):
-   v=r.gauss(0,6)+noise.getpixel((x,y))-128
-   im.putpixel((x,y),tuple(max(0,min(255,int(k+v)//4*4)) for k in im.getpixel((x,y))))
- im.save(tex/(names[n]+'.png'))
-
 def vec(v):return 'Vector3('+', '.join(str(round(a,5)) for a in v)+')'
 def col(h):return 'Color('+','.join(str(round(i/255,4)) for i in rgb(h))+',1)'
 def pos(p):return 'position = '+vec(p)
 def rot(a):return 'rotation = '+vec((0,a,0) if type(a)!=tuple else a)
 def mat(m):return 'ExtResource("m'+str(m)+'")'
 palette='32221b ad8447 232326 67332c 284838 ddcba4 365064 171921 754644 576370 ba9968 25313e 686052 957257 544746 9cb7ce'.split()
-fabric=Image.new("RGB",(128,128))
-for y in range(128):
- for x in range(128):
-  t=int(r.gauss(0,7))+((x+y)%3)*6
-  fabric.putpixel((x,y),(113+t,55+t,53+t))
-fabric.save(tex/"velvet.png")
+plates='oak malachite claret plaster ceramic walnut porcelain garden neva walnut brass walnut wine hide plaster hide walnut walnut plaster brass walnut plaster brass plaster plaster'.split()
 r.seed(73)
-for i,m in enumerate(names+palette+['ffbd65','36b77b','e7b442','b6dcff']):
+for i in range(29):
  if i in (19,24):continue
- s='[gd_resource type="StandardMaterial3D" format=3]\n'
- if i==12:m='velvet'
- if i<9 or i==12:s+=f'\n[ext_resource type="Texture2D" path="res://assets/textures/psx/{m}.png" id="1"]\n'
- s+='\n[resource]\ntexture_filter = 0\nroughness = 0.86\n'
- if i<9 or i==12:
-  s+='albedo_texture = ExtResource("1")\n'
-  if i<7 or i==12:s+='uv1_triplanar = true\nuv1_scale = '+vec([ [.55,.55,.55],[.7,.7,.7],[.9,.9,.9],[.38,.38,.38],[1,1,1],[1,.5,1],[1,1,1]][i] if i!=12 else [3,3,3])+'\n'
- else:s+='albedo_color = '+col(m)+'\n'
- if i>=25:s+='emission_enabled = true\nemission = '+col(m)+'\nemission_energy_multiplier = '+str([1.35,.68,.34,1.5][i-25])+'\n'
- (base/'materials'/f'{i:02}_{m if i!=12 else palette[3]}.tres').write_text(s)
+ path=next((base/'materials').glob(f'{i:02}_*'))
+ lines=['[gd_resource type="StandardMaterial3D" format=3]']
+ if i<25:lines.append(f'[ext_resource type="Texture2D" path="res://assets/textures/atelier/{plates[i]}.png" id="1"]')
+ lines+=['[resource]','texture_filter = 5','roughness = '+str({10:.47,12:.73,6:.36,4:.48,5:.64,13:.57}.get(i,.77))]
+ if i<25:
+  lines.append('albedo_texture = ExtResource("1")')
+  if i not in (7,8):
+   size={0:.43,1:.54,2:.51,3:.31,4:.54,5:.85,6:.84}.get(i,1)
+   lines+=['uv1_triplanar = true','uv1_scale = '+vec([size]*3)]
+  if i==10:lines.append('metallic = 0.56')
+  if i==12:lines+=['rim_enabled = true','rim = 0.19']
+  if i>=9 and i not in [10,12,13]:
+   lines+=['albedo_color = '+col({9:'967471',11:'423637',14:'ffefdb',15:'95aada',16:'495369',17:'dfb79a',20:'716c83'}.get(i,palette[i-9]))]
+ else:
+  color=col(['ffc575','278764','d09a46','accde2'][i-25])
+  lines+=['albedo_color = '+color,'emission_enabled = true','emission = '+color,'emission_energy_multiplier = '+str([1.14,.49,.46,.31][i-25])]
+ path.write_text('\n\n'.join(lines[:3])+'\n'+'\n'.join(lines[3:])+'\n')
 def begin(name,kind='Node3D',extra=''):
  global nodes,res,ext,meshes
  nodes=[];res=[];ext={};meshes={}
@@ -117,7 +69,13 @@ def light(p,e,rad,c='ffab60',name='Light',shadow=False):
  node(name+str(len(nodes)),'OmniLight3D','.',pos(p)+'\nlight_color = '+col(c)+f'\nlight_energy = {e}\nomni_range = {rad}\nshadow_enabled = '+str(shadow).lower())
 def prop(n,w,h,d):
  begin(n,'StaticBody3D');hit((0,h/2,0),(w,h,d))
-def done(n):save('props/prop_'+n)
+def mount(key,parent='.'):
+ for id,m in art.export(key):
+  mesh=link(id,'assets/models/filigree/'+id+'.obj','ArrayMesh')
+  node(id,'MeshInstance3D',parent,'metadata/psx_disable = true\ncast_shadow = 0\nmesh = '+mesh+'\nmaterial_override = '+mat(m))
+def done(n):
+ mount(n)
+ save('props/prop_'+n)
 def curve(n,p,d,m=5,a=0):
  mesh=link(n,'assets/models/profiles/'+n+'.obj','ArrayMesh')
  node(n.title()+str(len(nodes)),'MeshInstance3D','.',("cast_shadow = 0\n" if p[1]>3 else "")+pos(p)+'\n'+rot(a)+'\nscale = '+vec(tuple(v/2 for v in d))+'\nmetadata/psx_disable = true\nmesh = '+mesh+'\nmaterial_override = '+mat(m))
@@ -140,29 +98,33 @@ box((0,.816,.08),(.88,.014,.56),13)
 for i in [-.72,.72]:
  box((i,.48,0),(.48,.5,.79))
  for j in range(3):
-  y=.32+j*.16;box((i,y,.41),(.445,.14,.04),9);cyl((i,y,.45),.03,.05,10,face)
+  y=.32+j*.16;curve('edge',(i,y,.41),(.445,.14,.05),9)
 for i in range(5):box((.55,.82+i*.009,.09),(.29,.008,.37),14,.06*i)
 box((.65,.845,-.25),(.41,.066,.24),12,-.1)
 cyl((-.65,.84,-.19),.145,.052);cyl((-.65,1.04,-.19),.021,.4)
-cyl((-.65,1.24,-.19),.115,.4,26,(0,0,pi/2),sides=8)
+cyl((-.65,1.24,-.19),.115,.4,26,(0,0,pi/2),sides=24)
 for i in [-.855,-.445]:cyl((i,1.24,-.19),.111,.018,10,(0,0,pi/2))
-light((-.65,1.105,-.12),.7,1.65,'ffd985','Banker')
+light((-.65,1.105,-.12),1.14,2.13,'ffca78','Banker')
+# A physician's tuning fork, looped stethoscope and an open notebook
+
+art.sweep(11,lambda t:(.36+.21*cos(5.3*t),.849,-.258+.083*sin(5.3*t)),.009)
+cyl((.57,.854,-.258),.043,.016,10)
+for i in [-1,1]:
+ art.tube(10,[(-.51,.825,.06),(-.51,.826,.151),(-.51+i*.026,.826,.19),(-.51+i*.026,.826,.33)],.006)
+for j in range(6):
+ art.sweep(9,lambda t:(.465+.167*t,.861,.114+.016*j+.004*sin(38*t+j)+.002*cos(93*t)),.0011,35)
+art.desk()
 done('desk')
 for n,w in [('armchair',.9),('couch',2.18)]:
  prop(n.title(),w,.87,.82);legs(w/2-.1,.31,.32)
  box((0,.33,0),(w,.14,.82));
  for j in range(1 if w<1 else 3):
   width=(w-.18)/(1 if w<1 else 3)
-  curve('velvet',((j-1)*width if w>1 else 0,.48,.03),(width,.23,.77),12)
- curve('back',(0,.81,-.32),(w,.89,.29),12,(-.14,0,0))
- curve('back',(0,.84,-.419),(w+.055,.92,.23),5,(-.14,0,0))
+  curve('velvet',((j-1)*width if w>1 else 0,.48,.03+.013*j),(width,.246,.77),12,(.03*j,0,.023*j))
+ art.seat(w)
+
  for i in [-1,1]:
   x=i*(w/2-.065);curve('velvet',(x,.59,.02),(.22,.49,.86),12)
-  curve('edge',(x,.8,.02),(.255,.219,.92),12)
-  cyl((x,.84,.48),.055,.018,10,face)
- for j in range(3):
-  for k in range(int(w/.22)-1):
-   cyl((-w/2+.23+.22*k,.69+j*.18,-.156-.025*j),.019,.025,10,face)
  done(n)
 prop('Bookcase',1.8,3.12,.39)
 box((0,1.55,-.17),(1.8,3.1,.06),9)
@@ -174,11 +136,15 @@ for j in range(8):
    x=-.77+k*.085;h=r.uniform(.23,.35)
    box((x,y+.03+h/2,.03),(.079,h,.29),r.choice([9,12,13,15,17,20,23]))
    box((x,y+.09,.18),(.074,.012,.012),10)
+   box((x,y+h-.026,.18),(.074,.009,.012),10)
 box((0,3.12,0),(1.95,.14,.51))
 for x in [-.84,.84]:
  cyl((x,1.55,.225),.053,2.91,5)
  for y in [.15,2.99]:cyl((x,y,.225),.078,.081,10)
 curve('edge',(0,3.22,0),(2,.12,.56))
+for i,title in enumerate(['Память','Психология','Сон','Восприятие','Медицина']):
+ label((-.685+.34*i,1.965,.188),title,(0,0,pi/2),.00078)
+art.bookcase()
 done('bookshelf')
 
 prop('LongcaseClock',.61,2.47,.4)
@@ -188,12 +154,13 @@ box((0,1.06,.21),(.35,1.22,.03),16)
 cyl((0,1.22,.24),.014,.95);cyl((0,.75,.25),.14,.05,10,face)
 for rad,z,m in [(.29,.28,10),(.252,.305,14)]:cyl((0,2.17,z),rad,.035,m,face,sides=24)
 for k in range(12):
- t=k*pi/6;box((.207*sin(t),2.17+.207*cos(t),.329),(.016,.047,.01),9,(0,0,-t))
+ t=k*pi/6;label((.207*sin(t),2.17+.207*cos(t),.337),'XII I II III IV V VI VII VIII IX X XI'.split()[k],(0,0,-t),.00136)
 for t in [.8,-1.2]:box((.08*sin(t),2.17+.08*cos(t),.34),(.02,.18,.018),11,(0,0,-t))
 curve('back',(0,2.51,0),(.76,.38,.52))
 for x in [-.29,.29]:
  cyl((x,1.07,.23),.043,1.36,5)
  curve('vase',(x,2.73,0),(.12,.32,.12),10)
+art.clock()
 done('grandfather_clock')
 prop('PorcelainStove',1.1,3.65,.97)
 box((0,1.81,0),(1,3.6,.94),6)
@@ -203,13 +170,14 @@ box((0,.86,.49),(.64,.71,.08),10);box((0,.86,.54),(.56,.62,.035),11)
 for i in range(6):box((i*.079-.2,.82,.57),(.023,.38,.04),10)
 done('tiled_stove')
 begin('Landscape')
-box((0,0,0),(1.4,.93,.06),8)
+box((0,0,0),'size = Vector2(1.4, 0.93)',8,shape='QuadMesh')
 for k,m in [(0,10),(.052,5),(.11,10)]:
  for i in [-1,1]:
   box((0,i*(.46+k),.02),(1.46+k*2,.06,.095),m)
   box((i*(.7+k),0,.02),(.06,.94+2*k,.095),m)
+art.frame()
 done('framed_painting')
-begin('MedallionRug');box((0,.009,0),(3.48,.014,2.35),7)
+begin('MedallionRug');box((0,.013,0),'size = Vector2(3.48, 2.35)',7,shape='PlaneMesh')
 done('rug')
 begin('Telephone','StaticBody3D')
 nodes[0]+='script = '+link('phone','scripts/interaction/interactable_3d.gd','Script')+'\ntarget_id = "rotary_phone"\nprompt_text = "ACT_PHONE"'
@@ -236,6 +204,9 @@ for i in range(-4,5):
   for a in [-2,0,2]:
    box((x+a,y,-16.94),(1,1.56,.08),25 if r.random()<.11 else 16)
    box((x+a,y,-16.86),(.06,1.56,.05),20)
+   box((x+a,y+.87,-16.81),(1.36,.14,.3),22)
+   box((x+a,y-.83,-16.81),(1.24,.13,.31),22)
+   for side in [-1,1]:box((x+a+.53*side,y,-16.86),(.088,1.58,.16),21)
    box((x+a,y+.22,-16.86),(1,.07,.05),20)
  for k in [-1,1]:
   box((x+1.6*k,h-7.52,-17.48),(.72,.89,.69),20)
@@ -286,18 +257,33 @@ for cx,cz,w,a in [(0,13,14,0),(-7,9,8,pi/2),(7,9,8,-pi/2),(0,5.92,14,pi)]:
  for u in [-w/2+.31,w/2-.31]:cyl((cx+u*cos(a)-.4*sin(a),2,cz-u*sin(a)-.4*cos(a)),.114,24,16)
 cyl((3.6,-6.65,12.32),.18,.33,28)
 light((3.6,-6.7,12),4,5,'a2c9fd','Yard')
+for i in range(24):
+ a=i*pi/12
+ art.sweep(10,lambda t:(-3+3.81*cos(t*1.43)*sin(a),8.36+4.04*sin(t*1.43),-32+3.81*cos(t*1.43)*cos(a)),.042)
+mount('cupola')
 save('window_exterior')
 
 begin('Apartment')
+nodes[0]+='metadata/psx_disable_children = true\nscript = '+link('night','scripts/core/apartment_atmosphere.gd','Script')
 env=sub('Environment','''background_mode = 1
 background_color = Color(0.078, 0.113, 0.174, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.59, 0.69, 0.88, 1)
-ambient_light_energy = 0.39
+ambient_light_energy = 0.194
 fog_enabled = true
 fog_light_color = Color(0.36, 0.47, 0.61, 1)
 fog_light_energy = 0.43
-fog_density = 0.024
+fog_density = 0.016
+ssao_enabled = true
+ssao_radius = 0.62
+ssao_intensity = 1.55
+glow_enabled = true
+glow_intensity = 0.42
+glow_strength = 0.86
+glow_hdr_threshold = 1.1
+adjustment_enabled = true
+adjustment_saturation = 0.83
+adjustment_contrast = 1.055
 tonemap_mode = 2''')
 node('Twilight','WorldEnvironment','.', 'environment = '+env)
 def inst(name,path,p,a=0):
@@ -345,18 +331,16 @@ def window(x,z,w,b,h,frost=0):
   box((u,2,z),(.16,3.88,.56),5)
   box((x+.13*i,1.73,z+(.14 if z<0 else -.14)),(.035,.24,.042),10)
  if w>3:
+  art.window(x,z)
   cyl((x,3.72,z+.22),.034,4.6,10,(0,0,pi/2))
   for i in [-1,1]:
    curve('fold',(x+1.82*i,2,z+.28),(.88,3.4,.24),12)
-  for j in range(20):curve('edge',(x-1.16+.12*j,.34,z+.2),(.1,.57,.24),14)
-  for i in range(2):
-   for j in range(12):
-    a=(j+.5)*pi/12
-    box((x-1+i*2+.97*cos(a),b+h-.92+.91*sin(a),z),(.28,.068,.14),5,(0,0,a+pi/2))
+  for j in range(20):curve('edge',(x-1.16+.12*j,.34,z+.2),(.1,.57,.24),11)
   for i in [-1,1]:
    cyl((x+i*1.82,1.9,z+.28),.181,.065,10)
 window(-3,-8.34,4,.65,2.99);window(3,-7.2,4,.65,2.99)
 window(-1.5,5.6,1.3,1.46,1.43,.94);window(4.3,5.6,2.06,.98,2.02)
+mount('windows')
 door_script=link('door','scripts/interaction/door_3d.gd','Script')
 def door(name,x,z,a=0,angle=95,msg='',pair='',sign=1,opened=False):
  w=.9 if pair else 1.2
@@ -383,6 +367,11 @@ def door(name,x,z,a=0,angle=95,msg='',pair='',sign=1,opened=False):
  for j in [-1,1]:
   cyl((sign*(w-.14),1.011,j*.086),.017,.024,16,face,name)
   box((u,2.33,j*.067),(w-.32,.025,.027),10,0,name)
+ for j in [-1,1]:
+  for y in [.48,1.72]:
+   art.sprig(u,y,j*.083,w*.27,.105)
+  art.sweep(10,lambda t:(sign*(w-.14-.17*t),1.11-.033*sin(t*pi),j*.152),.017)
+ mount('Hinge'+('Single' if not pair else name),name)
  for y in [.34,1.94]:cyl((0,y,0),.035,.24,10,0,name)
  if name=='FrontDoor':
   cyl((u,1.6,0),.055,.19,10,face,name);cyl((u,1.6,0),.03,.2,16,face,name)
@@ -423,24 +412,19 @@ for x,z in [(-2.49,2.93),(3.11,3.39)]:
   curve("edge",(x,1.015,z+.55),(.36,.14,.49),15)
  else:
   for i in [-.34,.32]:cyl((x,.957,z+i),.179,.042,11)
-for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.42,2.76,2.3,3.86)]:
+for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,3.14,4.32)]:
  for y,rr,m in [(3.97,.74,14),(3.93,.63,3),(3.9,.39,14),(3.86,.24,10)]:cyl((x,y,z),rr,.064,m,sides=32)
  cyl((x,3.68,z),.018,.64)
  cyl((x,3.36,z),.19,.15,10,top=.055)
- for i in range(4 if z<0 else 1):
-  a=i*pi/2;u=.35*sin(a) if z<0 else 0;v=.35*cos(a) if z<0 else 0
-  if z<0:
-   for k in range(7):
-    t=k/6;box((x+u*t,3.21-.135*sin(pi*t),z+v*t),(.035,.038,.119),10,(atan(1.21*cos(pi*t)),a,0))
-   curve('vase',(x+u,3.12,z+v),(.14,.21,.14),10)
-   cyl((x+u,3.2,z+v),.139,.09,10,top=.07)
-  cyl((x+u,3.28,z+v),.067,.18,25,top=.11)
- light((x,3.04,z),e,rad,'ffbd85','Pendant',True)
+ if z<0:art.chandelier(x,z)
+ else:cyl((x,3.2,z),.143,.28,25,top=.094)
+ light((x,2.82,z),e*.69,rad*.87,'ffbf8c','Pendant')
 for x,z in [(-3,-7.84),(3,-6.75),(4.38,4.03),(-1.5,4)]:
- light((x,2.52,z),1.16,3.6,'91b9f5','Skylight')
+ light((x,2.52,z),2.12,4.9,'86bbff','Skylight')
 exec(Path('tools/asset_generation/rooms.py').read_text(encoding='utf8'))
 inst('Player','core/player',(-3.38,.06,-1.82))
 link('hud','scenes/ui/debug_prompt_hud.tscn')
 node('DebugPromptHUD','@hud','.','player = NodePath("../Player")','node_paths=PackedStringArray("player") ')
+mount('interior')
 save('apartment')
 

@@ -1,10 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/psx/tile_bathroom.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/atelier/ceramic.png" id="1"]
 
 [resource]
-texture_filter = 0
-roughness = 0.86
+texture_filter = 5
+roughness = 0.48
 albedo_texture = ExtResource("1")
 uv1_triplanar = true
-uv1_scale = Vector3(1, 1, 1)
+uv1_scale = Vector3(0.54, 0.54, 0.54)

@@ -2,15 +2,15 @@
 
 [ext_resource type="Material" path="res://scenes/apartment/materials/07_rug_vintage.tres" id="m7"]
 
-[sub_resource type="BoxMesh" id="R0"]
+[sub_resource type="PlaneMesh" id="R0"]
 material = ExtResource("m7")
-size = Vector3(3.48, 0.014, 2.35)
+size = Vector2(3.48, 2.35)
 
 [node name="MedallionRug" type="Node3D"]
 
 
 [node name="Detail1" parent="." type="MeshInstance3D"]
-position = Vector3(0, 0.009, 0)
+position = Vector3(0, 0.013, 0)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R0")
