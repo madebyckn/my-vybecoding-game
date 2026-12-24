@@ -77,14 +77,14 @@ def seat(w):
 def desk():
     for i in [-1,1]:
         for j in [-1,1]:
-            sweep(5,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.65*t,j*(.32+.062*cos(2*pi*t))),np.linspace(.032,.069,23))
-            sweep(10,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.65*t,j*(.355+.062*cos(2*pi*t)+.032*t)),.008)
+            sweep(5,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.49*t,j*(.32+.062*cos(2*pi*t))),np.linspace(.032,.069,23))
+            sweep(10,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.49*t,j*(.355+.062*cos(2*pi*t)+.032*t)),.008)
             for y in [.32,.48,.64]:
                 if y==.64 and j>0:continue
                 x=.72*i
                 sweep(10,lambda t:(x+.085*cos(t*pi),y-.036*sin(t*pi),j*(.448+.04*sin(t*pi))),.011)
                 for s in [-1,1]:ellipse(10,x+.09*s,y,j*.445,.024,.031,.008)
-            sprig(.721*i,.56,j*.438,.167,.043)
+            if j<0:sprig(.721*i,.56,j*.438,.167,.043)
         sweep(5,lambda t:(i*.44*t,.674-.089*t**4,.365),.044)
     for j in [-1,1]:sprig(0,.65,.414*j,.39,.048)
     for i in [-1,1]:

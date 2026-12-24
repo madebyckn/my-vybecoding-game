@@ -14,7 +14,7 @@
 [ext_resource type="Material" path="res://scenes/apartment/materials/16_171921.tres" id="m16"]
 
 [sub_resource type="BoxShape3D" id="R0"]
-size = Vector3(0.61, 2.47, 0.4)
+size = Vector3(0.7, 2.59, 0.51)
 
 [sub_resource type="BoxMesh" id="R1"]
 material = ExtResource("m5")
@@ -128,7 +128,7 @@ rings = 1
 script = ExtResource("clock")
 
 [node name="Collision1" parent="." type="CollisionShape3D"]
-position = Vector3(0, 1.235, 0)
+position = Vector3(0, 1.295, 0)
 shape = SubResource("R0")
 
 [node name="Detail2" parent="." type="MeshInstance3D"]

@@ -26,12 +26,13 @@ def tap_switch(name,x,y,z,s,h):
  nodes[-1]+='\nscale = Vector3(0.001, 1, 0.001)\ncast_shadow = 0'
 
 def cupboard(name,x,y,z,w,h,sign=1):
- control(name,(x,y,z),3,'travel = '+str(-sign*90.0),origin=(sign*w*.5,0,0),size=(w,.995*h,.059))
+ control(name,(x,y,z),3,'travel = '+str(-sign*90.0),origin=(sign*w*.5,0,.008),size=(w,h,.073))
  box((sign*w*.5,0,0),(w,h,.053),5,0,name)
  box((sign*w*.5,0,.029),(w-.112,h-.139,.026),9,0,name)
  for i in [-1,1]:
   box((sign*w*.5,i*(h*.5-.071),.05),(w-.098,.014,.012),10,0,name)
   cyl((0,i*h*.32,0),.025,.111,10,0,name)
+ hit((sign*(w-.082),-.11,.074),(.063,.063,.066),name)
  cyl((sign*(w-.082),-.11,.071),.032,.067,10,face,name)
 
 def make_clock():
@@ -49,15 +50,23 @@ def make_clock():
 def drawer(s):
  x=.72*s
  name='EastDrawer' if s>0 else 'WestDrawer'
- control(name,(x,.64,.405),2,'travel = 0.316',origin=(0,0,.014),size=(.452,.146,.088))
- box((0,0,.012),(.452,.145,.05),5,0,name)
+ control(name,(x,.627,.414),2,'travel = 0.316',origin=(0,0,.018),size=(.452,.124,.062))
+ # Closed rear rail, side walls, floor and handle share the sliding body's origin.
+ hit((0,-.049,-.173),(.414,.018,.346),name)
+ hit((0,0,-.337),(.409,.11,.019),name)
+ hit((0,0,.07),(.203,.035,.049),name)
+ box((0,0,-.337),(.412,.11,.019),5,0,name)
+ box((0,0,.012),(.452,.124,.05),5,0,name)
  box((0,0,.041),(.387,.107,.014),9,0,name)
- box((0,-.059,-.166),(.411,.019,.363),9,0,name)
+ box((0,-.049,-.173),(.414,.018,.346),9,0,name)
  for i in [-1,1]:
-  box((i*.202,0,-.169),(.019,.119,.359),5,0,name)
+  hit((i*.202,0,-.17),(.019,.112,.333),name)
+  box((i*.202,0,-.17),(.019,.112,.333),5,0,name)
   cyl((i*.095,0,.064),.021,.042,10,face,name)
  box((0,0,.082),(.199,.016,.017),10,0,name)
- box((0,-.036,-.147),(.24,.024,.157),14,.08,name)
+ box((0,-.028,-.147),(.24,.024,.157),14,.08,name)
+ art.sprig(0,-.047,.051,.163,.021)
+ mount('DrawerScroll',name)
 
 def incense(p):
  box(p,'size = Vector2(0.185, 0.29)',shader_resource('vapour'),name='TeaSteam',shape='QuadMesh')
@@ -65,16 +74,25 @@ def incense(p):
 
 def domestic():
  # Hidden carcass and interior shelves stay still as the door opens.
- for name,x,y,z,w,h in [('Larder',6.43,2.13,1.784,1.48,1.41),('Apothecary',-.489,1.94,1.554,.617,.93)]:
+ for name,x,y,z,w,h in [('Larder',6.43,2.13,1.647,1.48,1.41),('Apothecary',-.523,1.94,1.612,.56,.93)]:
+  # The fixed case ends behind the hinge plane. Keep the opening hollow.
+  case=name+'Case'
+  node(case,'StaticBody3D')
+  hit((x,y,z-.274),(w,h,.053),case)
   box((x,y,z-.274),(w,h,.053),9)
   for s in [-1,1]:
+   hit((x+s*w/2,y,z-.132),(.055,h,.342),case)
+   hit((x,y+s*h*.5,z-.118),(w+.11,.08,.39),case)
    box((x+s*w/2,y,z-.132),(.055,h,.342))
-   curve('edge',(x,y+s*h*.5,z-.118),(w+.15,.086,.433))
-   cupboard(name+('Left' if s<0 else 'Right'),x+s*w/2,y,z+.07,w/2-.009,h-.068,-s)
+   curve('edge',(x,y+s*h*.5,z-.118),(w+.11,.08,.39))
+   cupboard(name+('Left' if s<0 else 'Right'),x+s*w/2,y,z+.083,w/2-.006,h-.102,-s)
   for j in range(2):
-   row=y-h*.5+.046+j*h*.454
-   box((x,row,z-.121),(w,.033,.305))
-   for k in range(5):hh.bottle(x+w*(k-2)/5,row+.018,z-.084,(.131 if w<1 else .177)+.039*((k+j)%3),[14,30,13][(k+j)%3])
+   row=y-h*.5+.04+j*h*.454
+   if j:
+    hit((x,row,z-.121),(w-.055,.033,.305),case)
+    box((x,row,z-.121),(w-.055,.033,.305))
+   else:row-=.0165
+   for k in range(5):hh.bottle(x+(w-.089)*(k-2)/5,row+.018,z-.084,(.099 if w<1 else .177)+.039*((k+j)%3),[14,30,13][(k+j)%3])
  # Insulated ice chest, consistent with the undated setting.
  block(6.88,4.999,.768,1.672,.812)
  curve('edge',(6.88,.836,4.999),(.774,1.666,.81),13)
@@ -145,7 +163,7 @@ def domestic():
   for h in [1.344,2.158]:box((-.141,h,z),(.028,.025,.49),10)
  for x in [-2.23,-.712]:
   cyl((x,2.393,5.33),.113,.283,25,top=.078)
-  light((x,2.35,5.123),.46,1.64,'ffdfac',shadow=True)
+  light((x,2.35,5.123),.235,1.64,'ffdfac',shadow=True)
  for x in [-2.16,-.84]:
   for h in [.12,.77]:art.tube(11,[(x-.329,h,5.36),(x+.329,h,5.36)],.026)
   for k in range(7):art.ellipse(11,x+(k-3)*.094,.452,5.328,.044,.322,.022)
@@ -170,9 +188,14 @@ def domestic():
  switch('FloorLamp',(5.52,1.525,-1.986),'FloorGlow','FloorShade',(.55,.555,.55))
  block(5.52,-1.986,.28,1.23,.28)
  mount('Domestic')
- # Wall-contained occluders leave door and window openings clear.
- for wall_node in nodes.copy():
-  if not wall_node.startswith('[node name="Partition'):continue
-  data=wall_node.splitlines()
-  dims=next(line for line in data if line.startswith('size = '))
-  node('Occlusion'+str(len(nodes)),'OccluderInstance3D','.',data[1]+'\n'+data[2]+'\noccluder = '+sub('BoxOccluder3D',dims))
+
+ # Solid boxes also stop a ray starting inside a wall. Keep the occluder
+ # slightly inside the same partition, away from jambs and bay corners.
+ node('WallBodies','StaticBody3D')
+ for center,angle,size in partitions:
+  transform=pos(center)+'\n'+rot(angle)
+  shape=sub('BoxShape3D','size = '+vec(size))
+  node('WallShape'+str(len(nodes)),'CollisionShape3D','WallBodies',transform+'\nshape = '+shape)
+  core=tuple(d-.08 for d in size)
+  bounds=sub('BoxOccluder3D','size = '+vec(core))
+  node('Occlusion'+str(len(nodes)),'OccluderInstance3D','.',transform+'\noccluder = '+bounds)

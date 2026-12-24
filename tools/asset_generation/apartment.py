@@ -91,8 +91,10 @@ def legs(x,z,h):
    curve("leg",(i,h/2,j),(.14,h,.14));cyl((i,.055,j),.05,.035)
 exec(Path('tools/asset_generation/evening.py').read_text(encoding='utf8'))
 face=(pi/2,0,0)
-prop('WritingDesk',2,.81,.9)
-legs(.88,.34,.75)
+# Split the desktop and pedestals so neither fills the movable drawer slots.
+begin('WritingDesk','StaticBody3D')
+hit((0,.751,0),(2.12,.107,.948))
+legs(.88,.31,.549)
 curve("edge",(0,.76,0),(2.16,.1,1))
 curve("edge",(0,.707,0),(2.09,.026,.96),10)
 label((.55,.862,.1),"Записи",(-pi/2,0,0),.00092)
@@ -100,8 +102,13 @@ curve("vase",(-.34,.89,.24),(.1,.16,.1),11)
 cyl((-.31,1.02,.24),.008,.29,10,(0,0,-.27))
 box((0,.816,.08),(.88,.014,.56),13)
 for i in [-.72,.72]:
- box((i,.409,0),(.48,.358,.79))
- for side in [-1,1]:box((i+.23*side,.636,0),(.028,.149,.79))
+ hit((i,.279,0),(.481,.558,.814))
+ hit((i,.626,-.369),(.48,.137,.05))
+ box((i,.626,-.369),(.48,.137,.05))
+ box((i,.391,0),(.48,.334,.79))
+ for side in [-1,1]:
+  hit((i+.23*side,.626,0),(.028,.136,.79))
+  box((i+.23*side,.626,0),(.028,.136,.79))
  drawer(1 if i>0 else -1)
  for j in range(2):
   y=.32+j*.16;curve('edge',(i,y,.41),(.445,.14,.05),9)
@@ -131,7 +138,7 @@ art.tube(10,[(.245,.842,.272),(.238,.842,.293)],[.008,.001])
 art.desk()
 done('desk')
 for n,w in [('armchair',.9),('couch',2.18)]:
- prop(n.title(),w,.87,.82);legs(w/2-.1,.31,.32)
+ prop(n.title(),w+.06,.85,.84);hit((0,1.071,-.282),(w-.13,.621,.32));legs(w/2-.1,.31,.32)
  box((0,.33,0),(w,.14,.82));
  for j in range(1 if w<1 else 3):
   width=(w-.18)/(1 if w<1 else 3)
@@ -162,7 +169,7 @@ for i,title in enumerate(['Память','Психология','Сон','Вос
 art.bookcase()
 done('bookshelf')
 
-prop('LongcaseClock',.61,2.47,.4)
+prop('LongcaseClock',.7,2.59,.51)
 box((0,1.21,0),(.54,2.42,.4))
 for y,h in [(.18,.36),(1.77,.1),(2.17,.65),(2.54,.1)]:box((0,y,0),(.72,h,.51))
 box((0,1.06,.21),(.35,1.22,.03),16)
@@ -265,7 +272,8 @@ box((0,-10,9),(14,.2,9),32)
 patina=link('Damp','shaders/courtyard_plaster.gdshader','Shader')
 stucco=link('Stucco','assets/textures/atelier/plaster.png','Texture2D')
 wet_wall=sub('ShaderMaterial','shader = '+patina+'\nshader_parameter/plaster = '+stucco)
-for cx,cz,w,a in [(0,13,14,0),(-7,9,8,pi/2),(7,9,8,-pi/2),(0,5.92,14,pi)]:
+# Keep the courtyard returns and their projecting courses beyond the rear wall at z=5.6.
+for cx,cz,w,a in [(0,13,14,0),(-7,9.45,7.1,pi/2),(7,9.45,7.1,-pi/2),(0,5.92,14,pi)]:
  if a==pi:
   for y in [-5.1,9.1]:box((0,y,cz),(14,10,.23),3)
   for u in [-6.52,6.52]:box((u,2,cz),(1,4,.23),3)
@@ -274,8 +282,8 @@ for cx,cz,w,a in [(0,13,14,0),(-7,9,8,pi/2),(7,9,8,-pi/2),(0,5.92,14,pi)]:
  for j in range(7):
   y=-8+j*3.4
   box((cx,y-1.31,cz),(w,.17,.72),23,a)
-  for i in range(int(w/2)):
-   u=1-w/2+i*2
+  for i in range(4 if a else 7):
+   u=(i-1.5)*1.75 if a else 1-w/2+i*2
    def pane(y,off,wide,tall,m):
     box((cx+u*cos(a)-off*sin(a),y,cz-u*sin(a)-off*cos(a)),(wide,tall,.08),m,a)
    pane(y,.24,1.09,1.84,25 if r.random()<.07 else 16)
@@ -328,8 +336,10 @@ def floor(x,z,w,d,m):
  for y,t in [(-.1,m),(4.1,3)]:box((x,y,z),(w,.2,d),t,name='Slab',collision=True)
 floor(0,-3,14.8,8.4,0);floor(-3,-7.77,5.4,1.14,0)
 floor(0,3.4,14.8,4.4,4);floor(-9.9,0,5,4.5,0)
+partitions=[]
 def strip(x,z,w,a,m):
- box((x,2,z),(w,4,.16),m,a,name='Partition',collision=True)
+ partitions.append(((x,2,z),a,(w,4,.16)))
+ box((x,2,z),(w,4,.16),m,a,name='Partition')
  for y,h,d,t in [(.48,.96,.185,5),(.09,.18,.26,9),(.96,.075,.24,5),(1.01,.03,.206,10),(3.81,.15,.23,14),(3.94,.12,.36,3)]:
   box((x,y,z),(w,h,d),t,a,name='Trim')
  for i in range(int(w/.7)):
@@ -355,8 +365,9 @@ def window(x,z,w,b,h,frost=0):
  box((x,b,z),(w+.19,.095,.48),5)
  glass=sub('ShaderMaterial','shader = '+rain+'\nshader_parameter/frost = '+str(float(frost)))
  box((x,b+h/2,z),(w,h,.015),glass,name='Rain')
- node('Guard'+str(len(nodes)),'StaticBody3D','.',pos((x,b+h/2,z)))
- hit((0,0,0),(w,h,.055),'Guard'+str(len(nodes)-1))
+ guard='Guard'+str(len(nodes))
+ node(guard,'StaticBody3D','.',pos((x,b+h/2,z)))
+ hit((0,0,0),(w,h,.055),guard)
  count=4 if w>3 else 2
  study=x==-3
  for u in ([-2,-1.17,1.17,2] if study else [-w/2+i*w/count for i in range(count+1)]):
@@ -380,6 +391,7 @@ def window(x,z,w,b,h,frost=0):
   for i in [-1,1]:
    curve('fold',(x+1.82*i,2,z+.28),(.88,3.4,.24),12)
    rename_last('Drape'+str(len(nodes)))
+  hit((0,.34-b-h/2,.2),(2.38,.57,.235),guard)
   for j in range(20):curve('edge',(x-1.16+.12*j,.34,z+.2),(.1,.57,.24),11)
   for i in [-1,1]:
    cyl((x+i*1.82,1.9,z+.28),.181,.065,10)
@@ -387,31 +399,45 @@ window(-3,-8.34,4,.65,2.99);window(3,-7.2,4,.65,2.99)
 window(-1.5,5.6,1.3,1.46,1.43,.94);window(4.3,5.6,2.06,.98,2.02)
 mount('windows')
 door_script=link('door','scripts/interaction/door_3d.gd','Script')
-def door(name,x,z,a=0,angle=95,msg='',pair='',sign=1,opened=False):
+def door(name,x,z,a=0,angle=90,msg='',pair='',sign=1,opened=False):
  w=.9 if pair else 1.2
+ # Offset the axis towards the opening face. Keep the original ornament coordinates
+ # in leaf space, independent of the sign of the hinge or the direction of swing.
+ inset=.061
+ swing=copysign(.095,angle*sign)
+ latch=.014 if pair else .058
+ width=w-inset-latch
+ frame=name+'Jambs'
+ node(frame,'StaticBody3D','.',pos((x,0,z))+'\n'+rot(a))
  def at(t,y):return (x+t*cos(a),y,z-t*sin(a))
  box(at(0,3.25),(w,1.5,.18),2,a,name='Lintel',collision=True)
  box(at(0,2.55),(w+.14,.17,.3),5,a)
  for i in [-1,1]:
   if pair and i==sign:continue
   box(at(i*w/2,1.25),(.088,2.52,.28),5,a)
- s=pos(at(-sign*w/2,0))+'\n'+rot(a)+f'\nscript = {door_script}\ntarget_id = "{name}"\nopen_angle_deg = {angle}.0'
+  hit((i*w/2,1.25,0),(.088,2.5,.28),frame)
+  box((i*(w/2-.053),1.25,copysign(.084,swing)),(.028,2.5,.049),5,0,frame)
+ px,_,pz=at(sign*(inset-w/2),0)
+ s=pos((px-swing*sin(a),0,pz-swing*cos(a)))+'\n'+rot(a)+f'\nscript = {door_script}\ntarget_id = "{name}"\nopen_angle_deg = {angle}.0'
  if opened:s+='\nstarts_open = true'
  if pair:s+=f'\npaired_leaf = NodePath("../{pair}")'
  if msg:s+=f'\nis_locked = true\nlocked_message = "{msg}"\nprompt_text = "'+('ACT_LOOK' if name=='FrontDoor' else 'ACT_TRY')+'"'
  node(name,'StaticBody3D','.',s,'node_paths=PackedStringArray("paired_leaf") ' if pair else '')
  u=w/2*sign
- hit((u,1.24,0),(w-.018,2.48,.084),name)
- box((u,1.24,0),(w-.018,2.48,.084),5,0,name)
+ hit((sign*width/2,1.259,swing),(width,2.454,.085),name)
+ hit((u-sign*inset,1.24,swing),(w-.23,2.32,.141),name)
+ node('Leaf','Node3D',name,pos((-sign*inset,0,swing)))
+ leaf=name+'/Leaf'
+ box((sign*(inset+width/2),1.259,0),(width,2.454,.084),5,0,leaf)
  for y,h in [(.56,.76),(1.76,1.1)]:
-  for k,m in [(0,9),(.063,5)]:box((u,y,0),(w-.23-2*k,h-2*k,.115+k*.36),m,0,name)
+  for k,m in [(0,9),(.063,5)]:box((u,y,0),(w-.23-2*k,h-2*k,.115+k*.36),m,0,leaf)
  for j in [-1,1]:
-  box((sign*(w-.14),1.08,j*.062),(.09,.25,.042),10,0,name)
-  cyl((sign*(w-.14),1.11,j*.112),.052,.087,10,face,name)
+  box((sign*(w-.14),1.08,j*.062),(.09,.25,.042),10,0,leaf)
+  cyl((sign*(w-.14),1.11,j*.112),.052,.087,10,face,leaf)
  box(at(0,.014),(w,.028,.29),5,a)
  for j in [-1,1]:
-  cyl((sign*(w-.14),1.011,j*.086),.017,.024,16,face,name)
-  box((u,2.33,j*.067),(w-.32,.025,.027),10,0,name)
+  cyl((sign*(w-.14),1.011,j*.086),.017,.024,16,face,leaf)
+  box((u,2.33,j*.067),(w-.32,.025,.027),10,0,leaf)
  for j in [-1,1]:
   for cy,h in [(.56,.31),(1.76,.47)]:
    for sign2 in [-1,1]:
@@ -422,28 +448,28 @@ def door(name,x,z,a=0,angle=95,msg='',pair='',sign=1,opened=False):
   for y in [.48,1.72]:
    art.sprig(u,y,j*.083,w*.27,.105)
   art.sweep(10,lambda t:(sign*(w-.14-.17*t),1.11-.033*sin(t*pi),j*.152),.017)
- mount('Hinge'+('Single' if not pair else name),name)
+ mount('Hinge'+('Single' if not pair else name),leaf)
  for y in [.34,1.94]:
   cyl((0,y,0),.035,.24,10,0,name)
   for h in [-.12,0,.12]:cyl((0,y+h,0),.041,.014,10,0,name)
  if name=='FrontDoor':
-  cyl((u,1.6,0),.055,.19,10,face,name);cyl((u,1.6,0),.03,.2,16,face,name)
+  cyl((u,1.6,0),.055,.19,10,face,leaf);cyl((u,1.6,0),.03,.2,16,face,leaf)
 door('Study',-3.5,-1.2,opened=True)
 door('Salon',3.4,-1.2)
-door('EnfiladeSouth',0,-3.35,pi/2,-95,pair='EnfiladeNorth',opened=True)
-door('EnfiladeNorth',0,-4.25,pi/2,95,pair='EnfiladeSouth',sign=-1,opened=True)
-door('Bedroom',-7.4,0,pi/2,-95)
+door('EnfiladeSouth',0,-3.35,pi/2,-90,pair='EnfiladeNorth',opened=True)
+door('EnfiladeNorth',0,-4.25,pi/2,90,pair='EnfiladeSouth',sign=-1,opened=True)
+door('Bedroom',-7.4,0,pi/2,-90)
 door('FrontDoor',-4.5,5.6,msg='ACT_ENTRY')
-door('Bathroom',-1.5,1.2,angle=95)
+door('Bathroom',-1.5,1.2,angle=90)
 door('Pantry',1.3,1.2,msg='ACT_STORE')
-door('Kitchen',4.25,1.2,angle=-95)
+door('Kitchen',4.25,1.2,angle=-90)
 door('BackStairs',7.4,2.85,pi/2,msg='ACT_STAIRS')
 
 def furniture(n,x,z,a=0,y=0):inst(n.title().replace('_','')+str(len(nodes)),'apartment/props/prop_'+n,(x,y,z),a)
 furniture('desk',-3.36,-5.14)
 furniture('rotary_phone',-3.32,-4.87,0,.83)
 furniture('armchair',-3.45,-6.34,0)
-furniture('armchair',-4.53,-3.77,2.45)
+furniture('armchair',-4.64,-3.65,2.45)
 furniture('rug',-3.22,-4.41)
 furniture('bookshelf',-6.98,-5.79,pi/2)
 furniture('tiled_stove',-6.66,-2.02,pi)
@@ -458,13 +484,11 @@ furniture('framed_painting',7.21,-4.47,-pi/2,2.26)
 furniture('framed_painting',-.8,-1.05,0,2.16)
 furniture('grandfather_clock',-6.92,2.12,pi/2)
 for x,z in [(-2.49,2.93),(3.11,3.39)]:
- box((x,.44,z),(.69,.87,1.61),6 if x<0 else 5,name='Cabinet',collision=True)
+ box((x,.464,z),(.69,.928,1.61),6 if x<0 else 5,name='Cabinet',collision=True)
  box((x,.9,z),(.76,.07,1.71),14)
- if x<0:
-  curve("edge",(x,1.015,z+.55),(.36,.14,.49),15)
- else:
+ if x>0:
   for i in [-.34,.32]:cyl((x,.957,z+i),.179,.042,11)
-for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,3.14,4.32)]:
+for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,2.47,4.32)]:
  for y,rr,m in [(3.97,.74,14),(3.93,.63,3),(3.9,.39,14),(3.86,.24,10)]:cyl((x,y,z),rr,.064,m,sides=32)
  cyl((x,3.68,z),.018,.64)
  cyl((x,3.36,z),.19,.15,10,top=.055)
@@ -482,7 +506,7 @@ for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,
   cyl((u,1.35,v+.04),.046,.064,10,face)
   switch(name+'Switch',(u,1.35,v+.066),name+'Glow',name+'Bulb',size=(.182,.246,.096))
 for x,z in [(-3,-7.84),(3,-6.75),(4.38,4.03),(-1.5,4)]:
- light((x,2.52,z),1.75,4.3,'86bbff','Skylight',True)
+ light((x,2.52,z),(.84 if x<0 else 1.23) if z>0 else 1.75,4.3,'86bbff','Skylight',True)
  if z<0:
   node('WindowBeam'+str(len(nodes)),'SpotLight3D','.',pos((x,3.35,z+.13))+'\nrotation = Vector3(-0.48, 3.05, 0)\nlight_color = Color(0.52,0.69,1,1)\nlight_energy = 2.7\nlight_volumetric_fog_energy = 14.0\nspot_range = 6.4\nspot_angle = 29.0\nshadow_enabled = true')
 mount('interior')

@@ -18,7 +18,9 @@ for i in range(8):
    if h==.055:hh.ring(m,x,.566+h,z,.012,.005)
 # Globe with engraved graticule
 x,z=-1.03,-5.372
-block(x,z,.669,.92,.669)
+block(x,z,.61,.705,.61)
+node('GlobeBody','StaticBody3D')
+node('Sphere','CollisionShape3D','GlobeBody',pos((x,1.118,z))+'\nshape = '+sub('SphereShape3D','radius = 0.399'))
 hh.lathe(5,x,0,z,[(0,.32),(.073,.32),(.15,.107),(.21,.134),(.59,.059),(.67,.182),(.702,.16)])
 hh.bead(13,x,1.118,z,.363)
 for i in range(1,8):

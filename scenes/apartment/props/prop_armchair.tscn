@@ -10,9 +10,12 @@
 [ext_resource type="Material" path="res://scenes/apartment/materials/12_67332c.tres" id="m12"]
 
 [sub_resource type="BoxShape3D" id="R0"]
-size = Vector3(0.9, 0.87, 0.82)
+size = Vector3(0.96, 0.85, 0.84)
 
-[sub_resource type="CylinderMesh" id="R1"]
+[sub_resource type="BoxShape3D" id="R1"]
+size = Vector3(0.77, 0.621, 0.32)
+
+[sub_resource type="CylinderMesh" id="R2"]
 material = ExtResource("m10")
 top_radius = 0.05
 bottom_radius = 0.05
@@ -20,7 +23,7 @@ height = 0.035
 radial_segments = 12
 rings = 1
 
-[sub_resource type="BoxMesh" id="R2"]
+[sub_resource type="BoxMesh" id="R3"]
 material = ExtResource("m5")
 size = Vector3(0.9, 0.14, 0.82)
 
@@ -28,10 +31,14 @@ size = Vector3(0.9, 0.14, 0.82)
 
 
 [node name="Collision1" parent="." type="CollisionShape3D"]
-position = Vector3(0, 0.435, 0)
+position = Vector3(0, 0.425, 0)
 shape = SubResource("R0")
 
-[node name="Leg2" parent="." type="MeshInstance3D"]
+[node name="Collision2" parent="." type="CollisionShape3D"]
+position = Vector3(0, 1.071, -0.282)
+shape = SubResource("R1")
+
+[node name="Leg3" parent="." type="MeshInstance3D"]
 position = Vector3(-0.35, 0.16, -0.31)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.07, 0.16, 0.07)
@@ -39,13 +46,13 @@ metadata/psx_disable = true
 mesh = ExtResource("leg")
 material_override = ExtResource("m5")
 
-[node name="Turned3" parent="." type="MeshInstance3D"]
+[node name="Turned4" parent="." type="MeshInstance3D"]
 position = Vector3(-0.35, 0.055, -0.31)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R1")
+mesh = SubResource("R2")
 
-[node name="Leg4" parent="." type="MeshInstance3D"]
+[node name="Leg5" parent="." type="MeshInstance3D"]
 position = Vector3(-0.35, 0.16, 0.31)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.07, 0.16, 0.07)
@@ -53,13 +60,13 @@ metadata/psx_disable = true
 mesh = ExtResource("leg")
 material_override = ExtResource("m5")
 
-[node name="Turned5" parent="." type="MeshInstance3D"]
+[node name="Turned6" parent="." type="MeshInstance3D"]
 position = Vector3(-0.35, 0.055, 0.31)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R1")
+mesh = SubResource("R2")
 
-[node name="Leg6" parent="." type="MeshInstance3D"]
+[node name="Leg7" parent="." type="MeshInstance3D"]
 position = Vector3(0.35, 0.16, -0.31)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.07, 0.16, 0.07)
@@ -67,13 +74,13 @@ metadata/psx_disable = true
 mesh = ExtResource("leg")
 material_override = ExtResource("m5")
 
-[node name="Turned7" parent="." type="MeshInstance3D"]
+[node name="Turned8" parent="." type="MeshInstance3D"]
 position = Vector3(0.35, 0.055, -0.31)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R1")
+mesh = SubResource("R2")
 
-[node name="Leg8" parent="." type="MeshInstance3D"]
+[node name="Leg9" parent="." type="MeshInstance3D"]
 position = Vector3(0.35, 0.16, 0.31)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.07, 0.16, 0.07)
@@ -81,19 +88,19 @@ metadata/psx_disable = true
 mesh = ExtResource("leg")
 material_override = ExtResource("m5")
 
-[node name="Turned9" parent="." type="MeshInstance3D"]
+[node name="Turned10" parent="." type="MeshInstance3D"]
 position = Vector3(0.35, 0.055, 0.31)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R1")
-
-[node name="Detail10" parent="." type="MeshInstance3D"]
-position = Vector3(0, 0.33, 0)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R2")
 
-[node name="Velvet11" parent="." type="MeshInstance3D"]
+[node name="Detail11" parent="." type="MeshInstance3D"]
+position = Vector3(0, 0.33, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R3")
+
+[node name="Velvet12" parent="." type="MeshInstance3D"]
 position = Vector3(0, 0.48, 0.03)
 rotation = Vector3(0.0, 0, 0.0)
 scale = Vector3(0.36, 0.123, 0.385)
@@ -101,7 +108,7 @@ metadata/psx_disable = true
 mesh = ExtResource("velvet")
 material_override = ExtResource("m12")
 
-[node name="Velvet12" parent="." type="MeshInstance3D"]
+[node name="Velvet13" parent="." type="MeshInstance3D"]
 position = Vector3(-0.385, 0.59, 0.02)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.11, 0.245, 0.43)
@@ -109,7 +116,7 @@ metadata/psx_disable = true
 mesh = ExtResource("velvet")
 material_override = ExtResource("m12")
 
-[node name="Velvet13" parent="." type="MeshInstance3D"]
+[node name="Velvet14" parent="." type="MeshInstance3D"]
 position = Vector3(0.385, 0.59, 0.02)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.11, 0.245, 0.43)
