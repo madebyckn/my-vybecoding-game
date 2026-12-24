@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/rug14.obj" id="rug14"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/07_rug_vintage.tres" id="m7"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/14_ddcba4.tres" id="m14"]
 
 [sub_resource type="PlaneMesh" id="R0"]
 material = ExtResource("m7")
@@ -14,3 +16,9 @@ position = Vector3(0, 0.013, 0)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R0")
+
+[node name="rug14" parent="." type="MeshInstance3D"]
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("rug14")
+material_override = ExtResource("m14")

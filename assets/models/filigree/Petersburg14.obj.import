@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://6vxsc0obv5xh"
+path="res://.godot/imported/Petersburg14.obj-65211832e3f11853304a3fc583ef42ab.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Petersburg14.obj-65211832e3f11853304a3fc583ef42ab.mesh"]
+
+source_file="res://assets/models/filigree/Petersburg14.obj"
+dest_files=["res://.godot/imported/Petersburg14.obj-65211832e3f11853304a3fc583ef42ab.mesh", "res://.godot/imported/Petersburg14.obj-65211832e3f11853304a3fc583ef42ab.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

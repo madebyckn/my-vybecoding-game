@@ -7,6 +7,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk11.obj" id="desk11"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk10.obj" id="desk10"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk9.obj" id="desk9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk14.obj" id="desk14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk30.obj" id="desk30"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk5.obj" id="desk5"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/05_wood_dark_walnut.tres" id="m5"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/09_32221b.tres" id="m9"]
@@ -16,6 +18,7 @@
 [ext_resource type="Material" path="res://scenes/apartment/materials/13_284838.tres" id="m13"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/14_ddcba4.tres" id="m14"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/26_36b77b.tres" id="m26"]
+[ext_resource type="Material" path="res://scenes/apartment/materials/30_glass.tres" id="m30"]
 
 [sub_resource type="BoxShape3D" id="R0"]
 size = Vector3(2, 0.81, 0.9)
@@ -341,6 +344,16 @@ rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R11")
 
+[node name="Print37" parent="." type="Label3D"]
+position = Vector3(0.55, 0.867, 0.035)
+rotation = Vector3(-1.5708, 0, 0)
+font = ExtResource("PT")
+font_size = 40
+outline_size = 0
+pixel_size = 0.00048
+text = "Дневник наблюдений"
+modulate = Color(0.16,0.09,0.04,1)
+
 [node name="desk11" parent="." type="MeshInstance3D"]
 metadata/psx_disable = true
 cast_shadow = 0
@@ -358,6 +371,18 @@ metadata/psx_disable = true
 cast_shadow = 0
 mesh = ExtResource("desk9")
 material_override = ExtResource("m9")
+
+[node name="desk14" parent="." type="MeshInstance3D"]
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("desk14")
+material_override = ExtResource("m14")
+
+[node name="desk30" parent="." type="MeshInstance3D"]
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("desk30")
+material_override = ExtResource("m30")
 
 [node name="desk5" parent="." type="MeshInstance3D"]
 metadata/psx_disable = true

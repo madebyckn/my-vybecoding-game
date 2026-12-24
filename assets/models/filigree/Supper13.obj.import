@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8riigo7dbdj"
+path="res://.godot/imported/Supper13.obj-a4ec585efd152f1b9152f8ff13edcad5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Supper13.obj-a4ec585efd152f1b9152f8ff13edcad5.mesh"]
+
+source_file="res://assets/models/filigree/Supper13.obj"
+dest_files=["res://.godot/imported/Supper13.obj-a4ec585efd152f1b9152f8ff13edcad5.mesh", "res://.godot/imported/Supper13.obj-a4ec585efd152f1b9152f8ff13edcad5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -31,3 +31,7 @@ The active apartment uses original artwork generated from the sources under tool
 - scripts/core/apartment_atmosphere.gd — apartment-only MSAA, flashlight tuning and optional PSX overlay suppression. Shader globals and plugin files stay intact.
 
 To rebuild, use Python 3 with Pillow and NumPy. From the repository root run python -X utf8 tools/asset_generation/atelier.py and then python -B -X utf8 tools/asset_generation/apartment.py. Keep the existing numbered material files and profile meshes. Rebuilding replaces authored scenes, so inspect the diff before committing. The game itself needs no Python installation.
+
+## Step 3.3 · Household and city
+
+Original meshes and textiles. No new external licenses or runtime dependencies. Run python -B tools/asset_generation/linen.py before rebuilding apartment.py with the existing Pillow and NumPy environment. Keep the numbered materials. The private_rooms, household, salon and city modules supply the additional object geometry. Exported OBJ files in assets/models/filigree group small details by material. Decorative objects do not have independent interaction or physics.

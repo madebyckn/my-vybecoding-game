@@ -5,6 +5,7 @@ import random as r
 r.seed(73)
 base=Path('scenes/apartment')
 import ornaments as art
+import household as hh
 def rgb(h):return tuple(bytes.fromhex(h))
 def vec(v):return 'Vector3('+', '.join(str(round(a,5)) for a in v)+')'
 def col(h):return 'Color('+','.join(str(round(i/255,4)) for i in rgb(h))+',1)'
@@ -45,7 +46,9 @@ def link(id,path,kind='PackedScene'):
  return f'ExtResource("{id}")'
 def save(path):
  body='\n\n'.join(res+nodes)
- for i in range(29):
+ if path=='window_exterior':
+  body=body.replace('type="MeshInstance3D"]','type="MeshInstance3D"]\nlayers = 2')
+ for i in range(33):
   if mat(i) in body:link('m'+str(i),next((base/'materials').glob(f'{i:02}_*')).as_posix(),'Material')
  (base/(path+'.tscn')).write_text('[gd_scene format=3]\n\n'+'\n'.join(ext.values())+'\n\n'+body.strip()+'\n')
 def sub(t,s):
@@ -113,6 +116,12 @@ for i in [-1,1]:
  art.tube(10,[(-.51,.825,.06),(-.51,.826,.151),(-.51+i*.026,.826,.19),(-.51+i*.026,.826,.33)],.006)
 for j in range(6):
  art.sweep(9,lambda t:(.465+.167*t,.861,.114+.016*j+.004*sin(38*t+j)+.002*cos(93*t)),.0011,35)
+hh.glasses(.51,.869,.182)
+hh.book(.029,.836,-.127)
+label((.55,.867,.035),"Дневник наблюдений",(-pi/2,0,0),.00048)
+hh.bead(30,-.394,.862,-.241,.054)
+art.tube(11,[(.318,.842,.105),(.245,.842,.272)],.008)
+art.tube(10,[(.245,.842,.272),(.238,.842,.293)],[.008,.001])
 art.desk()
 done('desk')
 for n,w in [('armchair',.9),('couch',2.18)]:
@@ -160,6 +169,12 @@ curve('back',(0,2.51,0),(.76,.38,.52))
 for x in [-.29,.29]:
  cyl((x,1.07,.23),.043,1.36,5)
  curve('vase',(x,2.73,0),(.12,.32,.12),10)
+for x in [-.104,.104]:
+ art.tube(10,[(x,1.715,.241),(x,1.25,.241)],.005)
+ hh.lathe(10,x,1.11,.241,[(0,.021),(.018,.036),(.14,.036),(.155,.006)])
+for i in range(12):
+ t=i*pi/6
+ hh.bead(10,.07*sin(t),.75+.07*cos(t),.307,.008)
 art.clock()
 done('grandfather_clock')
 prop('PorcelainStove',1.1,3.65,.97)
@@ -178,6 +193,10 @@ for k,m in [(0,10),(.052,5),(.11,10)]:
 art.frame()
 done('framed_painting')
 begin('MedallionRug');box((0,.013,0),'size = Vector2(3.48, 2.35)',7,shape='PlaneMesh')
+for j in [-1,1]:
+ for i in range(87):
+  u=-1.715+i*.0398
+  art.tube(14,[(u,.014,j*1.163),(u+.012*sin(13*i),.009,j*(1.244+.012*sin(i)))],[.009,.004],4)
 done('rug')
 begin('Telephone','StaticBody3D')
 nodes[0]+='script = '+link('phone','scripts/interaction/interactable_3d.gd','Script')+'\ntarget_id = "rotary_phone"\nprompt_text = "ACT_PHONE"'
@@ -191,7 +210,7 @@ done('rotary_phone')
 
 begin('WindowExterior')
 # Street and receding roofline
-box((0,-8,-17),(66,.2,21),20)
+box((0,-8,-17),(66,.2,21),32)
 for i in range(-4,5):
  x=-3+6*i;h=9+r.uniform(-1,1) if i else 6.3
  box((x,h/2-8,-19),(6,h,4),[18,20,21,23][i%4])
@@ -231,14 +250,14 @@ for i in [-1,1]:
   cyl((u,6.72,v),.07,.86,10)
 for y,rad,h,m in [(3.25,4.5,.77,22),(5.67,3.28,4.4,16),(7.85,4.26,.41,22),(8.19,3.94,.37,10)]:cyl((x,y,z),rad,h,m,sides=32)
 for i in range(28):
- a=i*pi/14;cyl((x+3.78*sin(a),5.64,z+3.78*cos(a)),.209,4.1,22)
+ a=i*pi/14;cyl((x+3.78*sin(a),5.64,z+3.78*cos(a)),.251,4.1,14)
 for i in range(9):
  a=i*pi/20;b=a+pi/20
  cyl((x,8.36+2*(sin(a)+sin(b)),z),3.79*cos(a),4*(sin(b)-sin(a)),27,top=3.79*cos(b),sides=24)
 for y,rad,h,m in [(12.41,.83,.28,10),(12.99,.52,1,21),(13.59,.66,.34,27),(14.19,.058,1,27)]:cyl((x,y,z),rad,h,m)
 box((x,14.36,z),(.61,.08,.08),27)
 # Four enclosing courtyard walls
-box((0,-10,9),(14,.2,9),3)
+box((0,-10,9),(14,.2,9),32)
 for cx,cz,w,a in [(0,13,14,0),(-7,9,8,pi/2),(7,9,8,-pi/2),(0,5.92,14,pi)]:
  if a==pi:
   for y in [-5.1,9.1]:box((0,y,cz),(14,10,.23),3)
@@ -260,7 +279,9 @@ light((3.6,-6.7,12),4,5,'a2c9fd','Yard')
 for i in range(24):
  a=i*pi/12
  art.sweep(10,lambda t:(-3+3.81*cos(t*1.43)*sin(a),8.36+4.04*sin(t*1.43),-32+3.81*cos(t*1.43)*cos(a)),.042)
+node('CloudLight','DirectionalLight3D','.','rotation = Vector3(-0.43, 0.64, 0)\nlight_color = Color(0.65,0.76,0.98,1)\nlight_energy = 0.78\nlight_cull_mask = 2\nsky_mode = 1')
 mount('cupola')
+exec(Path('tools/asset_generation/city.py').read_text(encoding='utf8'))
 save('window_exterior')
 
 begin('Apartment')
@@ -329,9 +350,16 @@ def window(x,z,w,b,h,frost=0):
  for i in [-1,1]:
   u=x+i*w/2
   box((u,2,z),(.16,3.88,.56),5)
-  box((x+.13*i,1.73,z+(.14 if z<0 else -.14)),(.035,.24,.042),10)
+  face_z=1 if z<0 else -1
+  hh.bead(10,x,1.76,z+.093*face_z,.042)
+  art.sweep(10,lambda t:(x+i*.101*sin(t*pi*.78),1.76-.17*t,z+face_z*(.09+.077*sin(t*pi/2))),.015)
+  hh.bead(10,x+i*.064,1.59,z+.167*face_z,.023)
  if w>3:
   art.window(x,z)
+  for sign in [-1,1]:
+   art.grid(31,[[(x+sign*(1.48+.36*u+.056*sin(6*v)),.62+v*3.02,z+.171+.046*sin(u*31+v*2)) for u in hh.np.linspace(-.5,.5,36)] for v in hh.np.linspace(0,1,17)],False)
+   for t in range(8):
+    art.sweep(10,lambda v:(x+sign*1.82+.059*cos(t*pi/4)*v,1.64-.21*v,z+.51+.059*sin(t*pi/4)*v),.006,6)
   cyl((x,3.72,z+.22),.034,4.6,10,(0,0,pi/2))
   for i in [-1,1]:
    curve('fold',(x+1.82*i,2,z+.28),(.88,3.4,.24),12)
@@ -368,11 +396,19 @@ def door(name,x,z,a=0,angle=95,msg='',pair='',sign=1,opened=False):
   cyl((sign*(w-.14),1.011,j*.086),.017,.024,16,face,name)
   box((u,2.33,j*.067),(w-.32,.025,.027),10,0,name)
  for j in [-1,1]:
+  for cy,h in [(.56,.31),(1.76,.47)]:
+   for sign2 in [-1,1]:
+    art.tube(5,[(u+sign2*(w/2-.17),cy-h,j*.081),(u+sign2*(w/2-.17),cy+h,j*.081)],.018)
+    art.tube(5,[(u-w/2+.17,cy+sign2*h,j*.081),(u+w/2-.17,cy+sign2*h,j*.081)],.018)
+  for t in [-1,1]:
+   art.ellipse(10,sign*(w-.14),1.08+t*.078,j*.087,.036,.039,.004)
   for y in [.48,1.72]:
    art.sprig(u,y,j*.083,w*.27,.105)
   art.sweep(10,lambda t:(sign*(w-.14-.17*t),1.11-.033*sin(t*pi),j*.152),.017)
  mount('Hinge'+('Single' if not pair else name),name)
- for y in [.34,1.94]:cyl((0,y,0),.035,.24,10,0,name)
+ for y in [.34,1.94]:
+  cyl((0,y,0),.035,.24,10,0,name)
+  for h in [-.12,0,.12]:cyl((0,y+h,0),.041,.014,10,0,name)
  if name=='FrontDoor':
   cyl((u,1.6,0),.055,.19,10,face,name);cyl((u,1.6,0),.03,.2,16,face,name)
 door('Study',-3.5,-1.2,opened=True)
@@ -408,7 +444,6 @@ for x,z in [(-2.49,2.93),(3.11,3.39)]:
  box((x,.44,z),(.69,.87,1.61),6 if x<0 else 5,name='Cabinet',collision=True)
  box((x,.9,z),(.76,.07,1.71),14)
  if x<0:
-  box((x,.94,z),(.51,.025,.55),20)
   curve("edge",(x,1.015,z+.55),(.36,.14,.49),15)
  else:
   for i in [-.34,.32]:cyl((x,.957,z+i),.179,.042,11)
@@ -421,10 +456,10 @@ for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,
  light((x,2.82,z),e*.69,rad*.87,'ffbf8c','Pendant')
 for x,z in [(-3,-7.84),(3,-6.75),(4.38,4.03),(-1.5,4)]:
  light((x,2.52,z),2.12,4.9,'86bbff','Skylight')
+mount('interior')
 exec(Path('tools/asset_generation/rooms.py').read_text(encoding='utf8'))
 inst('Player','core/player',(-3.38,.06,-1.82))
 link('hud','scenes/ui/debug_prompt_hud.tscn')
 node('DebugPromptHUD','@hud','.','player = NodePath("../Player")','node_paths=PackedStringArray("player") ')
-mount('interior')
+exec(Path('tools/asset_generation/salon.py').read_text(encoding='utf8'))
 save('apartment')
-
