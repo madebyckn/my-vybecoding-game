@@ -21,6 +21,7 @@ signal target_changed(target: Interactable3D)
 @onready var _base_fov: float = _camera.fov
 
 var _current_target: Interactable3D
+var perception_fov: float = 0.0
 var _pending_interact: bool = false
 var _step_distance: float = 0.0
 var _phase: float = 0.0
@@ -126,4 +127,4 @@ func _update_interaction(delta: float, active: bool) -> void:
 			target.interact(self)
 	_pending_interact = false
 	var goal: float = _base_fov - 5.0 if focusing else _base_fov
-	_camera.fov = lerpf(_camera.fov, goal, 1.0 - exp(-9.0 * delta))
+	_camera.fov = lerpf(_camera.fov, goal + perception_fov, 1.0 - exp(-9.0 * delta))

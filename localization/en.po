@@ -98,3 +98,123 @@ msgstr "[E] Open drawer"
 
 msgid "DRAWER_CLOSE"
 msgstr "[E] Close drawer"
+
+msgid "REALITY_TITLE"
+msgstr "Sanity system  ·  F3"
+
+msgid "SANITY"
+msgstr "Sanity"
+
+msgid "STAGE"
+msgstr "Deterioration stage"
+
+msgid "PATIENTS"
+msgstr "Completed patients"
+
+msgid "BLOOD"
+msgstr "Blood intensity"
+
+msgid "DIRT"
+msgstr "Dirt"
+
+msgid "CRACKS"
+msgstr "Cracks"
+
+msgid "DISTORT"
+msgstr "Reality distortion"
+
+msgid "GRADUAL"
+msgstr "Gradual transitions"
+
+msgid "AUTO"
+msgstr "Automatic events"
+
+msgid "REALITY_REDUCE"
+msgstr "Reduce visual distortion"
+
+msgid "TRIGGER"
+msgstr "Trigger selected event"
+
+msgid "RANDOM"
+msgstr "Random event"
+
+msgid "CLEAR_TEMP"
+msgstr "Reset hallucinations"
+
+msgid "RESTORE"
+msgstr "Restore apartment"
+
+msgid "CLEARED"
+msgstr "Reset complete"
+
+msgid "DEBUG_HINT"
+msgstr "F3 — return to game"
+
+msgid "UNAVAILABLE"
+msgstr "Event unavailable or already active"
+
+msgid "STAGE_0"
+msgstr "0 · Normal"
+
+msgid "STAGE_1"
+msgstr "1 · Doubt"
+
+msgid "STAGE_2"
+msgstr "2 · Unease"
+
+msgid "STAGE_3"
+msgstr "3 · Denial"
+
+msgid "STAGE_4"
+msgstr "4 · Fracture"
+
+msgid "STAGE_5"
+msgstr "5 · Collapse"
+
+msgid "EVENT_chair"
+msgstr "Displaced chair"
+
+msgid "EVENT_tilt"
+msgstr "Tilted landscape"
+
+msgid "EVENT_book"
+msgstr "Book in the hall"
+
+msgid "EVENT_light"
+msgstr "Bedside lamp"
+
+msgid "EVENT_delay"
+msgstr "Slow clock"
+
+msgid "EVENT_drawer"
+msgstr "Open drawer"
+
+msgid "EVENT_missing"
+msgstr "Missing lid"
+
+msgid "EVENT_trace"
+msgstr "Mark by the chair"
+
+msgid "EVENT_shadow"
+msgstr "Deep shadow"
+
+msgid "EVENT_stop"
+msgstr "Stopped clock"
+
+msgid "EVENT_photo"
+msgstr "Altered photographs"
+
+msgid "EVENT_seat"
+msgstr "Displaced salon chair"
+
+msgid "EVENT_periphery"
+msgstr "Peripheral distortion"
+
+msgid "EVENT_outside"
+msgstr "Fading daylight"
+
+msgid "EVENT_dim"
+msgstr "Extinguished floor lamp"
+
+msgid "EVENT_ornament"
+msgstr "Crooked frame"

@@ -98,3 +98,123 @@ msgstr "[E] Открыть ящик"
 
 msgid "DRAWER_CLOSE"
 msgstr "[E] Закрыть ящик"
+
+msgid "REALITY_TITLE"
+msgstr "Система рассудка  ·  F3"
+
+msgid "SANITY"
+msgstr "Рассудок"
+
+msgid "STAGE"
+msgstr "Стадия безумия"
+
+msgid "PATIENTS"
+msgstr "Количество пациентов"
+
+msgid "BLOOD"
+msgstr "Количество крови"
+
+msgid "DIRT"
+msgstr "Загрязнение"
+
+msgid "CRACKS"
+msgstr "Трещины"
+
+msgid "DISTORT"
+msgstr "Искажение реальности"
+
+msgid "GRADUAL"
+msgstr "Плавные переходы"
+
+msgid "AUTO"
+msgstr "Автоматические события"
+
+msgid "REALITY_REDUCE"
+msgstr "Уменьшить искажения"
+
+msgid "TRIGGER"
+msgstr "Вызвать выбранное событие"
+
+msgid "RANDOM"
+msgstr "Случайное событие"
+
+msgid "CLEAR_TEMP"
+msgstr "Сбросить галлюцинации"
+
+msgid "RESTORE"
+msgstr "Восстановить квартиру"
+
+msgid "CLEARED"
+msgstr "Сброс выполнен"
+
+msgid "DEBUG_HINT"
+msgstr "F3 — вернуться в игру"
+
+msgid "UNAVAILABLE"
+msgstr "Событие недоступно на этой стадии или уже активно"
+
+msgid "STAGE_0"
+msgstr "0 · Норма"
+
+msgid "STAGE_1"
+msgstr "1 · Сомнение"
+
+msgid "STAGE_2"
+msgstr "2 · Тревога"
+
+msgid "STAGE_3"
+msgstr "3 · Отрицание"
+
+msgid "STAGE_4"
+msgstr "4 · Надлом"
+
+msgid "STAGE_5"
+msgstr "5 · Распад"
+
+msgid "EVENT_chair"
+msgstr "Сдвиг кресла"
+
+msgid "EVENT_tilt"
+msgstr "Наклон картины"
+
+msgid "EVENT_book"
+msgstr "Книга в прихожей"
+
+msgid "EVENT_light"
+msgstr "Прикроватная лампа"
+
+msgid "EVENT_delay"
+msgstr "Отстающие часы"
+
+msgid "EVENT_drawer"
+msgstr "Открытый ящик"
+
+msgid "EVENT_missing"
+msgstr "Пропавшая крышка"
+
+msgid "EVENT_trace"
+msgstr "След у кресла"
+
+msgid "EVENT_shadow"
+msgstr "Глубокая тень"
+
+msgid "EVENT_stop"
+msgstr "Остановка часов"
+
+msgid "EVENT_photo"
+msgstr "Изменённые снимки"
+
+msgid "EVENT_seat"
+msgstr "Сдвиг кресла в гостиной"
+
+msgid "EVENT_periphery"
+msgstr "Искажение на краю зрения"
+
+msgid "EVENT_outside"
+msgstr "Сумерки за окном"
+
+msgid "EVENT_dim"
+msgstr "Погасший торшер"
+
+msgid "EVENT_ornament"
+msgstr "Косая рама"

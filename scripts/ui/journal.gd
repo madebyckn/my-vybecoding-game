@@ -19,6 +19,7 @@ func _ready() -> void:
 		TranslationServer.add_translation(catalog)
 	var config: ConfigFile = ConfigFile.new()
 	config.load(OPTIONS)
+	GameState.reduce_distortion = config.get_value("ui","reduce_distortion",false)
 	TranslationServer.set_locale("en" if config.get_value("ui", "language", "ru") == "en" else "ru")
 	panel = ColorRect.new()
 	add_child(panel)
@@ -50,6 +51,12 @@ func _menu(settings: bool) -> void:
 	if settings:
 		_button("Русский", _select.bind("ru"))
 		_button("English", _select.bind("en"))
+		var reduce := CheckBox.new()
+		reduce.text = "REALITY_REDUCE"
+		reduce.button_pressed = GameState.reduce_distortion
+		reduce.add_theme_font_override("font", FONT)
+		reduce.toggled.connect(_reduce)
+		page.add_child(reduce)
 		_button("UI_BACK", _menu.bind(false))
 	else:
 		_button("UI_RESUME", _pause.bind(false))
@@ -72,6 +79,15 @@ func _button(key: String, action: Callable) -> void:
 	button.add_theme_color_override("font_color", Color("f5e8cd"))
 	button.add_theme_color_override("font_hover_color", Color("dbad61"))
 	button.pressed.connect(action, CONNECT_DEFERRED)
+
+
+func _reduce(value: bool) -> void:
+	GameState.reduce_distortion = value
+	var data := ConfigFile.new()
+	data.load(OPTIONS)
+	data.set_value("ui","reduce_distortion",value)
+	if data.save(OPTIONS) != OK:
+		push_warning("Cannot save motion preference")
 
 
 func _select(locale: String) -> void:

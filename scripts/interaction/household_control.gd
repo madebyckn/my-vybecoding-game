@@ -44,7 +44,14 @@ func interact(interactor: Node) -> void:
 	if not can_interact or (_tween != null and _tween.is_running()):
 		return
 	super.interact(interactor)
-	active = not active
+	set_active(not active)
+
+
+## Environmental changes never emit player interaction signals.
+func set_active(value: bool, immediate: bool = false) -> void:
+	if _tween and _tween.is_running():
+		_tween.kill()
+	active = value
 	_update_text()
 	_tween = create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -62,3 +69,5 @@ func interact(interactor: Node) -> void:
 			_tween.tween_property(self, "position", _rest + Vector3.BACK * travel if active else _rest, 0.46)
 		Kind.CUPBOARD:
 			_tween.tween_property(self, "rotation:y", deg_to_rad(travel) if active else 0.0, 0.53)
+	if immediate:
+		_tween.custom_step(1.0)

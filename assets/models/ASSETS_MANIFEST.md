@@ -41,3 +41,9 @@ Original meshes and textiles. No new external licenses or runtime dependencies. 
 The apartment generator loads evening.py for movable fixtures, clocks, curtains, room accents and wall occluders. The new Street, Branches, Domestic and chandelier batches are original procedural meshes. The cloth and plaster shaders reuse the atelier textures. No new external assets or runtime dependencies.
 
 Run scenes/apartment/apartment.tscn directly. The four clocks start at 19:48 on scene entry and advance 12 game seconds per real second. Pendulums use real time. Cabinet doors and drawers carry their own collision shapes. Fixture states last for this visit. The three silvered surfaces use one-shot local reflection probes behind mottled glass. These approximate room lighting and do not track the first-person camera or changes to the furniture. A planar camera would expose the absent player model and require extra views, clipping and visibility management.
+
+## Step 4 · Surface wear
+
+The apartment uses a linear mask atlas at `assets/textures/atelier/patina.png`. Red holds seamless multi-scale grain, green holds branching fractures, and blue holds an absorption mask with satellite droplets. Regenerate from the repository root with `python -B tools/asset_generation/patina.py` in the same NumPy and Pillow environment used by the apartment tools. Only the packed PNG and its import settings are needed at runtime.
+
+After changes to generated furniture or node names, run `scenes/debug/step4_test.tscn` in Godot 4.8. Review the bindings in `ApartmentStateController.gd` and `RealityEventManager.gd` if the generator changes the order of numbered props.

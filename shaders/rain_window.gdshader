@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, fog_disabled, blend_mix;
 uniform sampler2D view_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
+uniform float downpour;
 uniform float frost : hint_range(0.0,1.0) = 0.0;
 
 float hash(vec2 cell) {
@@ -27,6 +28,7 @@ vec3 rivulet(vec2 uv, float time, float scale) {
 void fragment() {
 	float t = TIME;
 	float surge = smoothstep(.54,.94,sin(t*.147)+.23*sin(t*.51));
+	surge += downpour * 1.38;
 	vec3 flow = rivulet(UV,t,1.) + (.32+.6*surge)*rivulet(UV+.37,t*.8,1.63);
 	vec2 pane = UV*vec2(103.,81.);
 	float key = hash(floor(pane));

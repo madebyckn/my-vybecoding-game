@@ -25,6 +25,9 @@ func _ready() -> void:
 	var torch: SpotLight3D = $Player/Head/Camera3D/Flashlight
 	torch.light_energy = 1.35
 	_prepare_evening()
+	var sanity := SanityController.new()
+	sanity.name = "SanityController"
+	add_child(sanity)
 
 
 func _exit_tree() -> void:

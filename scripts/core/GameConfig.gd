@@ -20,3 +20,17 @@ extends Resource
 @export var sprint_speed: float = 4.2
 @export var mouse_sensitivity: float = 0.002
 @export var interaction_distance: float = 2.0
+
+## First sanity value below each boundary enters the next apartment stage.
+@export_group("Reality")
+@export var reality_boundaries: Array[float] = [100.0, 80.0, 60.0, 40.0, 20.0]
+@export_range(0.0, 1.0) var reality_strength: float = 1.0
+@export_range(0.1, 10.0) var reality_transition_seconds: float = 2.8
+
+
+func stage_for(value: float) -> int:
+	var result: int = 0
+	for boundary: float in reality_boundaries:
+		if value < boundary:
+			result += 1
+	return mini(5, result)

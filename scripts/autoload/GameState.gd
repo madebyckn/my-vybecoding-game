@@ -4,6 +4,7 @@ extends Node
 enum GameMode { STORY, ENDLESS }
 enum RealityState { APARTMENT, SURREAL_SESSION, TRANSITIONING }
 
+signal motion_changed(reduced: bool)
 signal sanity_changed(new_value: float, old_value: float)
 signal suspicion_changed(new_value: float, old_value: float)
 signal blood_amount_changed(new_value: float)
@@ -41,6 +42,7 @@ var sanity: float = 100.0:
 		if not is_nan(next) and next != sanity:
 			var old: float = sanity
 			sanity = next
+			apartment_stage = CONFIG.stage_for(next)
 			sanity_changed.emit(next, old)
 
 var suspicion: float = 0.0:
@@ -58,9 +60,17 @@ var blood_amount: float = 0.0:
 			blood_amount = next
 			blood_amount_changed.emit(next)
 
+var reduce_distortion: bool = false:
+	set(value):
+		reduce_distortion = value
+		motion_changed.emit(value)
+var completed_patients: int = 0:
+	set(value):
+		completed_patients = clampi(value, 0, 5)
+var reality_changes: Array[String] = []
 var apartment_stage: int = 0:
 	set(value):
-		var next: int = maxi(0, value)
+		var next: int = clampi(value, 0, 5)
 		if apartment_stage != next:
 			apartment_stage = next
 			EventBus.apartment_state_changed.emit(next)
@@ -86,6 +96,8 @@ func _ready() -> void:
 
 func reset_new_game(start_mode: GameMode = GameMode.STORY) -> void:
 	mode = start_mode
+	completed_patients = 0
+	reality_changes.clear()
 	clues_found.clear()
 	flags.clear()
 	endless_streak = 0
