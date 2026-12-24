@@ -95,7 +95,26 @@ func select_stage(stage: int) -> void:
 	controls_changed.emit()
 
 
+func collapse() -> void:
+	manager.reconcile(0)
+	state.scale_all = 1.
+	state.architecture_gain = 1.
+	state.exterior_gain = 1.
+	state.camera_gain = 1.
+	GameState.sanity = 0.
+	_set_profile(5,true)
+	for id: String in ["stairs","door","steps","glyph","pattern","spin","swing","rug","trace"]:
+		manager.force_trigger_event(id)
+	controls_changed.emit()
+
+
 func restore() -> void:
+	state.scale_all = 1.
+	state.architecture_gain = 1.
+	state.exterior_gain = 1.
+	state.camera_gain = 1.
+	state.player.perception_fov = 0.
+	state.camera.fov = state.player._base_fov
 	manager.reconcile(0)
 	GameState.reality_changes.clear()
 	GameState.sanity = 100.
@@ -127,4 +146,4 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	time += delta
 	manager.tick(delta)
-	state.perceive(time)
+	state.perceive(time,delta)

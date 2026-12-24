@@ -4,6 +4,7 @@ var _overlay: CanvasLayer
 var _was_visible: bool
 var _clocks: Array[Node] = []
 var _windows: Array[MeshInstance3D] = []
+var freeze_clocks: bool = false
 var _elapsed: float = 0.0
 var _next_light: float = 3.0
 var _occlusion: bool
@@ -89,13 +90,16 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	# All four dials share a 19:48 start. Pendulums keep real seconds.
 	var seconds: float = 71280.0 + _elapsed * 12.0
-	$Minute.rotation.z = -TAU * fmod(seconds, 3600.0) / 3600.0
-	$Hour.rotation.z = -TAU * fmod(seconds, 43200.0) / 43200.0
-	for clock: Node in _clocks:
-		clock.call("set_evening", seconds, _elapsed)
+	if not freeze_clocks:
+		$Minute.rotation.z = -TAU * fmod(seconds, 3600.0) / 3600.0
+		$Hour.rotation.z = -TAU * fmod(seconds, 43200.0) / 43200.0
+		for clock: Node in _clocks:
+			clock.call("set_evening", seconds, _elapsed)
 	if _elapsed >= _next_light and not _windows.is_empty():
 		_next_light = _elapsed + randf_range(3.5, 11.0)
 		var window: MeshInstance3D = _windows.pick_random()
 		const DARK := preload("res://scenes/apartment/materials/16_171921.tres")
 		const LIT := preload("res://scenes/apartment/materials/25_ffbd65.tres")
+		if window.has_meta("claimed"):
+			return
 		window.material_override = DARK if window.get_active_material(0) == LIT else LIT

@@ -218,3 +218,366 @@ msgstr "Погасший торшер"
 
 msgid "EVENT_ornament"
 msgstr "Косая рама"
+
+msgid "CAT0"
+msgstr "Рассудок"
+
+msgid "CAT1"
+msgstr "Стадии безумия"
+
+msgid "CAT2"
+msgstr "Искажение пространства"
+
+msgid "CAT3"
+msgstr "Архитектура"
+
+msgid "CAT4"
+msgstr "Галлюцинации"
+
+msgid "CAT5"
+msgstr "Предметы"
+
+msgid "CAT6"
+msgstr "Картины и фотографии"
+
+msgid "CAT7"
+msgstr "Освещение"
+
+msgid "CAT8"
+msgstr "Кровь и повреждения"
+
+msgid "CAT9"
+msgstr "Погода и город"
+
+msgid "CAT10"
+msgstr "Камера и зрение"
+
+msgid "FIND_EVENT"
+msgstr "Поиск по всем событиям…"
+
+msgid "RUN41"
+msgstr "Запуск"
+
+msgid "ONE41"
+msgstr "Сбросить выбранное"
+
+msgid "LAST41"
+msgstr "Повтор"
+
+msgid "TOTAL41"
+msgstr "Общая сила"
+
+msgid "FREQ41"
+msgstr "Частота событий"
+
+msgid "CITY41"
+msgstr "Искажения города"
+
+msgid "ARCH41"
+msgstr "Сила деформаций"
+
+msgid "LENS41"
+msgstr "Сила оптики"
+
+msgid "START41"
+msgstr "Событие запущено."
+
+msgid "END41"
+msgstr "Событие завершено."
+
+msgid "NO_OBJECT"
+msgstr "Объект не найден."
+
+msgid "FAILED_EVENT"
+msgstr "Ошибка запуска события."
+
+msgid "NORMAL41"
+msgstr "Вернуть нормальную реальность"
+
+msgid "ENDWORLD41"
+msgstr "Полный распад реальности"
+
+msgid "ACTIVE41"
+msgstr "Активно"
+
+msgid "LOG41"
+msgstr "История запусков"
+
+msgid "ALL41"
+msgstr "Все события"
+
+msgid "NONE41"
+msgstr "Нет совпадений"
+
+msgid "PAUSE41"
+msgstr "Пауза автособытий"
+
+msgid "RND41"
+msgstr "Случайное"
+
+msgid "TEMP41"
+msgstr "Сброс временных"
+
+msgid "SLOW41"
+msgstr "Плавная смена"
+
+msgid "DESC_chair"
+msgstr "Кресло в кабинете немного отодвигается и поворачивается."
+
+msgid "DESC_tilt"
+msgstr "Рама отклоняется от вертикали."
+
+msgid "DESC_book"
+msgstr "Том из кабинета оказывается в прихожей."
+
+msgid "DESC_light"
+msgstr "Зажигается лампа в спальне."
+
+msgid "DESC_delay"
+msgstr "Часы в кабинете начинают отставать."
+
+msgid "DESC_drawer"
+msgstr "Правый ящик стола выдвигается."
+
+msgid "DESC_missing"
+msgstr "Крышка шкатулки в прихожей исчезает."
+
+msgid "DESC_trace"
+msgstr "У кресла в кабинете расползается тёмное пятно."
+
+msgid "DESC_shadow"
+msgstr "Свет подвесной лампы медленно слабеет."
+
+msgid "DESC_stop"
+msgstr "Одни часы перестают идти."
+
+msgid "DESC_photo"
+msgstr "Изображения на фотографиях искажаются."
+
+msgid "DESC_seat"
+msgstr "Кресло в гостиной меняет угол и положение."
+
+msgid "DESC_periphery"
+msgstr "Края поля зрения на мгновение плывут."
+
+msgid "DESC_outside"
+msgstr "Дневной свет с улицы ненадолго слабеет."
+
+msgid "DESC_dim"
+msgstr "Торшер на время гаснет."
+
+msgid "DESC_ornament"
+msgstr "Картина в гостиной заметно перекашивается."
+
+msgid "EVENT_tea"
+msgstr "Чёрный чай"
+
+msgid "DESC_tea"
+msgstr "Напиток в кабинете становится непрозрачным."
+
+msgid "EVENT_spoon"
+msgstr "Ложка"
+
+msgid "DESC_spoon"
+msgstr "Ложка поворачивается на кухонном столе."
+
+msgid "EVENT_stack"
+msgstr "Перепутанные тома"
+
+msgid "DESC_stack"
+msgstr "Стопка у чашки в кабинете расползается веером."
+
+msgid "EVENT_titles"
+msgstr "Чужие названия"
+
+msgid "DESC_titles"
+msgstr "На корешках появляются русские надписи о времени."
+
+msgid "EVENT_note"
+msgstr "Другой почерк"
+
+msgid "DESC_note"
+msgstr "Заголовок на листе врача меняется."
+
+msgid "EVENT_reverse"
+msgstr "Время вспять"
+
+msgid "DESC_reverse"
+msgstr "Минутная стрелка в кабинете идёт назад."
+
+msgid "EVENT_spin"
+msgstr "Бег стрелок"
+
+msgid "DESC_spin"
+msgstr "Часы гостиной быстро отсчитывают часы."
+
+msgid "EVENT_still"
+msgstr "Мёртвый час"
+
+msgid "DESC_still"
+msgstr "Все четыре циферблата и маятники замирают."
+
+msgid "EVENT_ajar"
+msgstr "Щель в шкафу"
+
+msgid "DESC_ajar"
+msgstr "Левая дверца кухонного шкафа приоткрывается."
+
+msgid "EVENT_shut"
+msgstr "Самозакрывающийся ящик"
+
+msgid "DESC_shut"
+msgstr "Левый ящик выдвигается и сам закрывается."
+
+msgid "EVENT_empty"
+msgstr "Пустая прихожая"
+
+msgid "DESC_empty"
+msgstr "Лампа у зеркала гаснет и загорается снова."
+
+msgid "EVENT_echo"
+msgstr "Запоздалая тень"
+
+msgid "DESC_echo"
+msgstr "Возле кресла остаётся тёмный отпечаток."
+
+msgid "EVENT_steps"
+msgstr "Мокрые следы"
+
+msgid "DESC_steps"
+msgstr "По коридору проступает цепочка влажных следов."
+
+msgid "EVENT_phantom"
+msgstr "За портьерой"
+
+msgid "DESC_phantom"
+msgstr "У левого края окна кабинета темнеет силуэт."
+
+msgid "EVENT_rug"
+msgstr "Текучий орнамент"
+
+msgid "DESC_rug"
+msgstr "Цветы на ковре кабинета плывут в сторону."
+
+msgid "EVENT_glyph"
+msgstr "Знак на стекле"
+
+msgid "DESC_glyph"
+msgstr "На окне кабинета запотевает шестилепестковый узор."
+
+msgid "EVENT_blank"
+msgstr "Пустая рама"
+
+msgid "DESC_blank"
+msgstr "Пейзаж в коридоре исчезает в тёмном лаке."
+
+msgid "EVENT_swing"
+msgstr "Качание люстр"
+
+msgid "DESC_swing"
+msgstr "Подвески и рожки люстр раскачиваются вместе."
+
+msgid "EVENT_door"
+msgstr "Лишняя дверь"
+
+msgid "DESC_door"
+msgstr "У стены коридора рядом с прихожей возникает дверь."
+
+msgid "EVENT_stairs"
+msgstr "Вниз"
+
+msgid "DESC_stairs"
+msgstr "В восточном торце коридора видна лестница в провал."
+
+msgid "EVENT_china"
+msgstr "Фарфоровая пыль"
+
+msgid "DESC_china"
+msgstr "Осколки фарфора кружат над умывальником."
+
+msgid "EVENT_library"
+msgstr "Летающая библиотека"
+
+msgid "DESC_library"
+msgstr "Книги и страницы обращаются вокруг стола."
+
+msgid "EVENT_machine"
+msgstr "Колесо времени"
+
+msgid "DESC_machine"
+msgstr "Над окном кабинета вырастает часовой механизм."
+
+msgid "EVENT_roots"
+msgstr "Корни дома"
+
+msgid "DESC_roots"
+msgstr "Терновые побеги оплетают мебель и карнизы."
+
+msgid "EVENT_blackout"
+msgstr "Погасшие окна"
+
+msgid "DESC_blackout"
+msgstr "В соседних домах на время гаснет свет."
+
+msgid "EVENT_pattern"
+msgstr "Порядок огней"
+
+msgid "DESC_pattern"
+msgstr "Свет в домах выстраивается в диагонали."
+
+msgid "EVENT_freeze"
+msgstr "Застывший ливень"
+
+msgid "DESC_freeze"
+msgstr "Движение дождя прерывается на всех окнах."
+
+msgid "EVENT_upward"
+msgstr "Дождь вверх"
+
+msgid "DESC_upward"
+msgstr "Капли бегут от подоконника к потолку."
+
+msgid "EVENT_double"
+msgstr "Двойное зрение"
+
+msgid "DESC_double"
+msgstr "Контуры вдали ненадолго двоятся."
+
+msgid "EVENT_prism"
+msgstr "Цветовые швы"
+
+msgid "DESC_prism"
+msgstr "На периферии расходятся цветовые каналы."
+
+msgid "EVENT_bend"
+msgstr "Складка пространства"
+
+msgid "DESC_bend"
+msgstr "По краю поля зрения проходит волна."
+
+msgid "EVENT_steam"
+msgstr "Остывший чай"
+
+msgid "DESC_steam"
+msgstr "Пар над чашкой в кабинете исчезает."
+
+msgid "EVENT_lift"
+msgstr "Левитация"
+
+msgid "DESC_lift"
+msgstr "Крышка шкатулки в прихожей поднимается и вращается."
+
+msgid "EVENT_expand"
+msgstr "Без границ"
+
+msgid "DESC_expand"
+msgstr "Картина в гостиной выходит за рамку."
+
+msgid "EVENT_bleach"
+msgstr "Выцветший снимок"
+
+msgid "DESC_bleach"
+msgstr "Фотография у зеркала бледнеет до белого."
+
+msgid "OPTICS41"
+msgstr "Ошибка запуска события. Оптика отключена в настройках."

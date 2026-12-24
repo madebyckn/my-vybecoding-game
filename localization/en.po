@@ -218,3 +218,366 @@ msgstr "Extinguished floor lamp"
 
 msgid "EVENT_ornament"
 msgstr "Crooked frame"
+
+msgid "CAT0"
+msgstr "Sanity"
+
+msgid "CAT1"
+msgstr "Stages"
+
+msgid "CAT2"
+msgstr "Spatial distortion"
+
+msgid "CAT3"
+msgstr "Architecture"
+
+msgid "CAT4"
+msgstr "Hallucinations"
+
+msgid "CAT5"
+msgstr "Objects"
+
+msgid "CAT6"
+msgstr "Art and photographs"
+
+msgid "CAT7"
+msgstr "Lighting"
+
+msgid "CAT8"
+msgstr "Blood and damage"
+
+msgid "CAT9"
+msgstr "Weather and city"
+
+msgid "CAT10"
+msgstr "Camera and vision"
+
+msgid "FIND_EVENT"
+msgstr "Search all events…"
+
+msgid "RUN41"
+msgstr "Run"
+
+msgid "ONE41"
+msgstr "Reset selected"
+
+msgid "LAST41"
+msgstr "Replay"
+
+msgid "TOTAL41"
+msgstr "Global intensity"
+
+msgid "FREQ41"
+msgstr "Event frequency"
+
+msgid "CITY41"
+msgstr "Exterior distortion"
+
+msgid "ARCH41"
+msgstr "Geometry intensity"
+
+msgid "LENS41"
+msgstr "Lens intensity"
+
+msgid "START41"
+msgstr "Event started."
+
+msgid "END41"
+msgstr "Event ended."
+
+msgid "NO_OBJECT"
+msgstr "Object not found."
+
+msgid "FAILED_EVENT"
+msgstr "Event failed to start."
+
+msgid "NORMAL41"
+msgstr "Restore normal reality"
+
+msgid "ENDWORLD41"
+msgstr "Complete reality collapse"
+
+msgid "ACTIVE41"
+msgstr "Active"
+
+msgid "LOG41"
+msgstr "Launch history"
+
+msgid "ALL41"
+msgstr "All events"
+
+msgid "NONE41"
+msgstr "No matches"
+
+msgid "PAUSE41"
+msgstr "Pause automatic events"
+
+msgid "RND41"
+msgstr "Random"
+
+msgid "TEMP41"
+msgstr "Clear temporary"
+
+msgid "SLOW41"
+msgstr "Smooth transition"
+
+msgid "DESC_chair"
+msgstr "The study chair shifts and turns."
+
+msgid "DESC_tilt"
+msgstr "A frame tilts on its hook."
+
+msgid "DESC_book"
+msgstr "A study volume moves to the entrance hall."
+
+msgid "DESC_light"
+msgstr "The bedside lamp comes on."
+
+msgid "DESC_delay"
+msgstr "The study clock loses time."
+
+msgid "DESC_drawer"
+msgstr "The right desk drawer slides out."
+
+msgid "DESC_missing"
+msgstr "The lid of the hall box disappears."
+
+msgid "DESC_trace"
+msgstr "A stain spreads beside the study chair."
+
+msgid "DESC_shadow"
+msgstr "A pendant slowly dims."
+
+msgid "DESC_stop"
+msgstr "One clock stops."
+
+msgid "DESC_photo"
+msgstr "Photographs warp."
+
+msgid "DESC_seat"
+msgstr "A parlour chair changes position."
+
+msgid "DESC_periphery"
+msgstr "The edges of vision drift."
+
+msgid "DESC_outside"
+msgstr "The light outside fades briefly."
+
+msgid "DESC_dim"
+msgstr "A floor lamp goes dark."
+
+msgid "DESC_ornament"
+msgstr "A parlour frame twists sideways."
+
+msgid "EVENT_tea"
+msgstr "Black tea"
+
+msgid "DESC_tea"
+msgstr "Ink fills the cup in the study."
+
+msgid "EVENT_spoon"
+msgstr "Spoon"
+
+msgid "DESC_spoon"
+msgstr "The kitchen spoon turns."
+
+msgid "EVENT_stack"
+msgstr "Scattered books"
+
+msgid "DESC_stack"
+msgstr "Books fan out beside the tea."
+
+msgid "EVENT_titles"
+msgstr "Unfamiliar titles"
+
+msgid "DESC_titles"
+msgstr "Russian phrases replace titles in the study."
+
+msgid "EVENT_note"
+msgstr "Other handwriting"
+
+msgid "DESC_note"
+msgstr "The heading on the desk changes."
+
+msgid "EVENT_reverse"
+msgstr "Reverse time"
+
+msgid "DESC_reverse"
+msgstr "The study clock runs backwards."
+
+msgid "EVENT_spin"
+msgstr "Racing hands"
+
+msgid "DESC_spin"
+msgstr "The salon clock speeds up."
+
+msgid "EVENT_still"
+msgstr "Dead hour"
+
+msgid "DESC_still"
+msgstr "All four clocks stop together."
+
+msgid "EVENT_ajar"
+msgstr "Ajar"
+
+msgid "DESC_ajar"
+msgstr "The kitchen cupboard opens slightly."
+
+msgid "EVENT_shut"
+msgstr "Closing drawer"
+
+msgid "DESC_shut"
+msgstr "The left drawer slides out and shuts."
+
+msgid "EVENT_empty"
+msgstr "Empty hall"
+
+msgid "DESC_empty"
+msgstr "The console lamp fades and returns."
+
+msgid "EVENT_echo"
+msgstr "Stray shadow"
+
+msgid "DESC_echo"
+msgstr "An orphaned shadow clings to the rug."
+
+msgid "EVENT_steps"
+msgstr "Footprints"
+
+msgid "DESC_steps"
+msgstr "A wet trail crosses the hall."
+
+msgid "EVENT_phantom"
+msgstr "Behind velvet"
+
+msgid "DESC_phantom"
+msgstr "A contour forms behind the study curtain."
+
+msgid "EVENT_rug"
+msgstr "Drifting rug"
+
+msgid "DESC_rug"
+msgstr "The rug pattern slides sideways."
+
+msgid "EVENT_glyph"
+msgstr "Mist flower"
+
+msgid "DESC_glyph"
+msgstr "A six-lobed mark condenses on the pane."
+
+msgid "EVENT_blank"
+msgstr "Empty frame"
+
+msgid "DESC_blank"
+msgstr "The hallway landscape fades to black."
+
+msgid "EVENT_swing"
+msgstr "Swing"
+
+msgid "DESC_swing"
+msgstr "Both chandeliers swing."
+
+msgid "EVENT_door"
+msgstr "Spare door"
+
+msgid "DESC_door"
+msgstr "An ornate door appears by the vestibule."
+
+msgid "EVENT_stairs"
+msgstr "Descent"
+
+msgid "DESC_stairs"
+msgstr "Steps descend at the east end of the hall."
+
+msgid "EVENT_china"
+msgstr "Porcelain"
+
+msgid "DESC_china"
+msgstr "Porcelain fragments circle the basin."
+
+msgid "EVENT_library"
+msgstr "Orbiting library"
+
+msgid "DESC_library"
+msgstr "Books and pages circle the desk."
+
+msgid "EVENT_machine"
+msgstr "Clockwork"
+
+msgid "DESC_machine"
+msgstr "A great escapement rises over the study window."
+
+msgid "EVENT_roots"
+msgstr "Roots"
+
+msgid "DESC_roots"
+msgstr "Briars wind over the woodwork."
+
+msgid "EVENT_blackout"
+msgstr "Blackout"
+
+msgid "DESC_blackout"
+msgstr "Neighbouring apartments go dark."
+
+msgid "EVENT_pattern"
+msgstr "Ordered light"
+
+msgid "DESC_pattern"
+msgstr "Neighbouring lights form diagonals."
+
+msgid "EVENT_freeze"
+msgstr "Frozen rain"
+
+msgid "DESC_freeze"
+msgstr "Rain stops in midair."
+
+msgid "EVENT_upward"
+msgstr "Reverse rain"
+
+msgid "DESC_upward"
+msgstr "Rain climbs all windows."
+
+msgid "EVENT_double"
+msgstr "Double vision"
+
+msgid "DESC_double"
+msgstr "Distant edges briefly double."
+
+msgid "EVENT_prism"
+msgstr "Prism"
+
+msgid "DESC_prism"
+msgstr "Colours separate at the periphery."
+
+msgid "EVENT_bend"
+msgstr "Fold"
+
+msgid "DESC_bend"
+msgstr "A wave bends the edge of the view."
+
+msgid "EVENT_steam"
+msgstr "Cold tea"
+
+msgid "DESC_steam"
+msgstr "The cup stops steaming."
+
+msgid "EVENT_lift"
+msgstr "Levitation"
+
+msgid "DESC_lift"
+msgstr "The hall box lid levitates."
+
+msgid "EVENT_expand"
+msgstr "Unbound"
+
+msgid "DESC_expand"
+msgstr "The salon painting overflows its frame."
+
+msgid "EVENT_bleach"
+msgstr "Bleached print"
+
+msgid "DESC_bleach"
+msgstr "The print near the mirror turns white."
+
+msgid "OPTICS41"
+msgstr "Event failed to start. Lens effects are disabled."

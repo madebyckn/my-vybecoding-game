@@ -17,8 +17,50 @@ var events: Array[RealityEvent] = [
 	RealityEvent.new("periphery",3,"Player",4.,.48,120.,false),
 	RealityEvent.new("outside",3,"Exterior/CloudLight",17.,.5,132.,false),
 	RealityEvent.new("dim",4,"FloorLamp",24.,.62,125.),
-	RealityEvent.new("ornament",4,"FramedPainting860",45.)
+	RealityEvent.new("ornament",4,"FramedPainting860",45.),
+	RealityEvent.new("tea",2,"TeaSteam1558",19.,.48,67.,true),
+	RealityEvent.new("spoon",1,"Velvet1128",16.,.54,69.,true),
+	RealityEvent.new("stack",1,"Detail940",22.,.60,71.,true),
+	RealityEvent.new("titles",2,"Bookshelf851/Print420",31.,.66,73.,true),
+	RealityEvent.new("note",2,"Desk846/Print87",28.,.72,75.,true),
+	RealityEvent.new("reverse",2,"GrandfatherClock925",17.,.78,77.,false),
+	RealityEvent.new("spin",3,"GrandfatherClock858",12.,.84,79.,false),
+	RealityEvent.new("still",3,"Hour",23.,.48,81.,false),
+	RealityEvent.new("ajar",2,"LarderLeft",17.,.54,83.,true),
+	RealityEvent.new("shut",2,"Desk846/WestDrawer",14.,.60,85.,true),
+	RealityEvent.new("empty",2,"ConsoleLamp",21.,.66,87.,true),
+	RealityEvent.new("echo",3,"Armchair849",18.,.72,89.,true),
+	RealityEvent.new("steps",3,"HallGlow",24.,.78,91.,false),
+	RealityEvent.new("phantom",3,"Drape381",11.,.84,93.,true),
+	RealityEvent.new("rug",3,"Rug850/Detail1",21.,.48,95.,true),
+	RealityEvent.new("glyph",2,"Rain368",25.,.54,97.,false),
+	RealityEvent.new("blank",3,"FramedPainting861/Detail1",24.,.60,99.,true),
+	RealityEvent.new("swing",3,"interior10",17.,.66,101.,false),
+	RealityEvent.new("door",3,"HallGlow",36.,.72,103.,true),
+	RealityEvent.new("stairs",4,"HallGlow",44.,.78,105.,true),
+	RealityEvent.new("china",3,"Basin1088",28.,.84,107.,false),
+	RealityEvent.new("library",4,"Desk846",37.,.48,109.,false),
+	RealityEvent.new("machine",4,"GrandfatherClock925",45.,.54,111.,false),
+	RealityEvent.new("roots",4,"Desk846",40.,.60,113.,false),
+	RealityEvent.new("blackout",1,"Exterior",15.,.66,115.,false),
+	RealityEvent.new("pattern",3,"Exterior",27.,.72,117.,false),
+	RealityEvent.new("freeze",5,"Rain368",13.,.78,119.,false),
+	RealityEvent.new("upward",4,"Rain368",17.,.84,121.,false),
+	RealityEvent.new("double",3,"Player",7.,.48,123.,false),
+	RealityEvent.new("prism",3,"Player",8.,.54,125.,false),
+	RealityEvent.new("bend",4,"Player",10.,.60,127.,false),
+	RealityEvent.new("steam",1,"TeaSteam1558",20.,.66,129.,true),
+	RealityEvent.new("lift",3,"Edge1376",15.,.72,131.,false),
+	RealityEvent.new("expand",4,"FramedPainting860/Detail1",21.,.78,133.,false),
+	RealityEvent.new("bleach",2,"Detail1283",24.,.84,135.,true)
 ]
+var frequency: float = 1.
+var last_id: String
+var history: Array[String] = []
+const CONFLICTS := [["missing","lift"],["freeze","upward"],["blackout","pattern"],["still","reverse","spin","stop","delay"]]
+var manual_timers: Dictionary[String,bool] = {}
+var force_mode: bool
+var error: String
 var automatic: bool = true
 var state: ApartmentStateController
 var active: Dictionary[String, Callable] = {}
@@ -78,6 +120,10 @@ func tick(delta: float) -> void:
 		if not until.has(event.id):
 			continue
 		var remaining: float = until[event.id]-elapsed
+		var age: float = event.duration-remaining
+		var intensity: float = smoothstep(0.,.85,minf(remaining,age))*state.scale_all
+		if state.forced.has(event.id):
+			_animate(event.id,age,intensity)
 		if event.id in ["shadow","outside","periphery"]:
 			var fade: float = smoothstep(0.,1.5,minf(remaining,event.duration-remaining))
 			if event.id == "periphery":
@@ -85,11 +131,11 @@ func tick(delta: float) -> void:
 			else:
 				var lamp: Light3D = state.home.get_node(event.target)
 				lamp.light_energy = lamp.get_meta("steady") * (1.-.47*fade)
-		if remaining<=0. and (not event.require_hidden or not observed(event)) and _safe_to_move(event):
+		if remaining<=0. and (manual_timers.has(event.id) or not event.require_hidden or not observed(event)) and _safe_to_move(event):
 			end(event.id)
-	if not automatic or GameState.apartment_stage==0 or elapsed<next or GameState.is_player_input_locked or GameState.is_in_cutscene or GameState.is_in_dialogue:
+	if until.size()>=3 or not automatic or frequency<=0. or GameState.apartment_stage==0 or elapsed<next or GameState.is_player_input_locked or GameState.is_in_cutscene or GameState.is_in_dialogue:
 		return
-	next = elapsed + rng.randf_range(21.,48.)
+	next = elapsed + rng.randf_range(21.,48.)/frequency
 	# Story changes have fixed priority, positions and destinations. Only fleeting
 	# perceptions are drawn from the weighted pool in normal play.
 	for event: RealityEvent in events:
@@ -108,16 +154,33 @@ func random_event(manual: bool) -> bool:
 
 
 func _safe_to_move(event: RealityEvent) -> bool:
-	if event.id not in ["chair","seat","drawer"]:
+	if event.id not in ["chair","seat","drawer","ajar","shut"]:
 		return true
 	var target: Node3D = state.home.get_node(event.target)
 	var distance: Vector3 = state.player.global_position - target.global_position
 	return Vector2(distance.x,distance.z).length() > (0.81 if event.id == "drawer" else 1.26)
 
 
+func _valid_target(event: RealityEvent) -> bool:
+	if not state.home.has_node(event.target): return false
+	match event.id:
+		"spoon": return state.home.has_node("Supper10")
+		"stack": return state.home.has_node("Detail939")
+		"blackout","pattern": return not state.city.lit.is_empty()
+	return true
+
+
 func trigger(event: RealityEvent, manual: bool = false) -> bool:
 	var key: String = event.id
-	if active.has(key) or GameState.apartment_stage < event.minimum_stage:
+	if not _valid_target(event):
+		error = "NO_OBJECT"
+		return false
+	if not manual:
+		for group: Array in CONFLICTS:
+			if key in group:
+				for other: String in group:
+					if active.has(other): return false
+	if active.has(key) or (not force_mode and GameState.apartment_stage < event.minimum_stage):
 		return false
 	if not _safe_to_move(event) or (not manual and (elapsed < available.get(key,0.) or (event.require_hidden and observed(event)))):
 		return false
@@ -136,10 +199,13 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 		"drawer","light","dim":
 			var control := node as HouseholdControl
 			var desired: bool = key != "dim"
-			if control.active==desired or (control._tween and control._tween.is_running()):
+			var initial_active := control.active
+			if force_mode and control.active==desired:
+				control.set_active(not desired,true)
+			if control.active==desired or (not force_mode and control._tween and control._tween.is_running()):
 				return false
 			control.set_active(desired)
-			undo = func() -> void: control.set_active(not desired,true)
+			undo = func() -> void: control.set_active(initial_active,true)
 		"delay":
 			node.set("delay",7.)
 			undo = func() -> void: node.set("delay",0.)
@@ -171,7 +237,14 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 			undo = func() -> void:
 				lamp.light_energy = initial
 				lamp.remove_meta("steady")
-		_: return false
+		_:
+			undo = _start_extra(key,node)
+			if not undo.is_valid(): return false
+	state.forced[key] = true
+	if key in ["periphery","double","prism","bend"]: state.refresh()
+	history.push_front(key)
+	if history.size()>15: history.pop_back()
+	last_id=key
 	active[key] = undo
 	available[key] = elapsed + event.cooldown
 	if event.persistent:
@@ -179,22 +252,27 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 			GameState.reality_changes.append(key)
 	else:
 		until[key] = elapsed+event.duration
+		if force_mode: manual_timers[key]=true
 	EventBus.reality_event_started.emit(key,event.persistent)
 	return true
 
 
 ## Drop scene-bound callbacks on exit without discarding the story record.
 func detach() -> void:
+	state.forced.clear()
 	active.clear()
 	until.clear()
 
 
 func end(key: String) -> void:
 	if active.has(key):
+		state.forced.erase(key)
 		active[key].call()
 		active.erase(key)
 		until.erase(key)
+		manual_timers.erase(key)
 		GameState.reality_changes.erase(key)
+		if state.forced.is_empty() or key in ["periphery","double","prism","bend"]: state.refresh()
 		EventBus.reality_event_ended.emit(key)
 
 
@@ -211,3 +289,157 @@ func reconcile(stage: int) -> void:
 	if stage==0:
 		available.clear()
 		next = elapsed + 14.
+
+## The F3 route deliberately ignores eligibility, scheduling and prior activations.
+## Physics clearance and object validity are still mandatory.
+func force_trigger_event(id: String) -> bool:
+	error = "FAILED_EVENT"
+	for event: RealityEvent in events:
+		if event.id != id: continue
+		if not _valid_target(event):
+			error = "NO_OBJECT"
+			return false
+		if not _safe_to_move(event): return false
+		end(id)
+		for conflict: Array in CONFLICTS:
+			if id in conflict:
+				for other: String in conflict: end(other)
+		force_mode=true
+		var ok:=trigger(event,true)
+		force_mode=false
+		return ok
+	error="NO_OBJECT"
+	return false
+
+
+func _start_extra(key: String,node: Node3D) -> Callable:
+	var home:=state.home
+	var arch:=state.architecture
+	var city:=state.city
+	var initial:=node.transform
+	var shown:=node.visible
+	match key:
+		"door","stairs","machine","roots","library","china","steps","phantom","echo","tea":
+			var group: Node3D = arch.groups[{"echo":"shadow","tea":"teacup"}.get(key,key)]
+			arch.overrides[key]=true
+			group.show()
+			group.scale=Vector3.ONE
+			group.position.y=lerpf(2.66,3.87,arch.weight) if key=="machine" else 0.
+			return func() -> void:
+				arch.overrides.erase(key)
+				group.hide()
+				if key=="machine": group.position.y=3.87
+				arch.apply(arch.weight,arch.low)
+		"spoon":
+			arch.overrides[key]=true
+			home.get_node("Supper10").material_override=arch.cutlery
+			return func() -> void:
+				arch.overrides.erase(key)
+				arch.cutlery.set_shader_parameter("turn",0.)
+				node.transform=initial
+				state.refresh()
+		"lift","expand":
+			return func() -> void: node.transform=initial
+		"stack":
+			var second: Node3D=home.get_node("Detail939")
+			var prior:=second.transform
+			node.rotation.y+=.85
+			node.position.x-=.058
+			second.rotation.y-=.41
+			return func() -> void:
+				node.transform=initial
+				second.transform=prior
+		"titles","note":
+			var old: Dictionary[Label3D,String]={}
+			for label: Node in node.get_parent().get_children():
+				if label is Label3D and (key=="titles" or label==node):
+					old[label as Label3D]=label.text
+					label.text="Уже завтра?" if key=="note" else ["Поздно","Ещё раз","Вчера","Тише","Дежавю"][old.size()-1]
+			return func() -> void:
+				for label: Label3D in old: label.text=old[label]
+		"spin","reverse":
+			var rate:=124. if key=="spin" else -6.
+			node.set("rate",rate)
+			node.set("offset",(71280.+float(home.get("_elapsed"))*12.)*(1.-rate))
+			return func() -> void:
+				node.set("rate",1.)
+				node.set("offset",0.)
+		"still":
+			home.set("freeze_clocks",true)
+			return func() -> void: home.set("freeze_clocks",false)
+		"ajar","shut","empty":
+			var control:=node as HouseholdControl
+			var saved:=control.active
+			if key=="ajar":
+				control.set_active(false,true)
+				control.rotation.y=-.151
+			elif key=="shut":
+				control.set_active(true,true)
+				control.set_active(false)
+			else:
+				control.set_active(false,true)
+				control.set_active(true)
+			return func() -> void: control.set_active(saved,true)
+		"rug":
+			var carpet:=node as MeshInstance3D
+			var previous:=carpet.material_override
+			var mat:=carpet.get_active_material(0).duplicate() as StandardMaterial3D
+			carpet.material_override=mat
+			return func() -> void: carpet.material_override=previous
+		"glyph":
+			var glass: ShaderMaterial=node.get("material_override")
+			glass.set_shader_parameter("glyph",1.)
+			return func() -> void: glass.set_shader_parameter("glyph",0.)
+		"blank","bleach":
+			var picture:=node as MeshInstance3D
+			var mat:=StandardMaterial3D.new()
+			mat.albedo_color=Color("180d14") if key=="blank" else Color("ede1c8")
+			picture.material_override=mat
+			return func() -> void:
+				picture.material_override=state.original_prints[picture]
+				state.refresh()
+		"swing":
+			arch.swing=1.
+			return func() -> void:
+				arch.swing=0.
+				arch.pose_lights()
+		"blackout","pattern":
+			city.set(key,true)
+			city.update_lights()
+			return func() -> void:
+				city.set(key,false)
+				city.update_lights()
+		"freeze","upward":
+			var flag: String="freeze" if key=="freeze" else "reverse"
+			city.set(flag,true)
+			return func() -> void: city.set(flag,false)
+		"double","prism","bend":
+			var idx:=["double","prism","bend"].find(key)
+			return func() -> void: state.extra_vision[idx]=0.
+		"steam":
+			node.hide()
+			return func() -> void: node.visible=shown
+	return Callable()
+
+
+func _animate(key: String,age: float,intensity: float) -> void:
+	var h:=state.home
+	match key:
+		"spoon":
+			var bowl: Node3D=h.get_node("Velvet1128")
+			var angle:=intensity*.75
+			state.architecture.cutlery.set_shader_parameter("turn",angle)
+			bowl.rotation.y=angle
+			bowl.position=Vector3(6.09,.843+.112*intensity,3.855)+Vector3.FORWARD.rotated(Vector3.UP,angle)*.289
+		"lift":
+			var lid: Node3D=h.get_node("Edge1376")
+			lid.position.y=1.026+intensity*(.29+.065*cos(age*1.5))
+			lid.rotation.y=age*.52
+		"expand":
+			var painting: Node3D=h.get_node("FramedPainting860/Detail1")
+			painting.transform=state.architecture.prints[painting].scaled_local(Vector3(1.+.98*intensity,1.+.98*intensity,1.))
+			painting.position.z+=.14*intensity
+		"rug": h.get_node("Rug850/Detail1").material_override.uv1_offset.x=sin(age*.46)*.11
+		"double","prism","bend": state.extra_vision[["double","prism","bend"].find(key)]=intensity
+		"steps": state.architecture.groups.steps.position.y=lerpf(-.05,0.,intensity)
+		"swing": state.architecture.swing=intensity

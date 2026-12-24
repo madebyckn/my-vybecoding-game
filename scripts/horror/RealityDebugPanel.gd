@@ -7,12 +7,31 @@ var sliders: Array[HSlider] = []
 var values: Array[Label] = []
 var stages: OptionButton
 var patients: SpinBox
-var choices: OptionButton
+var choices := OptionButton.new()
 var status: Label
 var reduced: CheckBox
 var previous_mouse: Input.MouseMode
 var previous_input: bool
 var previous_physics: bool
+var category := OptionButton.new()
+var search := LineEdit.new()
+var description: Label
+var count: Label
+var history := OptionButton.new()
+var sections: Dictionary[Control,int] = {}
+var section: int
+var controls: HBoxContainer
+const CATEGORIES := {
+	2: ["swing"],
+	3: ["door","stairs","machine","roots"],
+	4: ["steps","phantom"],
+	5: ["chair","book","delay","drawer","missing","stop","seat","tea","spoon","stack","titles","note","reverse","spin","still","ajar","shut","rug","china","library","steam","lift"],
+	6: ["tilt","photo","ornament","blank","expand","bleach"],
+	7: ["light","shadow","dim","empty","echo"],
+	8: ["trace"],
+	9: ["outside","glyph","blackout","pattern","freeze","upward"],
+	10: ["periphery","double","prism","bend"]
+}
 
 
 func _ready() -> void:
@@ -34,16 +53,21 @@ func _ready() -> void:
 	panel.theme = theme
 	var scroll := ScrollContainer.new()
 	panel.add_child(scroll)
-	scroll.custom_minimum_size = Vector2(410, minf(625.,get_viewport().get_visible_rect().size.y-60.))
+	scroll.custom_minimum_size = Vector2(508, minf(632.,get_viewport().get_visible_rect().size.y-60.))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page = VBoxContainer.new()
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page.add_theme_constant_override("separation",5)
+	page.add_theme_constant_override("separation",3)
 	scroll.add_child(page)
 	var title := _label(page,"REALITY_TITLE")
 	title.add_theme_font_size_override("font_size",23)
 	title.modulate = Color("efd39f")
+	page.add_child(category)
+	for i: int in 11:
+		category.add_item("CAT"+str(i))
+	category.item_selected.connect(_filter)
 	_slider("SANITY",100.,func(v: float) -> void: GameState.sanity=v)
+	section=1
 	stages = OptionButton.new()
 	_row("STAGE").add_child(stages)
 	for i: int in 6:
@@ -53,38 +77,143 @@ func _ready() -> void:
 	patients.max_value = 5
 	_row("PATIENTS").add_child(patients)
 	patients.value_changed.connect(func(v: float) -> void: GameState.completed_patients=int(v))
+	_check("SLOW41",logic.gradual,func(v: bool) -> void: logic.gradual=v)
+	section=8
 	for key: String in ["BLOOD","DIRT","CRACKS","DISTORT"]:
+		if key=="DISTORT": section=2
 		var index: int = sliders.size()-1
 		_slider(key,1.,func(v: float) -> void: logic.set_amount(index,v))
-	_check("GRADUAL",logic.gradual,func(v: bool) -> void: logic.gradual=v)
-	_check("AUTO",logic.manager.automatic,func(v: bool) -> void: logic.manager.automatic=v)
+	for item: Array in [[0,"TOTAL41","scale_all"],[3,"ARCH41","architecture_gain"],[9,"CITY41","exterior_gain"],[10,"LENS41","camera_gain"]]:
+		section=item[0]
+		var prop: String=item[2]
+		_slider(item[1],1.,func(v: float) -> void:
+			logic.state.set(prop,v)
+			logic.state.refresh()
+			sync())
+	section=4
+	_slider("FREQ41",2.,func(v: float) -> void:
+		logic.manager.frequency=v
+		sync())
+	section=-1
+	controls=_line()
+	_check("PAUSE41",not logic.manager.automatic,func(v: bool) -> void: logic.manager.automatic=not v)
 	reduced = _check("REALITY_REDUCE",GameState.reduce_distortion,func(v: bool) -> void: GameState.reduce_distortion=v)
-	choices = OptionButton.new()
+	page.add_child(search)
+	search.placeholder_text="FIND_EVENT"
+	search.clear_button_enabled=true
+	search.text_changed.connect(_search)
 	page.add_child(choices)
-	for event: RealityEvent in logic.manager.events:
-		choices.add_item("EVENT_"+event.id)
-	_button("TRIGGER",func() -> void: _result(logic.manager.trigger(logic.manager.events[choices.selected],true)))
-	_button("RANDOM",func() -> void: _result(logic.manager.random_event(true)))
-	_button("CLEAR_TEMP",func() -> void:
+	choices.item_selected.connect(_describe)
+	description=_label(page,"")
+	description.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	description.custom_minimum_size.y=48.
+	controls=_line()
+	_button("RUN41",func() -> void: _run(_selected()))
+	_button("ONE41",_reset_one)
+	_button("LAST41",func() -> void: _run(logic.manager.last_id))
+	controls=_line()
+	_button("RND41",func() -> void: _run(logic.manager.events.pick_random().id))
+	_button("TEMP41",func() -> void:
 		logic.manager.reset_temporary()
 		status.text = "CLEARED")
-	_button("RESTORE",func() -> void:
-		logic.restore()
-		status.text = "CLEARED")
+	count=_label(controls,"")
 	status = _label(page,"DEBUG_HINT")
 	status.modulate = Color("dfc59b")
+	page.add_child(history)
+	history.item_selected.connect(_recall)
+	controls=null
+	_button("ENDWORLD41",logic.collapse)
+	_button("NORMAL41",func() -> void:
+		logic.restore()
+		status.text = "CLEARED")
 	logic.controls_changed.connect(sync)
 	EventBus.reality_event_started.connect(_started)
+	EventBus.reality_event_ended.connect(_ended)
+	_filter(0)
 	sync()
+	_log()
+
+
+func _line() -> HBoxContainer:
+	var row:=HBoxContainer.new()
+	page.add_child(row)
+	if section>=0: sections[row]=section
+	return row
+
+
+func _filter(index: int) -> void:
+	search.clear()
+	for row: Control in sections:
+		row.visible=sections[row]==index
+	_search("")
+
+
+func _search(query: String) -> void:
+	choices.clear()
+	var group: int=category.selected
+	for event: RealityEvent in logic.manager.events:
+		var id:=event.id
+		if query.is_empty():
+			if group>1 and id not in CATEGORIES[group]: continue
+		elif (tr("EVENT_"+id)+" "+tr("DESC_"+id)+" "+id).findn(query)<0:
+			continue
+		choices.add_item("EVENT_"+id)
+		choices.set_item_metadata(choices.item_count-1,id)
+	_describe(choices.selected)
+
+
+func _selected() -> String:
+	return choices.get_item_metadata(choices.selected) if choices.selected>=0 else ""
+
+
+func _describe(index: int) -> void:
+	description.text="DESC_"+_selected() if index>=0 else "NONE41"
+
+
+func _run(id: String) -> void:
+	if id in ["periphery","double","prism","bend"] and (GameState.reduce_distortion or logic.state.camera_gain==0.):
+		status.text="OPTICS41"
+		return
+	if not logic.manager.force_trigger_event(id):
+		status.text=logic.manager.error
+
+
+func _reset_one() -> void:
+	var id:=_selected()
+	if not logic.manager.active.has(id):
+		status.text="END41" if id!="" else "NO_OBJECT"
+		return
+	logic.manager.end(id)
+
+
+func _recall(index: int) -> void:
+	if index==0: return
+	var id:String=logic.manager.history[index-1]
+	category.select(0)
+	_filter(0)
+	for i: int in choices.item_count:
+		if choices.get_item_metadata(i)==id:
+			choices.select(i)
+			_describe(i)
+			break
+
+
+func _log() -> void:
+	count.text=tr("ACTIVE41")+"  "+str(logic.manager.active.size())
+	history.clear()
+	history.add_item("LOG41")
+	for id: String in logic.manager.history:
+		history.add_item("EVENT_"+id)
 
 
 func _started(id: String, _persistent: bool) -> void:
-	status.text = "EVENT_"+id
+	status.text = tr("START41")+"  "+tr("EVENT_"+id)
+	_log()
 
 
-func _result(ok: bool) -> void:
-	if not ok:
-		status.text = "UNAVAILABLE"
+func _ended(id: String) -> void:
+	status.text = tr("END41")+"  "+tr("EVENT_"+id)
+	_log()
 
 
 func _label(parent: Control, key: String) -> Label:
@@ -96,8 +225,7 @@ func _label(parent: Control, key: String) -> Label:
 
 
 func _row(key: String) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	page.add_child(row)
+	var row := _line()
 	_label(row,key)
 	return row
 
@@ -122,7 +250,9 @@ func _button(key: String, callback: Callable) -> void:
 	var button := Button.new()
 	button.text = key
 	button.pressed.connect(callback)
-	page.add_child(button)
+	button.name=key
+	button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	(controls if controls else page).add_child(button)
 
 
 func _check(key: String, value: bool, callback: Callable) -> CheckBox:
@@ -130,7 +260,9 @@ func _check(key: String, value: bool, callback: Callable) -> CheckBox:
 	check.text = key
 	check.button_pressed = value
 	check.toggled.connect(callback)
-	page.add_child(check)
+	check.name=key
+	(controls if controls else page).add_child(check)
+	if section>=0: sections[check]=section
 	return check
 
 
@@ -138,8 +270,10 @@ func sync() -> void:
 	stages.select(GameState.apartment_stage)
 	patients.set_value_no_signal(GameState.completed_patients)
 	reduced.set_pressed_no_signal(GameState.reduce_distortion)
+	var data: Array[float]=[GameState.sanity,logic.amounts.x,logic.amounts.y,logic.amounts.z,logic.amounts.w,
+		logic.state.scale_all,logic.state.architecture_gain,logic.state.exterior_gain,logic.state.camera_gain,logic.manager.frequency]
 	for i: int in sliders.size():
-		var value: float = GameState.sanity if i==0 else logic.amounts[i-1]
+		var value: float = data[i]
 		sliders[i].set_value_no_signal(value)
 		values[i].text = str(roundi(value)) if i==0 else "%.2f"%value
 

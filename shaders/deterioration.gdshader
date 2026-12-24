@@ -28,6 +28,7 @@ void fragment(){
 	if(surface==3) uv=vec2(dot(world.xz-vec2(-4.7,-3.58),vec2(-.77,-.638)),world.y*.81-dot(world.xz-vec2(-4.7,-3.58),vec2(.638,-.77))*.66);
 	if(surface==4) uv=local.xy;
 	if(surface==5) uv=world.xz+world.y*.32;
+	float ruin=smoothstep(.38,.96,distortion_intensity);
 	float warp=distortion_intensity*distortion_intensity;
 	vec2 p=uv*.41;
 	p.x+=warp*.073*sin(uv.y*4.+uv.x);
@@ -57,16 +58,27 @@ void fragment(){
 	vec3 c=mix(vec3(.032,.026,.018),vec3(.12,.101,.061),damp);
 	if(surface==0){
 		float edge=patch*.54+a.r*.35+grain*.11;
+		float pulse=.02*sin(TIME*.7+uv.y*3.)*ruin;
+		float vein=abs(sin(7.*p.x+2.6*sin(4.*p.y+pulse)+a.r*3.1));
 		float peel=smoothstep(.78,.81,edge+wallpaper_damage*.255)*wallpaper_damage;
 		float split=smoothstep(.15,.56,a.g)*crack_amount;
 		c=mix(c,vec3(.23,.162,.088)*(.44+grain),peel);
 		c=mix(c,vec3(.006,.004,.009),split);
-		aged=max(aged,max(peel*.95,split));
+		float lattice=step(.86,fract(uv.x*2.6+grain*.08));
+		c=mix(c,mix(vec3(.076,.031,.013)*grain,vec3(.01,.004,.003),lattice),ruin*peel);
+		float roots=ruin*(1.-smoothstep(.012,.108,vein))*smoothstep(.36,.78,damp);
+		float voids=ruin*smoothstep(.56,.75,a.g+grain*.12);
+		c=mix(c,vec3(.002,.001,.003),max(roots,voids));
+		aged=max(aged,max(max(roots,voids),max(peel*.95,split)));
 	}
 	float absorbed=smoothstep(.03,.25,stain-(1.-amount)*.57)*smoothstep(0.,.7,amount);
 	vec3 rust=mix(vec3(.017,.014,.011),vec3(.105,.005,.004),smoothstep(.12,.79,blood_amount));
 	rust*=.42+grain*.48+stain*.32;
-	ALBEDO=mix(c,rust,absorbed);
+	float tar=ruin*smoothstep(.61,.84,damp*.6+patch*.52+grain*.12+.05*sin(TIME*.45+p.x*4.));
+	if(surface==2)aged+=dirty*.26*ruin;
+	if(surface==3)aged+=smoothstep(.25,.5,a.g)*ruin*.5;
+	ALBEDO=mix(mix(c,rust,absorbed),vec3(.004,.001,.006),tar);
+	aged=max(aged,tar);
 	ROUGHNESS=.96-wet*.41;
 	ALPHA=clamp(max(aged,absorbed*.94),0.,.97);
 }
