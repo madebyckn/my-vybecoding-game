@@ -80,6 +80,7 @@ def desk():
             sweep(5,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.65*t,j*(.32+.062*cos(2*pi*t))),np.linspace(.032,.069,23))
             sweep(10,lambda t:(i*(.9-.08*sin(t*2*pi)),.06+.65*t,j*(.355+.062*cos(2*pi*t)+.032*t)),.008)
             for y in [.32,.48,.64]:
+                if y==.64 and j>0:continue
                 x=.72*i
                 sweep(10,lambda t:(x+.085*cos(t*pi),y-.036*sin(t*pi),j*(.448+.04*sin(t*pi))),.011)
                 for s in [-1,1]:ellipse(10,x+.09*s,y,j*.445,.024,.031,.008)
@@ -105,7 +106,7 @@ def clock():
     for i in [-1,1]:
         sweep(5,lambda t:(i*.37*t,2.62+.23*cos(pi*t/2)**3,.222),.046)
         sweep(10,lambda t:(i*.37*t,2.62+.23*cos(pi*t/2)**3,.273),.008)
-    ellipse(10,0,.75,.284,.096,.096,.008)
+
 def frame():
     for i in [-1,1]:
         sprig(0,i*.544,.088,.421,.082*i)
@@ -123,7 +124,7 @@ def chandelier(x,z):
         tube(25,[p(.62,h) for h in [3.43,3.468,3.538]],[.012,.03,.001],9)
         for u,h in [(.41,2.875),(.62,3.1)]:
             tube(10,[p(u,h),p(u,h-.09)],.007)
-            tube(14,[p(u,h-d) for d in [.085,.148,.252]],[.004,.034,.001],6)
+            tube(33,[p(u,h-d) for d in [.085,.148,.252]],[.004,.034,.001],6)
         for k in range(6):
             t=k/6
             ellipse(10,*p(.45*t,3.8-.64*t),.023,.069,.006)
@@ -139,8 +140,11 @@ def window(x,z):
         u=x+s*1.82
         sweep(10,lambda t:(u+.23*cos(t*pi),1.94-.12*sin(t*pi),z+.28+.225*sin(t*pi)),.018)
         tube(10,[(u,1.84,z+.51),(u,1.65,z+.51),(u,1.53,z+.51)],[.017,.045,.084],12)
-        for j in range(2):
-            sweep(5,lambda t:(x+s*(.5+j*.97+.46*cos(pi*t)),2.79+.67*sin(pi*t),z+.096),.024)
+        if x>0:
+            for j in range(2):
+                sweep(5,lambda t:(x+s*(.5+j*.97+.46*cos(pi*t)),2.79+.67*sin(pi*t),z+.096),.024)
+        else:
+            sweep(5,lambda t:(x+s*1.17*cos(pi*t/2),3.27+.337*sin(pi*t/2),z+.096),.032)
     for j in range(20):
         u=x-1.16+j*.12
         ellipse(11,u,.34,z+.32,.052,.245,.021)

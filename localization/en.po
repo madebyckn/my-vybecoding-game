@@ -80,3 +80,21 @@ msgstr "[E] Telephone — the line is silent."
 
 msgid "ACT_LOCKED"
 msgstr "Locked."
+
+msgid "POWER_ON"
+msgstr "[E] Switch on"
+
+msgid "POWER_OFF"
+msgstr "[E] Switch off"
+
+msgid "TAP_ON"
+msgstr "[E] Turn tap on"
+
+msgid "TAP_OFF"
+msgstr "[E] Turn tap off"
+
+msgid "DRAWER_OPEN"
+msgstr "[E] Open drawer"
+
+msgid "DRAWER_CLOSE"
+msgstr "[E] Close drawer"

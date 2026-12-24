@@ -35,3 +35,9 @@ To rebuild, use Python 3 with Pillow and NumPy. From the repository root run pyt
 ## Step 3.3 · Household and city
 
 Original meshes and textiles. No new external licenses or runtime dependencies. Run python -B tools/asset_generation/linen.py before rebuilding apartment.py with the existing Pillow and NumPy environment. Keep the numbered materials. The private_rooms, household, salon and city modules supply the additional object geometry. Exported OBJ files in assets/models/filigree group small details by material. Decorative objects do not have independent interaction or physics.
+
+## Step 3.4 · Evening
+
+The apartment generator loads evening.py for movable fixtures, clocks, curtains, room accents and wall occluders. The new Street, Branches, Domestic and chandelier batches are original procedural meshes. The cloth and plaster shaders reuse the atelier textures. No new external assets or runtime dependencies.
+
+Run scenes/apartment/apartment.tscn directly. The four clocks start at 19:48 on scene entry and advance 12 game seconds per real second. Pendulums use real time. Cabinet doors and drawers carry their own collision shapes. Fixture states last for this visit. The three silvered surfaces use one-shot local reflection probes behind mottled glass. These approximate room lighting and do not track the first-person camera or changes to the furniture. A planar camera would expose the absent player model and require extra views, clipping and visibility management.

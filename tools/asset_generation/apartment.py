@@ -31,8 +31,8 @@ for i in range(29):
   if i>=9 and i not in [10,12,13]:
    lines+=['albedo_color = '+col({9:'967471',11:'423637',14:'ffefdb',15:'95aada',16:'495369',17:'dfb79a',20:'716c83'}.get(i,palette[i-9]))]
  else:
-  color=col(['ffc575','278764','d09a46','accde2'][i-25])
-  lines+=['albedo_color = '+color,'emission_enabled = true','emission = '+color,'emission_energy_multiplier = '+str([1.14,.49,.46,.31][i-25])]
+  color=col(['ffc575','278764','c98829','accde2'][i-25])
+  lines+=['albedo_color = '+color,'emission_enabled = true','emission = '+color,'emission_energy_multiplier = '+str([1.14,.49,.61,.31][i-25])]
  path.write_text('\n\n'.join(lines[:3])+'\n'+'\n'.join(lines[3:])+'\n')
 def begin(name,kind='Node3D',extra=''):
  global nodes,res,ext,meshes
@@ -75,7 +75,7 @@ def prop(n,w,h,d):
 def mount(key,parent='.'):
  for id,m in art.export(key):
   mesh=link(id,'assets/models/filigree/'+id+'.obj','ArrayMesh')
-  node(id,'MeshInstance3D',parent,'metadata/psx_disable = true\ncast_shadow = 0\nmesh = '+mesh+'\nmaterial_override = '+mat(m))
+  node(id,'MeshInstance3D',parent,'metadata/psx_disable = true\ncast_shadow = 0\nmesh = '+mesh+'\nmaterial_override = '+mat(14 if m==33 else m))
 def done(n):
  mount(n)
  save('props/prop_'+n)
@@ -89,6 +89,7 @@ def legs(x,z,h):
  for i in [-x,x]:
   for j in [-z,z]:
    curve("leg",(i,h/2,j),(.14,h,.14));cyl((i,.055,j),.05,.035)
+exec(Path('tools/asset_generation/evening.py').read_text(encoding='utf8'))
 face=(pi/2,0,0)
 prop('WritingDesk',2,.81,.9)
 legs(.88,.34,.75)
@@ -99,15 +100,20 @@ curve("vase",(-.34,.89,.24),(.1,.16,.1),11)
 cyl((-.31,1.02,.24),.008,.29,10,(0,0,-.27))
 box((0,.816,.08),(.88,.014,.56),13)
 for i in [-.72,.72]:
- box((i,.48,0),(.48,.5,.79))
- for j in range(3):
+ box((i,.409,0),(.48,.358,.79))
+ for side in [-1,1]:box((i+.23*side,.636,0),(.028,.149,.79))
+ drawer(1 if i>0 else -1)
+ for j in range(2):
   y=.32+j*.16;curve('edge',(i,y,.41),(.445,.14,.05),9)
 for i in range(5):box((.55,.82+i*.009,.09),(.29,.008,.37),14,.06*i)
 box((.65,.845,-.25),(.41,.066,.24),12,-.1)
 cyl((-.65,.84,-.19),.145,.052);cyl((-.65,1.04,-.19),.021,.4)
 cyl((-.65,1.24,-.19),.115,.4,26,(0,0,pi/2),sides=24)
+rename_last("EmeraldShade")
 for i in [-.855,-.445]:cyl((i,1.24,-.19),.111,.018,10,(0,0,pi/2))
-light((-.65,1.105,-.12),1.14,2.13,'ffca78','Banker')
+light((-.65,1.105,-.12),1.14,2.13,'ffca78','Banker',True)
+rename_last('DeskGlow')
+switch('DeskLamp',(-.65,1.21,-.19),'DeskGlow','EmeraldShade',(.438,.28,.258))
 # A physician's tuning fork, looped stethoscope and an open notebook
 
 art.sweep(11,lambda t:(.36+.21*cos(5.3*t),.849,-.258+.083*sin(5.3*t)),.009)
@@ -160,11 +166,11 @@ prop('LongcaseClock',.61,2.47,.4)
 box((0,1.21,0),(.54,2.42,.4))
 for y,h in [(.18,.36),(1.77,.1),(2.17,.65),(2.54,.1)]:box((0,y,0),(.72,h,.51))
 box((0,1.06,.21),(.35,1.22,.03),16)
-cyl((0,1.22,.24),.014,.95);cyl((0,.75,.25),.14,.05,10,face)
+make_clock()
 for rad,z,m in [(.29,.28,10),(.252,.305,14)]:cyl((0,2.17,z),rad,.035,m,face,sides=24)
 for k in range(12):
  t=k*pi/6;label((.207*sin(t),2.17+.207*cos(t),.337),'XII I II III IV V VI VII VIII IX X XI'.split()[k],(0,0,-t),.00136)
-for t in [.8,-1.2]:box((.08*sin(t),2.17+.08*cos(t),.34),(.02,.18,.018),11,(0,0,-t))
+
 curve('back',(0,2.51,0),(.76,.38,.52))
 for x in [-.29,.29]:
  cyl((x,1.07,.23),.043,1.36,5)
@@ -172,9 +178,7 @@ for x in [-.29,.29]:
 for x in [-.104,.104]:
  art.tube(10,[(x,1.715,.241),(x,1.25,.241)],.005)
  hh.lathe(10,x,1.11,.241,[(0,.021),(.018,.036),(.14,.036),(.155,.006)])
-for i in range(12):
- t=i*pi/6
- hh.bead(10,.07*sin(t),.75+.07*cos(t),.307,.008)
+
 art.clock()
 done('grandfather_clock')
 prop('PorcelainStove',1.1,3.65,.97)
@@ -258,12 +262,15 @@ for y,rad,h,m in [(12.41,.83,.28,10),(12.99,.52,1,21),(13.59,.66,.34,27),(14.19,
 box((x,14.36,z),(.61,.08,.08),27)
 # Four enclosing courtyard walls
 box((0,-10,9),(14,.2,9),32)
+patina=link('Damp','shaders/courtyard_plaster.gdshader','Shader')
+stucco=link('Stucco','assets/textures/atelier/plaster.png','Texture2D')
+wet_wall=sub('ShaderMaterial','shader = '+patina+'\nshader_parameter/plaster = '+stucco)
 for cx,cz,w,a in [(0,13,14,0),(-7,9,8,pi/2),(7,9,8,-pi/2),(0,5.92,14,pi)]:
  if a==pi:
   for y in [-5.1,9.1]:box((0,y,cz),(14,10,.23),3)
   for u in [-6.52,6.52]:box((u,2,cz),(1,4,.23),3)
   continue
- box((cx,2,cz),(w,24,.4),3 if not a else 21,a)
+ box((cx,2,cz),(w,24,.4),wet_wall,a)
  for j in range(7):
   y=-8+j*3.4
   box((cx,y-1.31,cz),(w,.17,.72),23,a)
@@ -279,7 +286,7 @@ light((3.6,-6.7,12),4,5,'a2c9fd','Yard')
 for i in range(24):
  a=i*pi/12
  art.sweep(10,lambda t:(-3+3.81*cos(t*1.43)*sin(a),8.36+4.04*sin(t*1.43),-32+3.81*cos(t*1.43)*cos(a)),.042)
-node('CloudLight','DirectionalLight3D','.','rotation = Vector3(-0.43, 0.64, 0)\nlight_color = Color(0.65,0.76,0.98,1)\nlight_energy = 0.78\nlight_cull_mask = 2\nsky_mode = 1')
+node('CloudLight','DirectionalLight3D','.','rotation = Vector3(-0.43, 0.64, 0)\nlight_color = Color(0.65,0.76,0.98,1)\nlight_energy = 0.69\nlight_cull_mask = 2\nsky_mode = 1')
 mount('cupola')
 exec(Path('tools/asset_generation/city.py').read_text(encoding='utf8'))
 save('window_exterior')
@@ -297,7 +304,7 @@ fog_light_energy = 0.43
 fog_density = 0.016
 ssao_enabled = true
 ssao_radius = 0.62
-ssao_intensity = 1.55
+ssao_intensity = 1.84
 glow_enabled = true
 glow_intensity = 0.42
 glow_strength = 0.86
@@ -305,6 +312,12 @@ glow_hdr_threshold = 1.1
 adjustment_enabled = true
 adjustment_saturation = 0.83
 adjustment_contrast = 1.055
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.004
+volumetric_fog_length = 16.0
+volumetric_fog_detail_spread = 2.0
+volumetric_fog_albedo = Color(0.63,0.71,0.84,1)
+ssao_light_affect = 0.28
 tonemap_mode = 2''')
 node('Twilight','WorldEnvironment','.', 'environment = '+env)
 def inst(name,path,p,a=0):
@@ -345,15 +358,18 @@ def window(x,z,w,b,h,frost=0):
  node('Guard'+str(len(nodes)),'StaticBody3D','.',pos((x,b+h/2,z)))
  hit((0,0,0),(w,h,.055),'Guard'+str(len(nodes)-1))
  count=4 if w>3 else 2
- for i in range(count+1):box((x-w/2+i*w/count,b+h/2,z),(.089,h,.19),5)
- for y in [b+.03,b+h*.71,b+h]:box((x,y,z),(w,.084,.19),5)
+ study=x==-3
+ for u in ([-2,-1.17,1.17,2] if study else [-w/2+i*w/count for i in range(count+1)]):
+  box((x+u,b+h/2,z),(.076,h,.19),5)
+ for y in ([b+.03,b+h] if study else [b+.03,b+h*.71,b+h]):box((x,y,z),(w,.084,.19),5)
  for i in [-1,1]:
   u=x+i*w/2
   box((u,2,z),(.16,3.88,.56),5)
+  handle_x=x+1.17*i if study else x
   face_z=1 if z<0 else -1
-  hh.bead(10,x,1.76,z+.093*face_z,.042)
-  art.sweep(10,lambda t:(x+i*.101*sin(t*pi*.78),1.76-.17*t,z+face_z*(.09+.077*sin(t*pi/2))),.015)
-  hh.bead(10,x+i*.064,1.59,z+.167*face_z,.023)
+  hh.bead(10,handle_x,1.76,z+.093*face_z,.042)
+  art.sweep(10,lambda t:(handle_x+i*.101*sin(t*pi*.78),1.76-.17*t,z+face_z*(.09+.077*sin(t*pi/2))),.015)
+  hh.bead(10,handle_x+i*.064,1.59,z+.167*face_z,.023)
  if w>3:
   art.window(x,z)
   for sign in [-1,1]:
@@ -363,6 +379,7 @@ def window(x,z,w,b,h,frost=0):
   cyl((x,3.72,z+.22),.034,4.6,10,(0,0,pi/2))
   for i in [-1,1]:
    curve('fold',(x+1.82*i,2,z+.28),(.88,3.4,.24),12)
+   rename_last('Drape'+str(len(nodes)))
   for j in range(20):curve('edge',(x-1.16+.12*j,.34,z+.2),(.1,.57,.24),11)
   for i in [-1,1]:
    cyl((x+i*1.82,1.9,z+.28),.181,.065,10)
@@ -452,14 +469,27 @@ for x,z,e,rad in [(-3,-3.65,2.65,5.6),(3,-4,2.92,5.8),(0,0,1.6,4.65),(4.72,3.15,
  cyl((x,3.68,z),.018,.64)
  cyl((x,3.36,z),.19,.15,10,top=.055)
  if z<0:art.chandelier(x,z)
- else:cyl((x,3.2,z),.143,.28,25,top=.094)
- light((x,2.82,z),e*.69,rad*.87,'ffbf8c','Pendant')
+ else:
+  cyl((x,3.2,z),.143,.28,25,top=.094)
+  rename_last(('Kitchen' if z>0 else 'Hall')+'Bulb')
+ light((x,2.807,z),e*.75,rad*.83,'ffbc7d' if z<0 else ('accfed' if z>0 else 'e4aa6a'),'Pendant',True)
+ if z>=0:
+  name='Kitchen' if z>0 else 'Hall'
+  rename_last(name+'Glow')
+  u=5.12 if z>0 else 4.41
+  v=1.374 if z>0 else -1.056
+  box((u,1.35,v),(.146,.216,.044),9)
+  cyl((u,1.35,v+.04),.046,.064,10,face)
+  switch(name+'Switch',(u,1.35,v+.066),name+'Glow',name+'Bulb',size=(.182,.246,.096))
 for x,z in [(-3,-7.84),(3,-6.75),(4.38,4.03),(-1.5,4)]:
- light((x,2.52,z),2.12,4.9,'86bbff','Skylight')
+ light((x,2.52,z),1.75,4.3,'86bbff','Skylight',True)
+ if z<0:
+  node('WindowBeam'+str(len(nodes)),'SpotLight3D','.',pos((x,3.35,z+.13))+'\nrotation = Vector3(-0.48, 3.05, 0)\nlight_color = Color(0.52,0.69,1,1)\nlight_energy = 2.7\nlight_volumetric_fog_energy = 14.0\nspot_range = 6.4\nspot_angle = 29.0\nshadow_enabled = true')
 mount('interior')
 exec(Path('tools/asset_generation/rooms.py').read_text(encoding='utf8'))
 inst('Player','core/player',(-3.38,.06,-1.82))
 link('hud','scenes/ui/debug_prompt_hud.tscn')
 node('DebugPromptHUD','@hud','.','player = NodePath("../Player")','node_paths=PackedStringArray("player") ')
 exec(Path('tools/asset_generation/salon.py').read_text(encoding='utf8'))
+domestic()
 save('apartment')

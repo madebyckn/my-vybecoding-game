@@ -15,7 +15,11 @@ tea=hh.cup
 def lamp(x,y,z):
  curve('vase',(x,y+.18,z),(.225,.37,.225),13)
  cyl((x,y+.433,z),.23,.26,25,top=.147)
- light((x,y+.52,z),1.34,2.81)
+ name='Bedside' if x<-8 else ('Console' if x<0 else 'Salon')
+ rename_last(name+'Shade')
+ light((x,y+.262,z),1.42,2.61,'ffad60','Lamp',True)
+ rename_last(name+'Glow')
+ switch(name+'Lamp',(x,y+.38,z),name+'Glow',name+'Shade',(.453,.406,.45))
 def frame(x,y,z,title):
  box((x,y,z),(.86,.62,.055))
  box((x,y,z+.035),(.8,.56,.02),14)
@@ -25,22 +29,23 @@ def frame(x,y,z,title):
 frame(-6.22,2.15,-7.062,'Андрей Воронцов')
 furniture('grandfather_clock',-1,-6.75)
 furniture('bookshelf',-6.98,-3.81,pi/2)
-table(-5.73,-4.93,.68,.68,.58);tea(-5.74,.58,-4.94)
+table(-5.73,-4.93,.68,.68,.58);tea(-5.857,.58,-4.824)
 for i in range(4):box((-5.59,.61+.05*i,-5.1),(.22,.046,.27),13+i,.08*i)
 # Reception
 table(5.17,-4.41,.93,1.79,.49)
-tea(5,.49,-4.31);curve('vase',(5.14,.7,-5),(.22,.42,.22),13)
+tea(4.909,.49,-4.49);curve('vase',(5.14,.7,-5),(.22,.42,.22),13)
 table(6.65,-6.13,.72,.72,.74);lamp(6.65,.74,-6.13)
 for z in [-6.86,-1.54]:
  for j in [0,.09]:box((3.7,.004,z+j),(6.9,.008,.044),5)
 for x in [-5.94,5.98]:
- light((x,2.13,-.79),1.27,3.24)
+ light((x,2.13,-.79),1.17,2.88,'ffad71','Sconce',True)
  cyl((x,2.12,-.93),.114,.3,25,top=.17)
  cyl((x,1.86,-.93),.08,.21,10)
 # Vestibule
 table(-6.74,3.88,.77,1.66,.85);lamp(-6.77,.85,4.22)
 curve('edge',(-7.22,1.95,3.83),(1.35,1.75,.11),10,pi/2)
 curve('edge',(-7.15,1.95,3.83),(1.21,1.61,.084),18,pi/2)
+rename_last('EntryMirror')
 cyl((-3.58,0.99,4.77),.06,1.98,5);cyl((-3.58,.07,4.77),.31,.14,5,top=.09)
 for i in [-1,1]:cyl((-3.58+.16*i,1.82,4.77),.031,.48,10,(0,0,-i*.92))
 curve('fold',(-3.75,1.22,4.74),(.586,1.38,.35),15)
@@ -84,6 +89,8 @@ for x,z,h in [(5.33,-4.62,.49),(-6.61,3.43,.85)]:
  curve('leg',(x,h+.127,z),(.103,.26,.103),10)
  cyl((x,h+.02,z),.09,.025,10)
  cyl((x,h+.33,z),.027,.19,14)
+ curve('vase',(x,h+.464,z),(.033,.086,.033),25)
+ rename_last('Flame'+str(len(nodes)))
 # Repoussé mirror frame
 for x,y,z,w,h in [(-7.088,1.95,3.83,.6,.811),(-2.73,1.98,2.95,.36,.542)]:
  for j in [-1,1]:

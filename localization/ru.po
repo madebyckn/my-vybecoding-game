@@ -80,3 +80,21 @@ msgstr "[E] Телефон — в трубке тишина."
 
 msgid "ACT_LOCKED"
 msgstr "Заперто."
+
+msgid "POWER_ON"
+msgstr "[E] Включить"
+
+msgid "POWER_OFF"
+msgstr "[E] Выключить"
+
+msgid "TAP_ON"
+msgstr "[E] Открыть кран"
+
+msgid "TAP_OFF"
+msgstr "[E] Закрыть кран"
+
+msgid "DRAWER_OPEN"
+msgstr "[E] Открыть ящик"
+
+msgid "DRAWER_CLOSE"
+msgstr "[E] Закрыть ящик"

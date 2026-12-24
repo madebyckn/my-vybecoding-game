@@ -1,13 +1,19 @@
 [gd_scene format=3]
 
+[ext_resource type="Shader" path="res://shaders/courtyard_plaster.gdshader" id="Damp"]
+[ext_resource type="Texture2D" path="res://assets/textures/atelier/plaster.png" id="Stucco"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/cupola10.obj" id="cupola10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street11.obj" id="Street11"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street20.obj" id="Street20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street22.obj" id="Street22"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street21.obj" id="Street21"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street10.obj" id="Street10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street27.obj" id="Street27"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Street14.obj" id="Street14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Branches11.obj" id="Branches11"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg11.obj" id="Petersburg11"]
-[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg20.obj" id="Petersburg20"]
-[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg22.obj" id="Petersburg22"]
-[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg21.obj" id="Petersburg21"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg10.obj" id="Petersburg10"]
-[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg27.obj" id="Petersburg27"]
-[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg14.obj" id="Petersburg14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filigree/Petersburg20.obj" id="Petersburg20"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/03_plaster_worn.tres" id="m3"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/10_ad8447.tres" id="m10"]
 [ext_resource type="Material" path="res://scenes/apartment/materials/11_232326.tres" id="m11"]
@@ -404,31 +410,35 @@ size = Vector3(0.61, 0.08, 0.08)
 material = ExtResource("m32")
 size = Vector3(14, 0.2, 9)
 
-[sub_resource type="BoxMesh" id="R69"]
-material = ExtResource("m3")
-size = Vector3(14, 24, 0.4)
+[sub_resource type="ShaderMaterial" id="R69"]
+shader = ExtResource("Damp")
+shader_parameter/plaster = ExtResource("Stucco")
 
 [sub_resource type="BoxMesh" id="R70"]
+material = SubResource("R69")
+size = Vector3(14, 24, 0.4)
+
+[sub_resource type="BoxMesh" id="R71"]
 material = ExtResource("m23")
 size = Vector3(14, 0.17, 0.72)
 
-[sub_resource type="BoxMesh" id="R71"]
+[sub_resource type="BoxMesh" id="R72"]
 material = ExtResource("m16")
 size = Vector3(1.09, 1.84, 0.08)
 
-[sub_resource type="BoxMesh" id="R72"]
+[sub_resource type="BoxMesh" id="R73"]
 material = ExtResource("m23")
 size = Vector3(0.065, 1.84, 0.08)
 
-[sub_resource type="BoxMesh" id="R73"]
+[sub_resource type="BoxMesh" id="R74"]
 material = ExtResource("m23")
 size = Vector3(1.09, 0.085, 0.08)
 
-[sub_resource type="BoxMesh" id="R74"]
+[sub_resource type="BoxMesh" id="R75"]
 material = ExtResource("m25")
 size = Vector3(1.09, 1.84, 0.08)
 
-[sub_resource type="CylinderMesh" id="R75"]
+[sub_resource type="CylinderMesh" id="R76"]
 material = ExtResource("m16")
 top_radius = 0.114
 bottom_radius = 0.114
@@ -436,23 +446,23 @@ height = 24
 radial_segments = 12
 rings = 1
 
-[sub_resource type="BoxMesh" id="R76"]
-material = ExtResource("m21")
+[sub_resource type="BoxMesh" id="R77"]
+material = SubResource("R69")
 size = Vector3(8, 24, 0.4)
 
-[sub_resource type="BoxMesh" id="R77"]
+[sub_resource type="BoxMesh" id="R78"]
 material = ExtResource("m23")
 size = Vector3(8, 0.17, 0.72)
 
-[sub_resource type="BoxMesh" id="R78"]
+[sub_resource type="BoxMesh" id="R79"]
 material = ExtResource("m3")
 size = Vector3(14, 10, 0.23)
 
-[sub_resource type="BoxMesh" id="R79"]
+[sub_resource type="BoxMesh" id="R80"]
 material = ExtResource("m3")
 size = Vector3(1, 4, 0.23)
 
-[sub_resource type="CylinderMesh" id="R80"]
+[sub_resource type="CylinderMesh" id="R81"]
 material = ExtResource("m28")
 top_radius = 0.18
 bottom_radius = 0.18
@@ -460,71 +470,71 @@ height = 0.33
 radial_segments = 12
 rings = 1
 
-[sub_resource type="BoxMesh" id="R81"]
+[sub_resource type="BoxMesh" id="R82"]
 material = ExtResource("m21")
 size = Vector3(2.98, 0.145, 0.946)
 
-[sub_resource type="BoxMesh" id="R82"]
+[sub_resource type="BoxMesh" id="R83"]
 material = ExtResource("m25")
 size = Vector3(0.91, 1.44, 0.024)
 
-[sub_resource type="BoxMesh" id="R83"]
+[sub_resource type="BoxMesh" id="R84"]
 material = ExtResource("m17")
 size = Vector3(0.58, 2.93, 0.62)
 
-[sub_resource type="BoxMesh" id="R84"]
+[sub_resource type="BoxMesh" id="R85"]
 material = ExtResource("m20")
 size = Vector3(0.73, 0.174, 0.77)
 
-[sub_resource type="BoxMesh" id="R85"]
+[sub_resource type="BoxMesh" id="R86"]
 material = ExtResource("m20")
 size = Vector3(8.53, 11.91981, 5.22)
 
-[sub_resource type="BoxMesh" id="R86"]
+[sub_resource type="BoxMesh" id="R87"]
 material = ExtResource("m11")
 size = Vector3(0.78, 1.25, 0.062)
 
-[sub_resource type="BoxMesh" id="R87"]
+[sub_resource type="BoxMesh" id="R88"]
 material = ExtResource("m25")
 size = Vector3(0.78, 1.25, 0.062)
 
-[sub_resource type="BoxMesh" id="R88"]
+[sub_resource type="BoxMesh" id="R89"]
 material = ExtResource("m18")
 size = Vector3(8.53, 10.37354, 5.22)
 
-[sub_resource type="BoxMesh" id="R89"]
+[sub_resource type="BoxMesh" id="R90"]
 material = ExtResource("m20")
 size = Vector3(8.53, 11.31725, 5.22)
 
-[sub_resource type="BoxMesh" id="R90"]
+[sub_resource type="BoxMesh" id="R91"]
 material = ExtResource("m20")
 size = Vector3(8.53, 10.68275, 5.22)
 
-[sub_resource type="BoxMesh" id="R91"]
+[sub_resource type="BoxMesh" id="R92"]
 material = ExtResource("m18")
 size = Vector3(8.53, 11.62646, 5.22)
 
-[sub_resource type="BoxMesh" id="R92"]
+[sub_resource type="BoxMesh" id="R93"]
 material = ExtResource("m20")
 size = Vector3(8.53, 10.08019, 5.22)
 
-[sub_resource type="BoxMesh" id="R93"]
+[sub_resource type="BoxMesh" id="R94"]
 material = ExtResource("m27")
 size = Vector3(0.58, 0.064, 0.064)
 
-[sub_resource type="BoxMesh" id="R94"]
+[sub_resource type="BoxMesh" id="R95"]
 material = ExtResource("m21")
 size = Vector3(1.41, 0.126, 0.56)
 
-[sub_resource type="BoxMesh" id="R95"]
+[sub_resource type="BoxMesh" id="R96"]
 material = ExtResource("m20")
 size = Vector3(0.107, 1.98, 0.26)
 
-[sub_resource type="BoxMesh" id="R96"]
+[sub_resource type="BoxMesh" id="R97"]
 material = ExtResource("m25")
 size = Vector3(0.99, 1.721, 0.022)
 
-[sub_resource type="BoxMesh" id="R97"]
+[sub_resource type="BoxMesh" id="R98"]
 material = ExtResource("m25")
 size = Vector3(0.96, 1.76, 0.041)
 
@@ -6563,231 +6573,231 @@ layers = 2
 position = Vector3(0, 2, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R69")
+mesh = SubResource("R70")
 
 [node name="Detail859" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, -9.31, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail860" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail861" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail862" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail863" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail864" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail865" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail866" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail867" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail868" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail869" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail870" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail871" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail872" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail873" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail874" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail875" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail876" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail877" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail878" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -8.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail879" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -8.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail880" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -7.72, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail881" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, -5.91, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail882" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail883" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail884" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail885" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail886" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail887" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail888" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail889" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail890" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail891" parent="." type="MeshInstance3D"]
 layers = 2
@@ -6795,1064 +6805,1064 @@ position = Vector3(0.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail892" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail893" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail894" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail895" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail896" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail897" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail898" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail899" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail900" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -4.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail901" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -4.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail902" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -4.32, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail903" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, -2.51, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail904" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail905" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail906" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail907" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail908" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail909" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail910" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail911" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail912" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail913" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail914" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail915" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail916" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail917" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail918" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail919" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail920" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail921" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail922" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -1.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail923" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -1.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail924" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, -0.92, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail925" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 0.89, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail926" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail927" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail928" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail929" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail930" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail931" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail932" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail933" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail934" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail935" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail936" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail937" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail938" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail939" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail940" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail941" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail942" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail943" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail944" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 2.2, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail945" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 2.2, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail946" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 2.48, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail947" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 4.29, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail948" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail949" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail950" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail951" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail952" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail953" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail954" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail955" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail956" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail957" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail958" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail959" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail960" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail961" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail962" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail963" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail964" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail965" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail966" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 5.6, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail967" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 5.6, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail968" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 5.88, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail969" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 7.69, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail970" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail971" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail972" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail973" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail974" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail975" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail976" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail977" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail978" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail979" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail980" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail981" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail982" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail983" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail984" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail985" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail986" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail987" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail988" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 9.0, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail989" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 9.0, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail990" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 9.28, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail991" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 11.09, 13)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R70")
+mesh = SubResource("R71")
 
 [node name="Detail992" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail993" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail994" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail995" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail996" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail997" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail998" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail999" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1000" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1001" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1002" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1003" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1004" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1005" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1006" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1007" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1008" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1009" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1010" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 12.4, 12.76)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1011" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 12.4, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1012" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.0, 12.68, 12.7)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Turned1013" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.69, 2, 12.6)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Turned1014" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.69, 2, 12.6)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Detail1015" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, 2, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R76")
+mesh = SubResource("R77")
 
 [node name="Detail1016" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, -9.31, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1017" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -8.0, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1018" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -8.0, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1019" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -7.72, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1020" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -8.0, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1021" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -8.0, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1022" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -7.72, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1023" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -8.0, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1024" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -8.0, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1025" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -7.72, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1026" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -8.0, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1027" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -8.0, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1028" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -7.72, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1029" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, -5.91, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1030" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -4.6, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1031" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.6, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1032" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.32, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1033" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -4.6, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1034" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.6, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1035" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.32, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1036" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -4.6, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1037" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.6, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1038" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.32, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1039" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -4.6, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1040" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.6, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1041" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -4.32, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1042" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, -2.51, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1043" parent="." type="MeshInstance3D"]
 layers = 2
@@ -7860,182 +7870,182 @@ position = Vector3(-7.24, -1.2, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail1044" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -1.2, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1045" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -0.92, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1046" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -1.2, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1047" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -1.2, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1048" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -0.92, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1049" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -1.2, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1050" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -1.2, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1051" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -0.92, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1052" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, -1.2, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1053" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -1.2, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1054" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, -0.92, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1055" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, 0.89, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1056" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 2.2, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1057" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.2, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1058" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.48, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1059" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 2.2, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1060" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.2, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1061" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.48, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1062" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 2.2, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1063" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.2, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1064" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.48, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1065" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 2.2, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1066" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.2, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1067" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 2.48, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1068" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, 4.29, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1069" parent="." type="MeshInstance3D"]
 layers = 2
@@ -8043,406 +8053,406 @@ position = Vector3(-7.24, 5.6, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail1070" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.6, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1071" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.88, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1072" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 5.6, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1073" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.6, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1074" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.88, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1075" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 5.6, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1076" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.6, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1077" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.88, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1078" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 5.6, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1079" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.6, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1080" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 5.88, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1081" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, 7.69, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1082" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 9.0, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1083" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.0, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1084" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.28, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1085" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 9.0, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1086" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.0, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1087" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.28, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1088" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 9.0, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1089" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.0, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1090" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.28, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1091" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 9.0, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1092" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.0, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1093" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 9.28, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1094" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7, 11.09, 9)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1095" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 12.4, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1096" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.4, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1097" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.68, 12.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1098" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 12.4, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1099" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.4, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1100" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.68, 10.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1101" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 12.4, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1102" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.4, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1103" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.68, 8.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1104" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.24, 12.4, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1105" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.4, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1106" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.3, 12.68, 6.0)
 rotation = Vector3(0, 1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Turned1107" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.4, 2, 12.69)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Turned1108" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.4, 2, 5.31)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Detail1109" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, 2, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R76")
+mesh = SubResource("R77")
 
 [node name="Detail1110" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, -9.31, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1111" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -8.0, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1112" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -8.0, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1113" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -7.72, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1114" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -8.0, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1115" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -8.0, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1116" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -7.72, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1117" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -8.0, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1118" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -8.0, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1119" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -7.72, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1120" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -8.0, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1121" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -8.0, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1122" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -7.72, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1123" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, -5.91, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1124" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -4.6, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1125" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.6, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1126" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.32, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1127" parent="." type="MeshInstance3D"]
 layers = 2
@@ -8450,91 +8460,91 @@ position = Vector3(7.24, -4.6, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail1128" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.6, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1129" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.32, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1130" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -4.6, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1131" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.6, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1132" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.32, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1133" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -4.6, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1134" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.6, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1135" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -4.32, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1136" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, -2.51, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1137" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -1.2, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1138" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -1.2, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1139" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -0.92, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1140" parent="." type="MeshInstance3D"]
 layers = 2
@@ -8542,182 +8552,182 @@ position = Vector3(7.24, -1.2, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail1141" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -1.2, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1142" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -0.92, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1143" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -1.2, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1144" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -1.2, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1145" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -0.92, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1146" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, -1.2, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1147" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -1.2, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1148" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, -0.92, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1149" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, 0.89, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1150" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 2.2, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1151" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.2, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1152" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.48, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1153" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 2.2, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1154" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.2, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1155" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.48, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1156" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 2.2, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1157" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.2, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1158" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.48, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1159" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 2.2, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1160" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.2, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1161" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 2.48, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1162" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, 4.29, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1163" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 5.6, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1164" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.6, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1165" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.88, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1166" parent="." type="MeshInstance3D"]
 layers = 2
@@ -8725,294 +8735,294 @@ position = Vector3(7.24, 5.6, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R74")
+mesh = SubResource("R75")
 
 [node name="Detail1167" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.6, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1168" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.88, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1169" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 5.6, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1170" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.6, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1171" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.88, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1172" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 5.6, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1173" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.6, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1174" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 5.88, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1175" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, 7.69, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1176" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 9.0, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1177" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.0, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1178" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.28, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1179" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 9.0, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1180" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.0, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1181" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.28, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1182" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 9.0, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1183" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.0, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1184" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.28, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1185" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 9.0, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1186" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.0, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1187" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 9.28, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1188" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7, 11.09, 9)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R77")
+mesh = SubResource("R78")
 
 [node name="Detail1189" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 12.4, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1190" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.4, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1191" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.68, 6.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1192" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 12.4, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1193" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.4, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1194" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.68, 8.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1195" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 12.4, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1196" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.4, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1197" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.68, 10.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Detail1198" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.24, 12.4, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R71")
+mesh = SubResource("R72")
 
 [node name="Detail1199" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.4, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R72")
+mesh = SubResource("R73")
 
 [node name="Detail1200" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.3, 12.68, 12.0)
 rotation = Vector3(0, -1.5708, 0)
 metadata/psx_disable = true
-mesh = SubResource("R73")
+mesh = SubResource("R74")
 
 [node name="Turned1201" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.4, 2, 5.31)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Turned1202" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.4, 2, 12.69)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R75")
+mesh = SubResource("R76")
 
 [node name="Detail1203" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, -5.1, 5.92)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R78")
+mesh = SubResource("R79")
 
 [node name="Detail1204" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 9.1, 5.92)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R78")
+mesh = SubResource("R79")
 
 [node name="Detail1205" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.52, 2, 5.92)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R79")
+mesh = SubResource("R80")
 
 [node name="Detail1206" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.52, 2, 5.92)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R79")
+mesh = SubResource("R80")
 
 [node name="Turned1207" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3.6, -6.65, 12.32)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R80")
+mesh = SubResource("R81")
 
 [node name="Yard1208" parent="." type="OmniLight3D"]
 position = Vector3(3.6, -6.7, 12)
@@ -9024,7 +9034,7 @@ shadow_enabled = false
 [node name="CloudLight" parent="." type="DirectionalLight3D"]
 rotation = Vector3(-0.43, 0.64, 0)
 light_color = Color(0.65,0.76,0.98,1)
-light_energy = 0.78
+light_energy = 0.69
 light_cull_mask = 2
 sky_mode = 1
 
@@ -9040,21 +9050,21 @@ layers = 2
 position = Vector3(-21, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1212" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-21, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1213" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-21, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1214" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9062,7 +9072,7 @@ position = Vector3(-23, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1215" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9070,14 +9080,14 @@ position = Vector3(-19, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1216" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-19.32, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1217" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9085,21 +9095,21 @@ position = Vector3(-19.32, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1218" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-30.45, -0.0401, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R85")
+mesh = SubResource("R86")
 
 [node name="Detail1219" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-33.89, 4.58981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1220" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9107,56 +9117,56 @@ position = Vector3(-33.89, 2.44981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1221" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-33.89, 0.30981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1222" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-32.25, 4.58981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1223" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-32.25, 2.44981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1224" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-32.25, 0.30981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1225" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-30.61, 4.58981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1226" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-30.61, 2.44981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1227" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-30.61, 0.30981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1228" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9164,63 +9174,63 @@ position = Vector3(-28.97, 4.58981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1229" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-28.97, 2.44981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1230" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-28.97, 0.30981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1231" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-27.33, 4.58981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1232" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-27.33, 2.44981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1233" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-27.33, 0.30981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1234" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-15, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1235" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-15, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1236" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-15, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1237" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9228,7 +9238,7 @@ position = Vector3(-17, -6.62, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1238" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9236,7 +9246,7 @@ position = Vector3(-15, -1.94, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1239" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9244,14 +9254,14 @@ position = Vector3(-13, -6.62, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1240" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-13.32, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1241" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9259,56 +9269,56 @@ position = Vector3(-13.32, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1242" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-21.75, -0.81323, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R88")
+mesh = SubResource("R89")
 
 [node name="Detail1243" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-25.19, 3.04354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1244" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-25.19, 0.90354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1245" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-25.19, -1.23646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1246" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-23.55, 3.04354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1247" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-23.55, 0.90354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1248" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-23.55, -1.23646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1249" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9316,84 +9326,84 @@ position = Vector3(-21.91, 3.04354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1250" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-21.91, 0.90354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1251" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-21.91, -1.23646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1252" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-20.27, 3.04354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1253" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-20.27, 0.90354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1254" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-20.27, -1.23646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1255" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-18.63, 3.04354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1256" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-18.63, 0.90354, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1257" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-18.63, -1.23646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1258" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-9, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1259" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-9, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1260" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-9, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1261" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9401,14 +9411,14 @@ position = Vector3(-9, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1262" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-7.32, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1263" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9416,35 +9426,35 @@ position = Vector3(-7.32, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1264" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-13.05, -0.34138, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R89")
+mesh = SubResource("R90")
 
 [node name="Detail1265" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-16.49, 3.98725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1266" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-16.49, 1.84725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1267" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-16.49, -0.29275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1268" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9452,77 +9462,77 @@ position = Vector3(-14.85, 3.98725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1269" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-14.85, 1.84725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1270" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-14.85, -0.29275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1271" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-13.21, 3.98725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1272" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-13.21, 1.84725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1273" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-13.21, -0.29275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1274" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-11.57, 3.98725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1275" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-11.57, 1.84725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1276" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-11.57, -0.29275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1277" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-9.93, 3.98725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1278" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-9.93, 1.84725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1279" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9530,21 +9540,21 @@ position = Vector3(-9.93, -0.29275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1280" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1281" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1282" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9552,28 +9562,28 @@ position = Vector3(-3, -6.62, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1283" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1284" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1285" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1286" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9581,7 +9591,7 @@ position = Vector3(1, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1287" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9589,14 +9599,14 @@ position = Vector3(5, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1288" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.68, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1289" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9604,14 +9614,14 @@ position = Vector3(4.68, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1290" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.35, -0.65862, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R90")
+mesh = SubResource("R91")
 
 [node name="Detail1291" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9619,21 +9629,21 @@ position = Vector3(0.91, 3.35275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1292" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.91, 1.21275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1293" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.91, -0.92725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1294" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9641,21 +9651,21 @@ position = Vector3(2.55, 3.35275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1295" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.55, 1.21275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1296" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.55, -0.92725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1297" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9663,14 +9673,14 @@ position = Vector3(4.19, 3.35275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1298" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.19, 1.21275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1299" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9678,7 +9688,7 @@ position = Vector3(4.19, -0.92725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1300" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9686,21 +9696,21 @@ position = Vector3(5.83, 3.35275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1301" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.83, 1.21275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1302" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.83, -0.92725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1303" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9708,42 +9718,42 @@ position = Vector3(7.47, 3.35275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1304" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.47, 1.21275, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1305" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(7.47, -0.92725, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1306" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1307" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1308" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1309" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9751,7 +9761,7 @@ position = Vector3(7, -6.62, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1310" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9759,7 +9769,7 @@ position = Vector3(9, -1.94, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1311" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9767,14 +9777,14 @@ position = Vector3(11, -6.62, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1312" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(10.68, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1313" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9782,49 +9792,49 @@ position = Vector3(10.68, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1314" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(13.05, -0.18677, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R91")
+mesh = SubResource("R92")
 
 [node name="Detail1315" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9.61, 4.29646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1316" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9.61, 2.15646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1317" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(9.61, 0.01646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1318" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(11.25, 4.29646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1319" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(11.25, 2.15646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1320" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9832,56 +9842,56 @@ position = Vector3(11.25, 0.01646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1321" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(12.89, 4.29646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1322" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(12.89, 2.15646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1323" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(12.89, 0.01646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1324" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(14.53, 4.29646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1325" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(14.53, 2.15646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1326" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(14.53, 0.01646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1327" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(16.17, 4.29646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1328" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9889,35 +9899,35 @@ position = Vector3(16.17, 2.15646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1329" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(16.17, 0.01646, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1330" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(15, -5.11, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1331" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(15, -2.77, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1332" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(15, -0.43, -16.57)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R81")
+mesh = SubResource("R82")
 
 [node name="Detail1333" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9925,14 +9935,14 @@ position = Vector3(15, -4.28, -16.87)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R82")
+mesh = SubResource("R83")
 
 [node name="Detail1334" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(16.68, 2, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R83")
+mesh = SubResource("R84")
 
 [node name="Detail1335" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9940,28 +9950,28 @@ position = Vector3(16.68, 3.48, -18.83)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R84")
+mesh = SubResource("R85")
 
 [node name="Detail1336" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(21.75, -0.9599, -25)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R92")
+mesh = SubResource("R93")
 
 [node name="Detail1337" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(18.31, 2.75019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1338" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(18.31, 0.61019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1339" parent="." type="MeshInstance3D"]
 layers = 2
@@ -9969,56 +9979,56 @@ position = Vector3(18.31, -1.52981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1340" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(19.95, 2.75019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1341" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(19.95, 0.61019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1342" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(19.95, -1.52981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1343" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(21.59, 2.75019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1344" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(21.59, 0.61019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1345" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(21.59, -1.52981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1346" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(23.23, 2.75019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1347" parent="." type="MeshInstance3D"]
 layers = 2
@@ -10026,1324 +10036,1320 @@ position = Vector3(23.23, 0.61019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R87")
+mesh = SubResource("R88")
 
 [node name="Detail1348" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(23.23, -1.52981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1349" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(24.87, 2.75019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1350" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(24.87, 0.61019, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1351" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(24.87, -1.52981, -22.367)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R86")
+mesh = SubResource("R87")
 
 [node name="Detail1352" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-8.65, 6.98, -29)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R93")
+mesh = SubResource("R94")
 
 [node name="Detail1353" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.65, 6.98, -29)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R93")
+mesh = SubResource("R94")
 
-[node name="Detail1354" parent="." type="MeshInstance3D"]
+[node name="Street11" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street11")
+material_override = ExtResource("m11")
+
+[node name="Street20" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street20")
+material_override = ExtResource("m20")
+
+[node name="Street22" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street22")
+material_override = ExtResource("m22")
+
+[node name="Street21" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street21")
+material_override = ExtResource("m21")
+
+[node name="Street10" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street10")
+material_override = ExtResource("m10")
+
+[node name="Street27" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street27")
+material_override = ExtResource("m27")
+
+[node name="Street14" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Street14")
+material_override = ExtResource("m14")
+
+[node name="Branches11" parent="." type="MeshInstance3D"]
+layers = 2
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = ExtResource("Branches11")
+material_override = ExtResource("m11")
+
+[node name="Detail1362" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1355" parent="." type="MeshInstance3D"]
+[node name="Detail1363" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, -7.01, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1356" parent="." type="MeshInstance3D"]
+[node name="Detail1364" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.595, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1357" parent="." type="MeshInstance3D"]
+[node name="Detail1365" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-5.405, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1358" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6, -5.57, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1359" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6, -3.61, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1360" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6.595, -4.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1361" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-5.405, -4.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1362" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6, -4.6, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1363" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6, -2.17, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1364" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6, -0.21, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1365" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-6.595, -1.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1366" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-5.405, -1.2, 12.673)
+position = Vector3(-6, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1367" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(-6, -3.61, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1368" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6.595, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1369" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-5.405, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1370" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6, -4.6, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1371" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6, -2.17, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1372" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6, -0.21, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1373" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6.595, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1374" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-5.405, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1375" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(-6, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1368" parent="." type="MeshInstance3D"]
+[node name="Detail1376" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, 3.19, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1369" parent="." type="MeshInstance3D"]
+[node name="Detail1377" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1370" parent="." type="MeshInstance3D"]
+[node name="Detail1378" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-5.405, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1371" parent="." type="MeshInstance3D"]
+[node name="Detail1379" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1372" parent="." type="MeshInstance3D"]
+[node name="Detail1380" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, 6.59, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1373" parent="." type="MeshInstance3D"]
+[node name="Detail1381" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1374" parent="." type="MeshInstance3D"]
+[node name="Detail1382" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-5.405, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1375" parent="." type="MeshInstance3D"]
+[node name="Detail1383" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, 8.03, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1376" parent="." type="MeshInstance3D"]
+[node name="Detail1384" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6, 9.99, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1377" parent="." type="MeshInstance3D"]
+[node name="Detail1385" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-6.595, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1378" parent="." type="MeshInstance3D"]
+[node name="Detail1386" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-5.405, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1379" parent="." type="MeshInstance3D"]
+[node name="Detail1387" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1380" parent="." type="MeshInstance3D"]
+[node name="Detail1388" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -7.01, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1381" parent="." type="MeshInstance3D"]
+[node name="Detail1389" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.595, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1382" parent="." type="MeshInstance3D"]
+[node name="Detail1390" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3.405, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1383" parent="." type="MeshInstance3D"]
+[node name="Detail1391" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1384" parent="." type="MeshInstance3D"]
+[node name="Detail1392" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -3.61, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1385" parent="." type="MeshInstance3D"]
+[node name="Detail1393" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.595, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1386" parent="." type="MeshInstance3D"]
+[node name="Detail1394" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3.405, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1387" parent="." type="MeshInstance3D"]
+[node name="Detail1395" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -2.17, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1388" parent="." type="MeshInstance3D"]
+[node name="Detail1396" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, -0.21, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1389" parent="." type="MeshInstance3D"]
+[node name="Detail1397" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.595, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1390" parent="." type="MeshInstance3D"]
+[node name="Detail1398" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3.405, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1391" parent="." type="MeshInstance3D"]
+[node name="Detail1399" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1392" parent="." type="MeshInstance3D"]
+[node name="Detail1400" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4, 3.19, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1393" parent="." type="MeshInstance3D"]
+[node name="Detail1401" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-4.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1394" parent="." type="MeshInstance3D"]
+[node name="Detail1402" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-3.405, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1395" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4, 4.63, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1396" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4, 6.59, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1397" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4.595, 5.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1398" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-3.405, 5.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1399" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4, 5.6, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1400" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4, 8.03, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1401" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4, 9.99, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1402" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-4.595, 9.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1403" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-3.405, 9.0, 12.673)
+position = Vector3(-4, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1404" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(-4, 6.59, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1405" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4.595, 5.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1406" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-3.405, 5.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1407" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4, 5.6, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1408" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4, 8.03, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1409" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4, 9.99, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1410" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4.595, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1411" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-3.405, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1412" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(-2, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1405" parent="." type="MeshInstance3D"]
+[node name="Detail1413" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, -7.01, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1406" parent="." type="MeshInstance3D"]
+[node name="Detail1414" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.595, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1407" parent="." type="MeshInstance3D"]
+[node name="Detail1415" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-1.405, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1408" parent="." type="MeshInstance3D"]
+[node name="Detail1416" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1409" parent="." type="MeshInstance3D"]
+[node name="Detail1417" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, -3.61, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1410" parent="." type="MeshInstance3D"]
+[node name="Detail1418" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.595, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1411" parent="." type="MeshInstance3D"]
+[node name="Detail1419" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-1.405, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1412" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2, -2.17, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1413" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2, -0.21, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1414" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2.595, -1.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1415" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-1.405, -1.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1416" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2, -1.2, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1417" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2, 1.23, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1418" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2, 3.19, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = SubResource("R94")
-
-[node name="Detail1419" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-2.595, 2.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1420" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-1.405, 2.2, 12.673)
+position = Vector3(-2, -2.17, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1421" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(-2, -0.21, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1422" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2.595, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1423" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-1.405, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1424" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2, -1.2, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1425" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2, 1.23, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1426" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2, 3.19, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R95")
+
+[node name="Detail1427" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2.595, 2.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1428" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-1.405, 2.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1429" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(-2, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1422" parent="." type="MeshInstance3D"]
+[node name="Detail1430" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, 6.59, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1423" parent="." type="MeshInstance3D"]
+[node name="Detail1431" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1424" parent="." type="MeshInstance3D"]
+[node name="Detail1432" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-1.405, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1425" parent="." type="MeshInstance3D"]
+[node name="Detail1433" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, 8.03, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1426" parent="." type="MeshInstance3D"]
+[node name="Detail1434" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2, 9.99, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1427" parent="." type="MeshInstance3D"]
+[node name="Detail1435" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-2.595, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1428" parent="." type="MeshInstance3D"]
+[node name="Detail1436" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-1.405, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1429" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, -8.97, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1430" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, -7.01, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1431" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-0.595, -8.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1432" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0.595, -8.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1433" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, -8.0, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1434" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, -5.57, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1435" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, -3.61, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1436" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-0.595, -4.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1437" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(0.595, -4.6, 12.673)
+position = Vector3(0, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1438" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(0, -7.01, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1439" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-0.595, -8.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1440" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0.595, -8.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1441" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0, -8.0, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1442" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0, -5.57, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1443" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0, -3.61, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1444" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-0.595, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1445" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0.595, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1446" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(0, -2.17, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1439" parent="." type="MeshInstance3D"]
+[node name="Detail1447" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, -0.21, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1440" parent="." type="MeshInstance3D"]
+[node name="Detail1448" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-0.595, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1441" parent="." type="MeshInstance3D"]
+[node name="Detail1449" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.595, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1442" parent="." type="MeshInstance3D"]
+[node name="Detail1450" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1443" parent="." type="MeshInstance3D"]
+[node name="Detail1451" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 3.19, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1444" parent="." type="MeshInstance3D"]
+[node name="Detail1452" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-0.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1445" parent="." type="MeshInstance3D"]
+[node name="Detail1453" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1446" parent="." type="MeshInstance3D"]
+[node name="Detail1454" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1447" parent="." type="MeshInstance3D"]
+[node name="Detail1455" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0, 6.59, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1448" parent="." type="MeshInstance3D"]
+[node name="Detail1456" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(-0.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1449" parent="." type="MeshInstance3D"]
+[node name="Detail1457" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(0.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1450" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, 8.03, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1451" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, 9.99, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1452" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(-0.595, 9.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1453" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0.595, 9.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1454" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(0, 9.0, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1455" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, -8.97, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1456" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, -7.01, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1457" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(1.405, -8.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1458" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(2.595, -8.0, 12.673)
+position = Vector3(0, 8.03, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1459" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(0, 9.99, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1460" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-0.595, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1461" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0.595, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1462" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0, 9.0, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1463" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2, -8.97, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1464" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2, -7.01, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1465" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(1.405, -8.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1466" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2.595, -8.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1467" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(2, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1460" parent="." type="MeshInstance3D"]
+[node name="Detail1468" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2, -3.61, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1461" parent="." type="MeshInstance3D"]
+[node name="Detail1469" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(1.405, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1462" parent="." type="MeshInstance3D"]
+[node name="Detail1470" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.595, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1463" parent="." type="MeshInstance3D"]
+[node name="Detail1471" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2, -2.17, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1464" parent="." type="MeshInstance3D"]
+[node name="Detail1472" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2, -0.21, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1465" parent="." type="MeshInstance3D"]
+[node name="Detail1473" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(1.405, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1466" parent="." type="MeshInstance3D"]
+[node name="Detail1474" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.595, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1467" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, 1.23, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1468" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, 3.19, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = SubResource("R94")
-
-[node name="Detail1469" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(1.405, 2.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1470" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2.595, 2.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1471" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, 2.2, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1472" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, 4.63, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1473" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(2, 6.59, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1474" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(1.405, 5.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1475" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(2.595, 5.6, 12.673)
+position = Vector3(2, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1476" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(2, 3.19, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R95")
+
+[node name="Detail1477" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(1.405, 2.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1478" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2.595, 2.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1479" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2, 2.2, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1480" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2, 4.63, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1481" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2, 6.59, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1482" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(1.405, 5.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1483" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(2.595, 5.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1484" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(2, 8.03, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1477" parent="." type="MeshInstance3D"]
+[node name="Detail1485" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2, 9.99, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1478" parent="." type="MeshInstance3D"]
+[node name="Detail1486" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(1.405, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1479" parent="." type="MeshInstance3D"]
+[node name="Detail1487" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(2.595, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1480" parent="." type="MeshInstance3D"]
+[node name="Detail1488" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1481" parent="." type="MeshInstance3D"]
+[node name="Detail1489" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, -7.01, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1482" parent="." type="MeshInstance3D"]
+[node name="Detail1490" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3.405, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1483" parent="." type="MeshInstance3D"]
+[node name="Detail1491" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.595, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1484" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4, -5.57, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1485" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4, -3.61, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1486" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(3.405, -4.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1487" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4.595, -4.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1488" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4, -4.6, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1489" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4, -2.17, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1490" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(4, -0.21, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1491" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(3.405, -1.2, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1492" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(4.595, -1.2, 12.673)
+position = Vector3(4, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1493" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(4, -3.61, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1494" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(3.405, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1495" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(4.595, -4.6, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1496" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(4, -4.6, 12.732)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R97")
+
+[node name="Detail1497" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(4, -2.17, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1498" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(4, -0.21, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1499" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(3.405, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1500" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(4.595, -1.2, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1501" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(4, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1494" parent="." type="MeshInstance3D"]
+[node name="Detail1502" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, 3.19, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1495" parent="." type="MeshInstance3D"]
+[node name="Detail1503" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3.405, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1496" parent="." type="MeshInstance3D"]
+[node name="Detail1504" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1497" parent="." type="MeshInstance3D"]
+[node name="Detail1505" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1498" parent="." type="MeshInstance3D"]
+[node name="Detail1506" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, 6.59, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1499" parent="." type="MeshInstance3D"]
+[node name="Detail1507" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3.405, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1500" parent="." type="MeshInstance3D"]
+[node name="Detail1508" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1501" parent="." type="MeshInstance3D"]
+[node name="Detail1509" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, 8.03, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1502" parent="." type="MeshInstance3D"]
+[node name="Detail1510" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, 9.99, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1503" parent="." type="MeshInstance3D"]
+[node name="Detail1511" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(3.405, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1504" parent="." type="MeshInstance3D"]
+[node name="Detail1512" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4.595, 9.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1505" parent="." type="MeshInstance3D"]
+[node name="Detail1513" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -8.97, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1506" parent="." type="MeshInstance3D"]
+[node name="Detail1514" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -7.01, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1507" parent="." type="MeshInstance3D"]
+[node name="Detail1515" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.405, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1508" parent="." type="MeshInstance3D"]
+[node name="Detail1516" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.595, -8.0, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1509" parent="." type="MeshInstance3D"]
+[node name="Detail1517" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -5.57, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1510" parent="." type="MeshInstance3D"]
+[node name="Detail1518" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -3.61, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1511" parent="." type="MeshInstance3D"]
+[node name="Detail1519" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.405, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1512" parent="." type="MeshInstance3D"]
+[node name="Detail1520" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.595, -4.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1513" parent="." type="MeshInstance3D"]
+[node name="Detail1521" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -2.17, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1514" parent="." type="MeshInstance3D"]
+[node name="Detail1522" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, -0.21, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1515" parent="." type="MeshInstance3D"]
+[node name="Detail1523" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.405, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1516" parent="." type="MeshInstance3D"]
+[node name="Detail1524" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.595, -1.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1517" parent="." type="MeshInstance3D"]
+[node name="Detail1525" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, 1.23, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1518" parent="." type="MeshInstance3D"]
+[node name="Detail1526" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, 3.19, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R94")
+mesh = SubResource("R95")
 
-[node name="Detail1519" parent="." type="MeshInstance3D"]
+[node name="Detail1527" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(5.405, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
+mesh = SubResource("R96")
 
-[node name="Detail1520" parent="." type="MeshInstance3D"]
+[node name="Detail1528" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6.595, 2.2, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1521" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6, 4.63, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1522" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6, 6.59, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1523" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(5.405, 5.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1524" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6.595, 5.6, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
-
-[node name="Detail1525" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6, 5.6, 12.732)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-cast_shadow = 0
 mesh = SubResource("R96")
-
-[node name="Detail1526" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6, 8.03, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1527" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(6, 9.99, 12.584)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R94")
-
-[node name="Detail1528" parent="." type="MeshInstance3D"]
-layers = 2
-position = Vector3(5.405, 9.0, 12.673)
-rotation = Vector3(0, 0, 0)
-metadata/psx_disable = true
-mesh = SubResource("R95")
 
 [node name="Detail1529" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(6.595, 9.0, 12.673)
+position = Vector3(6, 4.63, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R95")
 
 [node name="Detail1530" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-6, 5.6, 12.737)
+position = Vector3(6, 6.59, 12.584)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R95")
 
 [node name="Detail1531" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-4, -1.2, 12.737)
+position = Vector3(5.405, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R96")
 
 [node name="Detail1532" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(-2, 5.6, 12.737)
+position = Vector3(6.595, 5.6, 12.673)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R96")
 
 [node name="Detail1533" parent="." type="MeshInstance3D"]
 layers = 2
-position = Vector3(0, -1.2, 12.737)
+position = Vector3(6, 5.6, 12.732)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
@@ -11351,27 +11357,87 @@ mesh = SubResource("R97")
 
 [node name="Detail1534" parent="." type="MeshInstance3D"]
 layers = 2
+position = Vector3(6, 8.03, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1535" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(6, 9.99, 12.584)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R95")
+
+[node name="Detail1536" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(5.405, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1537" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(6.595, 9.0, 12.673)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R96")
+
+[node name="Detail1538" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-6, 5.6, 12.737)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R98")
+
+[node name="Detail1539" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-4, -1.2, 12.737)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R98")
+
+[node name="Detail1540" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(-2, 5.6, 12.737)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R98")
+
+[node name="Detail1541" parent="." type="MeshInstance3D"]
+layers = 2
+position = Vector3(0, -1.2, 12.737)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+cast_shadow = 0
+mesh = SubResource("R98")
+
+[node name="Detail1542" parent="." type="MeshInstance3D"]
+layers = 2
 position = Vector3(2, 5.6, 12.737)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R98")
 
-[node name="Detail1535" parent="." type="MeshInstance3D"]
+[node name="Detail1543" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(4, -1.2, 12.737)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R98")
 
-[node name="Detail1536" parent="." type="MeshInstance3D"]
+[node name="Detail1544" parent="." type="MeshInstance3D"]
 layers = 2
 position = Vector3(6, 5.6, 12.737)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R97")
+mesh = SubResource("R98")
 
 [node name="Petersburg11" parent="." type="MeshInstance3D"]
 layers = 2
@@ -11380,27 +11446,6 @@ cast_shadow = 0
 mesh = ExtResource("Petersburg11")
 material_override = ExtResource("m11")
 
-[node name="Petersburg20" parent="." type="MeshInstance3D"]
-layers = 2
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = ExtResource("Petersburg20")
-material_override = ExtResource("m20")
-
-[node name="Petersburg22" parent="." type="MeshInstance3D"]
-layers = 2
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = ExtResource("Petersburg22")
-material_override = ExtResource("m22")
-
-[node name="Petersburg21" parent="." type="MeshInstance3D"]
-layers = 2
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = ExtResource("Petersburg21")
-material_override = ExtResource("m21")
-
 [node name="Petersburg10" parent="." type="MeshInstance3D"]
 layers = 2
 metadata/psx_disable = true
@@ -11408,16 +11453,9 @@ cast_shadow = 0
 mesh = ExtResource("Petersburg10")
 material_override = ExtResource("m10")
 
-[node name="Petersburg27" parent="." type="MeshInstance3D"]
+[node name="Petersburg20" parent="." type="MeshInstance3D"]
 layers = 2
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = ExtResource("Petersburg27")
-material_override = ExtResource("m27")
-
-[node name="Petersburg14" parent="." type="MeshInstance3D"]
-layers = 2
-metadata/psx_disable = true
-cast_shadow = 0
-mesh = ExtResource("Petersburg14")
-material_override = ExtResource("m14")
+mesh = ExtResource("Petersburg20")
+material_override = ExtResource("m20")

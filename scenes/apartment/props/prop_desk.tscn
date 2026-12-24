@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/profiles/edge.obj" id="edge"]
 [ext_resource type="FontFile" path="res://assets/fonts/Serif.ttf" id="PT"]
 [ext_resource type="ArrayMesh" path="res://assets/models/profiles/vase.obj" id="vase"]
+[ext_resource type="Script" path="res://scripts/interaction/household_control.gd" id="household"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk11.obj" id="desk11"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk10.obj" id="desk10"]
 [ext_resource type="ArrayMesh" path="res://assets/models/filigree/desk9.obj" id="desk9"]
@@ -45,17 +46,56 @@ size = Vector3(0.88, 0.014, 0.56)
 
 [sub_resource type="BoxMesh" id="R4"]
 material = ExtResource("m5")
-size = Vector3(0.48, 0.5, 0.79)
+size = Vector3(0.48, 0.358, 0.79)
 
 [sub_resource type="BoxMesh" id="R5"]
+material = ExtResource("m5")
+size = Vector3(0.028, 0.149, 0.79)
+
+[sub_resource type="BoxShape3D" id="R6"]
+size = Vector3(0.452, 0.146, 0.088)
+
+[sub_resource type="BoxMesh" id="R7"]
+material = ExtResource("m5")
+size = Vector3(0.452, 0.145, 0.05)
+
+[sub_resource type="BoxMesh" id="R8"]
+material = ExtResource("m9")
+size = Vector3(0.387, 0.107, 0.014)
+
+[sub_resource type="BoxMesh" id="R9"]
+material = ExtResource("m9")
+size = Vector3(0.411, 0.019, 0.363)
+
+[sub_resource type="BoxMesh" id="R10"]
+material = ExtResource("m5")
+size = Vector3(0.019, 0.119, 0.359)
+
+[sub_resource type="CylinderMesh" id="R11"]
+material = ExtResource("m10")
+top_radius = 0.021
+bottom_radius = 0.021
+height = 0.042
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="R12"]
+material = ExtResource("m10")
+size = Vector3(0.199, 0.016, 0.017)
+
+[sub_resource type="BoxMesh" id="R13"]
+material = ExtResource("m14")
+size = Vector3(0.24, 0.024, 0.157)
+
+[sub_resource type="BoxMesh" id="R14"]
 material = ExtResource("m14")
 size = Vector3(0.29, 0.008, 0.37)
 
-[sub_resource type="BoxMesh" id="R6"]
+[sub_resource type="BoxMesh" id="R15"]
 material = ExtResource("m12")
 size = Vector3(0.41, 0.066, 0.24)
 
-[sub_resource type="CylinderMesh" id="R7"]
+[sub_resource type="CylinderMesh" id="R16"]
 material = ExtResource("m10")
 top_radius = 0.145
 bottom_radius = 0.145
@@ -63,7 +103,7 @@ height = 0.052
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="R8"]
+[sub_resource type="CylinderMesh" id="R17"]
 material = ExtResource("m10")
 top_radius = 0.021
 bottom_radius = 0.021
@@ -71,7 +111,7 @@ height = 0.4
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="R9"]
+[sub_resource type="CylinderMesh" id="R18"]
 material = ExtResource("m26")
 top_radius = 0.115
 bottom_radius = 0.115
@@ -79,7 +119,7 @@ height = 0.4
 radial_segments = 24
 rings = 1
 
-[sub_resource type="CylinderMesh" id="R10"]
+[sub_resource type="CylinderMesh" id="R19"]
 material = ExtResource("m10")
 top_radius = 0.111
 bottom_radius = 0.111
@@ -87,7 +127,10 @@ height = 0.018
 radial_segments = 12
 rings = 1
 
-[sub_resource type="CylinderMesh" id="R11"]
+[sub_resource type="BoxShape3D" id="R20"]
+size = Vector3(0.438, 0.28, 0.258)
+
+[sub_resource type="CylinderMesh" id="R21"]
 material = ExtResource("m10")
 top_radius = 0.043
 bottom_radius = 0.043
@@ -205,12 +248,89 @@ metadata/psx_disable = true
 mesh = SubResource("R3")
 
 [node name="Detail16" parent="." type="MeshInstance3D"]
-position = Vector3(-0.72, 0.48, 0)
+position = Vector3(-0.72, 0.409, 0)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R4")
 
-[node name="Edge17" parent="." type="MeshInstance3D"]
+[node name="Detail17" parent="." type="MeshInstance3D"]
+position = Vector3(-0.95, 0.636, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Detail18" parent="." type="MeshInstance3D"]
+position = Vector3(-0.49, 0.636, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="WestDrawer" parent="." type="StaticBody3D"]
+position = Vector3(-0.72, 0.64, 0.405)
+script = ExtResource("household")
+target_id = "WestDrawer"
+kind = 2
+travel = 0.316
+
+[node name="Collision20" parent="WestDrawer" type="CollisionShape3D"]
+position = Vector3(0, 0, 0.014)
+shape = SubResource("R6")
+
+[node name="Detail21" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.012)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail22" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.041)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Detail23" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0, -0.059, -0.166)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Detail24" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(-0.202, 0, -0.169)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned25" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(-0.095, 0, 0.064)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Detail26" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0.202, 0, -0.169)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned27" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0.095, 0, 0.064)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Detail28" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.082)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R12")
+
+[node name="Detail29" parent="WestDrawer" type="MeshInstance3D"]
+position = Vector3(0, -0.036, -0.147)
+rotation = Vector3(0, 0.08, 0)
+metadata/psx_disable = true
+mesh = SubResource("R13")
+
+[node name="Edge30" parent="." type="MeshInstance3D"]
 position = Vector3(-0.72, 0.32, 0.41)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.2225, 0.07, 0.025)
@@ -218,7 +338,7 @@ metadata/psx_disable = true
 mesh = ExtResource("edge")
 material_override = ExtResource("m9")
 
-[node name="Edge18" parent="." type="MeshInstance3D"]
+[node name="Edge31" parent="." type="MeshInstance3D"]
 position = Vector3(-0.72, 0.48, 0.41)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.2225, 0.07, 0.025)
@@ -226,21 +346,90 @@ metadata/psx_disable = true
 mesh = ExtResource("edge")
 material_override = ExtResource("m9")
 
-[node name="Edge19" parent="." type="MeshInstance3D"]
-position = Vector3(-0.72, 0.64, 0.41)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.2225, 0.07, 0.025)
-metadata/psx_disable = true
-mesh = ExtResource("edge")
-material_override = ExtResource("m9")
-
-[node name="Detail20" parent="." type="MeshInstance3D"]
-position = Vector3(0.72, 0.48, 0)
+[node name="Detail32" parent="." type="MeshInstance3D"]
+position = Vector3(0.72, 0.409, 0)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
 mesh = SubResource("R4")
 
-[node name="Edge21" parent="." type="MeshInstance3D"]
+[node name="Detail33" parent="." type="MeshInstance3D"]
+position = Vector3(0.49, 0.636, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="Detail34" parent="." type="MeshInstance3D"]
+position = Vector3(0.95, 0.636, 0)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R5")
+
+[node name="EastDrawer" parent="." type="StaticBody3D"]
+position = Vector3(0.72, 0.64, 0.405)
+script = ExtResource("household")
+target_id = "EastDrawer"
+kind = 2
+travel = 0.316
+
+[node name="Collision36" parent="EastDrawer" type="CollisionShape3D"]
+position = Vector3(0, 0, 0.014)
+shape = SubResource("R6")
+
+[node name="Detail37" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.012)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R7")
+
+[node name="Detail38" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.041)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R8")
+
+[node name="Detail39" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0, -0.059, -0.166)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R9")
+
+[node name="Detail40" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(-0.202, 0, -0.169)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned41" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(-0.095, 0, 0.064)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Detail42" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0.202, 0, -0.169)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R10")
+
+[node name="Turned43" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0.095, 0, 0.064)
+rotation = Vector3(1.5708, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R11")
+
+[node name="Detail44" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0, 0, 0.082)
+rotation = Vector3(0, 0, 0)
+metadata/psx_disable = true
+mesh = SubResource("R12")
+
+[node name="Detail45" parent="EastDrawer" type="MeshInstance3D"]
+position = Vector3(0, -0.036, -0.147)
+rotation = Vector3(0, 0.08, 0)
+metadata/psx_disable = true
+mesh = SubResource("R13")
+
+[node name="Edge46" parent="." type="MeshInstance3D"]
 position = Vector3(0.72, 0.32, 0.41)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.2225, 0.07, 0.025)
@@ -248,7 +437,7 @@ metadata/psx_disable = true
 mesh = ExtResource("edge")
 material_override = ExtResource("m9")
 
-[node name="Edge22" parent="." type="MeshInstance3D"]
+[node name="Edge47" parent="." type="MeshInstance3D"]
 position = Vector3(0.72, 0.48, 0.41)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.2225, 0.07, 0.025)
@@ -256,95 +445,100 @@ metadata/psx_disable = true
 mesh = ExtResource("edge")
 material_override = ExtResource("m9")
 
-[node name="Edge23" parent="." type="MeshInstance3D"]
-position = Vector3(0.72, 0.64, 0.41)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.2225, 0.07, 0.025)
-metadata/psx_disable = true
-mesh = ExtResource("edge")
-material_override = ExtResource("m9")
-
-[node name="Detail24" parent="." type="MeshInstance3D"]
+[node name="Detail48" parent="." type="MeshInstance3D"]
 position = Vector3(0.55, 0.82, 0.09)
 rotation = Vector3(0, 0.0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R5")
+mesh = SubResource("R14")
 
-[node name="Detail25" parent="." type="MeshInstance3D"]
+[node name="Detail49" parent="." type="MeshInstance3D"]
 position = Vector3(0.55, 0.829, 0.09)
 rotation = Vector3(0, 0.06, 0)
 metadata/psx_disable = true
-mesh = SubResource("R5")
+mesh = SubResource("R14")
 
-[node name="Detail26" parent="." type="MeshInstance3D"]
+[node name="Detail50" parent="." type="MeshInstance3D"]
 position = Vector3(0.55, 0.838, 0.09)
 rotation = Vector3(0, 0.12, 0)
 metadata/psx_disable = true
-mesh = SubResource("R5")
+mesh = SubResource("R14")
 
-[node name="Detail27" parent="." type="MeshInstance3D"]
+[node name="Detail51" parent="." type="MeshInstance3D"]
 position = Vector3(0.55, 0.847, 0.09)
 rotation = Vector3(0, 0.18, 0)
 metadata/psx_disable = true
-mesh = SubResource("R5")
+mesh = SubResource("R14")
 
-[node name="Detail28" parent="." type="MeshInstance3D"]
+[node name="Detail52" parent="." type="MeshInstance3D"]
 position = Vector3(0.55, 0.856, 0.09)
 rotation = Vector3(0, 0.24, 0)
 metadata/psx_disable = true
-mesh = SubResource("R5")
+mesh = SubResource("R14")
 
-[node name="Detail29" parent="." type="MeshInstance3D"]
+[node name="Detail53" parent="." type="MeshInstance3D"]
 position = Vector3(0.65, 0.845, -0.25)
 rotation = Vector3(0, -0.1, 0)
 metadata/psx_disable = true
-mesh = SubResource("R6")
+mesh = SubResource("R15")
 
-[node name="Turned30" parent="." type="MeshInstance3D"]
+[node name="Turned54" parent="." type="MeshInstance3D"]
 position = Vector3(-0.65, 0.84, -0.19)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R7")
+mesh = SubResource("R16")
 
-[node name="Turned31" parent="." type="MeshInstance3D"]
+[node name="Turned55" parent="." type="MeshInstance3D"]
 position = Vector3(-0.65, 1.04, -0.19)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R8")
+mesh = SubResource("R17")
 
-[node name="Turned32" parent="." type="MeshInstance3D"]
+[node name="EmeraldShade" parent="." type="MeshInstance3D"]
 position = Vector3(-0.65, 1.24, -0.19)
 rotation = Vector3(0, 0, 1.5708)
 metadata/psx_disable = true
 cast_shadow = 0
-mesh = SubResource("R9")
+mesh = SubResource("R18")
 
-[node name="Turned33" parent="." type="MeshInstance3D"]
+[node name="Turned57" parent="." type="MeshInstance3D"]
 position = Vector3(-0.855, 1.24, -0.19)
 rotation = Vector3(0, 0, 1.5708)
 metadata/psx_disable = true
-mesh = SubResource("R10")
+mesh = SubResource("R19")
 
-[node name="Turned34" parent="." type="MeshInstance3D"]
+[node name="Turned58" parent="." type="MeshInstance3D"]
 position = Vector3(-0.445, 1.24, -0.19)
 rotation = Vector3(0, 0, 1.5708)
 metadata/psx_disable = true
-mesh = SubResource("R10")
+mesh = SubResource("R19")
 
-[node name="Banker35" parent="." type="OmniLight3D"]
+[node name="DeskGlow" parent="." type="OmniLight3D"]
 position = Vector3(-0.65, 1.105, -0.12)
 light_color = Color(1.0,0.7922,0.4706,1)
 light_energy = 1.14
 omni_range = 2.13
-shadow_enabled = false
+shadow_enabled = true
 
-[node name="Turned36" parent="." type="MeshInstance3D"]
+[node name="DeskLamp" parent="." type="StaticBody3D"]
+position = Vector3(-0.65, 1.21, -0.19)
+script = ExtResource("household")
+target_id = "DeskLamp"
+kind = 0
+active = true
+lamp_path = NodePath("../DeskGlow")
+shade_path = NodePath("../EmeraldShade")
+
+[node name="Collision61" parent="DeskLamp" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("R20")
+
+[node name="Turned62" parent="." type="MeshInstance3D"]
 position = Vector3(0.57, 0.854, -0.258)
 rotation = Vector3(0, 0, 0)
 metadata/psx_disable = true
-mesh = SubResource("R11")
+mesh = SubResource("R21")
 
-[node name="Print37" parent="." type="Label3D"]
+[node name="Print63" parent="." type="Label3D"]
 position = Vector3(0.55, 0.867, 0.035)
 rotation = Vector3(-1.5708, 0, 0)
 font = ExtResource("PT")

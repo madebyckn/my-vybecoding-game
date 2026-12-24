@@ -52,12 +52,14 @@ for s in [-1,1]:
 # Leafless lindens
 def twig(p,a,length,depth):
     x,y,z=p
-    q=(x+sin(a)*length,y+cos(a)*length,z+.24*sin(x))
-    art.tube(11,[p,((x+q[0])*.5+.09*sin(y*5),(y+q[1])*.5,z),q],[length*.044,length*.037,length*.026],6)
+    q=(x+sin(a)*length,y+cos(a)*length,z+.193*sin(x))
+    art.sweep(11,lambda t:(x+(q[0]-x)*t+.061*length*sin(pi*t)*sin(y*5),y+(q[1]-y)*t,z+(q[2]-z)*t+.04*sin(t*pi)),hh.np.linspace(length*.038,length*.021,6),5)
     if depth:
         for s in [-1,1]:twig(q,a+s*(.36+.14*cos(x*5)),length*.674,depth-1)
-for x in [-8.21,.66,7.77]:
-    twig((x,-8,-12.8),.05*sin(x),3.74,6)
+mount('Street')
+for x in [-8.21,1.29,7.77]:
+    twig((x,-8,-12.8),.06*sin(x),3.55,7)
+mount('Branches')
 for x in range(-15,16,5):
     for i in range(6):
         a=i*pi/3
