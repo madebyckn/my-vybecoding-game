@@ -19,6 +19,7 @@ var history_text: RichTextLabel
 var elapsed:=0.
 var waiting:=false
 var mentor:=false
+var panel_top:=530.
 var closed:=false
 var seen_watch: bool
 var memory_audio: AudioStream
@@ -26,9 +27,9 @@ var memory_audio: AudioStream
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
 	add_child(voice)
-	speaker=label_at("",Rect2(200,435,880,38),23,GOLD,true)
-	subtitle=label_at("",Rect2(115,490,1050,102),29,IVORY,true)
-	hint=label_at("",Rect2(40,659,1200,40),17,IVORY,true)
+	speaker=label_at("",Rect2(240,0,800,30),20,GOLD,true)
+	subtitle=label_at("",Rect2(224,0,832,66),24,IVORY,true)
+	hint=label_at("",Rect2(220,654,840,32),16,IVORY,true)
 	archive=PanelContainer.new()
 	put(archive,Rect2(160,78,960,540))
 	archive.mouse_filter=MOUSE_FILTER_STOP
@@ -65,6 +66,13 @@ func _read(key: String) -> void:
 	speaker.add_theme_color_override("font_color",GOLD if mentor else Color("aec6cf"))
 	subtitle.add_theme_color_override("font_color",Color("f4d99d") if mentor else IVORY)
 	subtitle.text=tr(line.text)
+	var width:=FONT.get_string_size(subtitle.text,HORIZONTAL_ALIGNMENT_LEFT,-1,24).x
+	var rows:=1 if width<825. else 2
+	var extra:=48 if not line.responses.is_empty() else 0
+	subtitle.size.y=34.*rows
+	subtitle.position.y=649.-extra-subtitle.size.y
+	speaker.position.y=subtitle.position.y-34.
+	panel_top=speaker.position.y-10.
 	subtitle.visible_characters=0
 	elapsed=0.
 	hint.text=tr("s5_next")+("   ✓" if auto else "")
@@ -78,20 +86,24 @@ func _read(key: String) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0,414,1280,306),Color("100e11"))
-	rule(336,424,608,GOLD if mentor else IVORY)
-	if mentor:
-		for side: float in [-1.,1.]:
-			var p:=Vector2(640+side*120,451)
-			draw_arc(p,7.,0.,TAU,32,GOLD,1.,true)
-			draw_circle(p,2.,GOLD)
+	if not line: return
+	var accent:=GOLD if mentor else Color("aec6cf")
+	var panel:=Rect2(198,panel_top,884,692.-panel_top)
+	draw_rect(panel,Color("160f10e0"))
+	draw_rect(panel,Color(accent,.42),false,1.)
+	for x in [452.,730.]:
+		draw_line(Vector2(x,panel_top+25),Vector2(x+98,panel_top+25),Color(accent,.6),1.)
+	if not line.responses.is_empty():
+		for x in [221.,645.]:
+			draw_rect(Rect2(x,606,414,44),Color(accent,.10))
+			draw_rect(Rect2(x,606,414,44),Color(accent,.36),false,1.)
 
 func _process(delta: float) -> void:
 	if not line or waiting or closed or archive.visible: return
 	elapsed+=delta
 	if mentor and not GameState.reduce_distortion:
-		subtitle.position.x=115.+sin(elapsed*2.)*.85
-	else: subtitle.position.x=115.
+		subtitle.position.x=224.+sin(elapsed*2.)*.85
+	else: subtitle.position.x=224.
 	var length:=tr(line.text).length()
 	var rate:=speed*(.84 if mentor else 1.)
 	subtitle.visible_characters=mini(length,int(elapsed*rate))
@@ -100,7 +112,7 @@ func _process(delta: float) -> void:
 		if answers.is_empty():
 			for response: DialogueResponse in line.responses:
 				if not response.is_allowed: continue
-				var rect:=Rect2(134+answers.size()*523,587,489,49)
+				var rect:=Rect2(221+answers.size()*424,606,414,44)
 				var b:=button_at("◇   "+tr(response.text),rect,_choose.bind(response))
 				answers.append(b)
 				hint.text="Tab   "+tr("s5_history")

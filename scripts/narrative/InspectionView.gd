@@ -14,6 +14,13 @@ var entrance: Tween
 var dial:=Control.new()
 var surface:=TextureRect.new()
 var controls: Label
+var title: Label
+
+func _outlined(label: Label) -> void:
+	label.add_theme_color_override("font_outline_color",Color("140e0bd9"))
+	label.add_theme_constant_override("outline_size",5)
+	label.add_theme_color_override("font_shadow_color",Color("120d09cc"))
+	label.add_theme_constant_override("shadow_offset_y",2)
 
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
@@ -60,8 +67,11 @@ func present(item: OfficeClue, known: bool) -> void:
 	pivot.add_child(prop)
 	prop.mark.visible=known
 	var data:=item.memory.clue
-	label_at(data.title,Rect2(782,215,450,102),34,GOLD)
+	title=label_at(data.title,Rect2(782,215,450,102),34,GOLD)
+	_outlined(title)
 	caption=label_at(data.surface_description,Rect2(782,334,418,245),24)
+	_outlined(caption)
+	_outlined(controls)
 	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	modulate.a=0.
 	entrance=create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -92,8 +102,9 @@ func conversation(active: bool) -> void:
 	dial.visible=not active
 	controls.visible=not active
 	surface.pivot_offset=Vector2(350,295)
-	surface.scale=Vector2.ONE*(.62 if active else 1.)
-	surface.position.y=-90. if active else 56.
+	title.visible=not active
+	surface.scale=Vector2.ONE*(.82 if active else 1.)
+	surface.position=Vector2(290,-30) if active else Vector2(42,56)
 
 func _process(delta: float) -> void:
 	if not prop: return
