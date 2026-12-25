@@ -17,6 +17,6 @@ clue = SubResource("Clue")
 text_key = "s5_watch_memory"
 dialogue = "watch"
 tint = Color(0.784,0.749,0.890, 1)
-desk_position = Vector3(0.265, 0.823, 0.299)
+desk_position = Vector3(-0.261, 0.823, -0.013)
 width = 0.086
 angle = -0.2
