@@ -1,0 +1,38 @@
+extends Resource
+## Dialogue Manager script. Keys resolve in the current locale when displayed.
+const TEXT := """
+~ intro
+s5_mentor: s5_small
+s5_andrey: s5_who
+s5_mentor: s5_work
+- s5_rest
+	s5_andrey: s5_window
+	=> END
+- s5_verify
+	if seen_watch
+		s5_andrey: s5_compare
+	else
+		s5_andrey: s5_pages
+	=> END
+
+~ photo
+s5_andrey: s5_photo_memory
+=> END
+
+~ letter
+s5_andrey: s5_letter_memory
+=> END
+
+~ notes
+s5_andrey: s5_notes_memory
+=> END
+
+~ watch
+s5_andrey: s5_watch_memory
+=> END
+
+~ mentor
+s5_mentor: s5_breathe
+=> END
+"""
+@export var voices: Dictionary[String, AudioStream] = {}

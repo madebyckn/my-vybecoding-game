@@ -713,3 +713,216 @@ msgstr "Pantry"
 
 msgid "FAULT43"
 msgstr "Faulty bulb"
+
+msgid "s5_inspect"
+msgstr "[E] Inspect"
+
+msgid "s5_ledger"
+msgstr "Appointment ledger"
+
+msgid "s5_ledger_desc"
+msgstr "Strange… I don’t remember booking anyone for this hour."
+
+msgid "s5_ledger_mark"
+msgstr "7:30 pm   •   return"
+
+msgid "s5_ledger_memory"
+msgstr "The nib left an impression beneath the erased line. A return visit at half past seven. No name."
+
+msgid "s5_photo"
+msgstr "An old photograph"
+
+msgid "s5_photo_desc"
+msgstr "The Summer Garden. The edges have faded as if the print spent years in a frame."
+
+msgid "s5_photo_mark"
+msgstr "Our usual place"
+
+msgid "s5_photo_memory"
+msgstr "The scent of wet linden. Someone holds the gate and waits for me to open my umbrella."
+
+msgid "s5_letter"
+msgstr "A sealed envelope"
+
+msgid "s5_letter_desc"
+msgstr "No stamp, no address. A single V pressed into red wax."
+
+msgid "s5_letter_mark"
+msgstr "Deliver by hand"
+
+msgid "s5_letter_memory"
+msgstr "The hall bell rang twice this morning. The stairs were empty by the time I opened the door."
+
+msgid "s5_notes"
+msgstr "Clinical notebook"
+
+msgid "s5_notes_desc"
+msgstr "My notes on disorders of sleep. The binding is new."
+
+msgid "s5_notes_mark"
+msgstr "Do not prompt"
+
+msgid "s5_notes_memory"
+msgstr "During a lecture the professor fell silent. In time we began to speak of our own fears."
+
+msgid "s5_watch"
+msgstr "Pocket watch"
+
+msgid "s5_watch_desc"
+msgstr "The case is warm. The hands have stopped at half past seven."
+
+msgid "s5_watch_mark"
+msgstr "A. V.   •   1891"
+
+msgid "s5_watch_memory"
+msgstr "A spring clicks. I used to wind the watch before evening consultations."
+
+msgid "s5_andrey"
+msgstr "Andrey"
+
+msgid "s5_mentor"
+msgstr "Mentor"
+
+msgid "s5_small"
+msgstr "You pay too much attention to details, Andrey."
+
+msgid "s5_who"
+msgstr "Who’s there?"
+
+msgid "s5_work"
+msgstr "Go on with your work. Your next patient will be here soon."
+
+msgid "s5_rest"
+msgstr "I need some rest."
+
+msgid "s5_verify"
+msgstr "I should check the other entries."
+
+msgid "s5_window"
+msgstr "I’ll open the window a little. It’s stifling in here."
+
+msgid "s5_compare"
+msgstr "Half past seven. The very time on my watch."
+
+msgid "s5_pages"
+msgstr "Yesterday’s page is intact. I’ll begin there."
+
+msgid "s5_breathe"
+msgstr "Breathe steadily, Andrey. You know this feeling."
+
+msgid "s5_day"
+msgstr "Thursday"
+
+msgid "s5_visits"
+msgstr "Appointments"
+
+msgid "s5_call"
+msgstr "House call"
+
+msgid "s5_consult"
+msgstr "Consultation"
+
+msgid "s5_sleep"
+msgstr "On sleep"
+
+msgid "s5_garden"
+msgstr "Summer Garden"
+
+msgid "s5_doctor"
+msgstr "Dr Vorontsov"
+
+msgid "s5_habit"
+msgstr "Observations"
+
+msgid "s5_rotate"
+msgstr "Mouse   Rotate      ·      Wheel   Zoom      ·      Hold RMB   Concentrate      ·      E / Esc   Close"
+
+msgid "s5_next"
+msgstr "E   Continue      ·      Space   Reveal line      ·      Tab   History      ·      A   Auto"
+
+msgid "s5_auto"
+msgstr "Auto"
+
+msgid "s5_history"
+msgstr "Dialogue history"
+
+msgid "s5_back"
+msgstr "Esc   Back"
+
+msgid "s5_journal"
+msgstr "A. V.   /   Private notebook"
+
+msgid "s5_sections0"
+msgstr "Notes"
+
+msgid "s5_sections1"
+msgstr "Objects"
+
+msgid "s5_sections2"
+msgstr "Memories"
+
+msgid "s5_sections3"
+msgstr "Patients"
+
+msgid "s5_empty"
+msgstr "No entries yet."
+
+msgid "s5_note"
+msgstr "Evening practice"
+
+msgid "s5_routine"
+msgstr "Air the study. Check the time before consultations. Allow a quarter of an hour between visits for notes.\n\nDuring an interview, resist the urge to fill a silence."
+
+msgid "s5_index"
+msgstr "J / Esc   Close"
+
+msgid "s5_list"
+msgstr "All clues"
+
+msgid "s5_unlock"
+msgstr "Unlock selected clue"
+
+msgid "s5_view"
+msgstr "Inspect object"
+
+msgid "s5_forget"
+msgstr "Reset discovered clues"
+
+msgid "s5_reset"
+msgstr "Reset narrative progress"
+
+msgid "s5_play"
+msgstr "Play selected dialogue"
+
+msgid "s5_replay"
+msgstr "Replay introduction"
+
+msgid "s5_speed"
+msgstr "Text speed"
+
+msgid "s5_volume"
+msgstr "Mentor volume"
+
+msgid "s5_summon"
+msgstr "Call the Mentor"
+
+msgid "s5_recall"
+msgstr "Play memory"
+
+msgid "s5_intro"
+msgstr "The erased entry"
+
+msgid "s5_done"
+msgstr "Done"
+
+msgid "CAT13"
+msgstr "Clues and objects"
+
+msgid "CAT14"
+msgstr "Dialogue"
+
+msgid "CAT15"
+msgstr "Memories"
+
+msgid "CAT16"
+msgstr "Mentor"

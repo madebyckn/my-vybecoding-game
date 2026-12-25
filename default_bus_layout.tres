@@ -1,5 +1,17 @@
 [gd_resource type="AudioBusLayout" format=3]
 
+[sub_resource type="AudioEffectLowPassFilter" id="Filter"]
+cutoff_hz = 7800.0
+
+[sub_resource type="AudioEffectReverb" id="Room"]
+room_size = 0.38
+damping = 0.76
+wet = 0.13
+
+[sub_resource type="AudioEffectStereoEnhance" id="Width"]
+pan_pullout = 1.08
+time_pullout_ms = 4.0
+
 [resource]
 bus/1/name = &"Ambience"
 bus/1/solo = false
@@ -31,3 +43,12 @@ bus/5/mute = false
 bus/5/bypass_fx = false
 bus/5/volume_db = 0.0
 bus/5/send = &"Master"
+bus/6/name = &"Mentor"
+bus/6/send = &"Voices"
+bus/6/volume_db = 0.0
+bus/6/effect/0/effect = SubResource("Filter")
+bus/6/effect/0/enabled = true
+bus/6/effect/1/effect = SubResource("Room")
+bus/6/effect/1/enabled = true
+bus/6/effect/2/effect = SubResource("Width")
+bus/6/effect/2/enabled = true

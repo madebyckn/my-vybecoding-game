@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/ClueData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/narrative/MemoryData.gd" id="2"]
+
+[sub_resource type="Resource" id="Clue"]
+script = ExtResource("1")
+id = "notes"
+title = "s5_notes"
+surface_description = "s5_notes_desc"
+true_description = "s5_notes_mark"
+
+[resource]
+script = ExtResource("2")
+id = "notes_trace"
+clue = SubResource("Clue")
+text_key = "s5_notes_memory"
+dialogue = "notes"
+tint = Color(0.698,0.792,0.745, 1)
+desk_position = Vector3(0.55, 0.86, 0.088)
+width = 0.255
+angle = 0.069

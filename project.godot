@@ -19,6 +19,7 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 
 [autoload]
 
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 EventBus="*res://scripts/autoload/EventBus.gd"
 GameState="*res://scripts/autoload/GameState.gd"
 SceneFlow="*res://scripts/autoload/SceneFlow.gd"

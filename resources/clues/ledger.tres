@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/ClueData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/narrative/MemoryData.gd" id="2"]
+
+[sub_resource type="Resource" id="Clue"]
+script = ExtResource("1")
+id = "ledger"
+title = "s5_ledger"
+surface_description = "s5_ledger_desc"
+true_description = "s5_ledger_mark"
+
+[resource]
+script = ExtResource("2")
+id = "ledger_trace"
+clue = SubResource("Clue")
+text_key = "s5_ledger_memory"
+dialogue = "intro"
+tint = Color(0.910,0.788,0.584, 1)
+desk_position = Vector3(-0.066, 0.823, 0.188)
+width = 0.364
+angle = -0.04

@@ -713,3 +713,216 @@ msgstr "Кладовая"
 
 msgid "FAULT43"
 msgstr "Неисправная лампочка"
+
+msgid "s5_inspect"
+msgstr "[E] Осмотреть"
+
+msgid "s5_ledger"
+msgstr "Журнал приёма"
+
+msgid "s5_ledger_desc"
+msgstr "Странно… Я не помню, чтобы записывал кого-то на это время."
+
+msgid "s5_ledger_mark"
+msgstr "19 ½   •   повторно"
+
+msgid "s5_ledger_memory"
+msgstr "Под стёртой строкой сохранился нажим пера. В половине восьмого назначен повторный приём. Имени нет."
+
+msgid "s5_photo"
+msgstr "Старая фотография"
+
+msgid "s5_photo_desc"
+msgstr "Летний сад. Снимок выцвел по краям, словно долго стоял в рамке."
+
+msgid "s5_photo_mark"
+msgstr "На прежнем месте"
+
+msgid "s5_photo_memory"
+msgstr "Запах мокрой липы. Кто-то придерживает калитку и ждёт, пока я открою зонт."
+
+msgid "s5_letter"
+msgstr "Запечатанный конверт"
+
+msgid "s5_letter_desc"
+msgstr "Нет ни марки, ни адреса. На красном сургуче оттиснута буква В."
+
+msgid "s5_letter_mark"
+msgstr "Передать лично"
+
+msgid "s5_letter_memory"
+msgstr "Утром в передней дважды звякнул колокольчик. На лестнице уже никого не было."
+
+msgid "s5_notes"
+msgstr "Врачебная тетрадь"
+
+msgid "s5_notes_desc"
+msgstr "Мои заметки о расстройствах сна. Переплёт недавно заменён."
+
+msgid "s5_notes_mark"
+msgstr "Не подсказывать"
+
+msgid "s5_notes_memory"
+msgstr "На лекции профессор долго молчал. В конце концов мы сами заговорили о том, чего боялись."
+
+msgid "s5_watch"
+msgstr "Карманные часы"
+
+msgid "s5_watch_desc"
+msgstr "Крышка тёплая. Стрелки стоят на половине восьмого."
+
+msgid "s5_watch_mark"
+msgstr "А. В.   •   1891"
+
+msgid "s5_watch_memory"
+msgstr "Слышится щелчок пружины. Я всегда заводил часы перед вечерним приёмом."
+
+msgid "s5_andrey"
+msgstr "Андрей"
+
+msgid "s5_mentor"
+msgstr "Наставник"
+
+msgid "s5_small"
+msgstr "Ты слишком много внимания уделяешь мелочам, Андрей."
+
+msgid "s5_who"
+msgstr "Кто здесь?"
+
+msgid "s5_work"
+msgstr "Продолжай работать. Скоро придёт следующий пациент."
+
+msgid "s5_rest"
+msgstr "Мне нужно отдохнуть."
+
+msgid "s5_verify"
+msgstr "Надо проверить остальные записи."
+
+msgid "s5_window"
+msgstr "Открою форточку. Здесь стало так душно."
+
+msgid "s5_compare"
+msgstr "Половина восьмого. И на моих часах то же время."
+
+msgid "s5_pages"
+msgstr "Вчерашняя страница на месте. Начну с неё."
+
+msgid "s5_breathe"
+msgstr "Дыши ровно, Андрей. Тебе знакомо это чувство."
+
+msgid "s5_day"
+msgstr "Четверг"
+
+msgid "s5_visits"
+msgstr "Часы приёма"
+
+msgid "s5_call"
+msgstr "Вызов на дом"
+
+msgid "s5_consult"
+msgstr "Консультация"
+
+msgid "s5_sleep"
+msgstr "О сне"
+
+msgid "s5_garden"
+msgstr "Летний сад"
+
+msgid "s5_doctor"
+msgstr "Доктору Воронцову"
+
+msgid "s5_habit"
+msgstr "Наблюдения"
+
+msgid "s5_rotate"
+msgstr "Мышь   Вращать      ·      Колесо   Масштаб      ·      ПКМ   Сосредоточиться      ·      E / Esc   Закрыть"
+
+msgid "s5_next"
+msgstr "E   Продолжить      ·      Пробел   Вся реплика      ·      Tab   История      ·      A   Авто"
+
+msgid "s5_auto"
+msgstr "Автоматически"
+
+msgid "s5_history"
+msgstr "История диалога"
+
+msgid "s5_back"
+msgstr "Esc   Назад"
+
+msgid "s5_journal"
+msgstr "А. В.   /   Личная тетрадь"
+
+msgid "s5_sections0"
+msgstr "Записи"
+
+msgid "s5_sections1"
+msgstr "Найденные предметы"
+
+msgid "s5_sections2"
+msgstr "Воспоминания"
+
+msgid "s5_sections3"
+msgstr "Пациенты"
+
+msgid "s5_empty"
+msgstr "Пока нет записей."
+
+msgid "s5_note"
+msgstr "Вечерний приём"
+
+msgid "s5_routine"
+msgstr "Проветрить кабинет. Сверить часы перед приёмом. Оставить между визитами четверть часа для записей.\n\nВо время беседы не спешить заполнять паузы."
+
+msgid "s5_index"
+msgstr "J / Esc   Закрыть"
+
+msgid "s5_list"
+msgstr "Список всех улик"
+
+msgid "s5_unlock"
+msgstr "Открыть выбранную улику"
+
+msgid "s5_view"
+msgstr "Осмотреть предмет"
+
+msgid "s5_forget"
+msgstr "Сбросить найденные улики"
+
+msgid "s5_reset"
+msgstr "Сбросить сюжетный прогресс"
+
+msgid "s5_play"
+msgstr "Запустить выбранный диалог"
+
+msgid "s5_replay"
+msgstr "Повторить вступительную сцену"
+
+msgid "s5_speed"
+msgstr "Скорость отображения текста"
+
+msgid "s5_volume"
+msgstr "Громкость голоса Наставника"
+
+msgid "s5_summon"
+msgstr "Вызвать голос Наставника"
+
+msgid "s5_recall"
+msgstr "Воспроизвести воспоминание"
+
+msgid "s5_intro"
+msgstr "Стёртая запись"
+
+msgid "s5_done"
+msgstr "Готово"
+
+msgid "CAT13"
+msgstr "Улики и предметы"
+
+msgid "CAT14"
+msgstr "Диалоги"
+
+msgid "CAT15"
+msgstr "Воспоминания"
+
+msgid "CAT16"
+msgstr "Наставник"

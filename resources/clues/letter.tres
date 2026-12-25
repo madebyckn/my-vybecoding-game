@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/ClueData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/narrative/MemoryData.gd" id="2"]
+
+[sub_resource type="Resource" id="Clue"]
+script = ExtResource("1")
+id = "letter"
+title = "s5_letter"
+surface_description = "s5_letter_desc"
+true_description = "s5_letter_mark"
+
+[resource]
+script = ExtResource("2")
+id = "letter_trace"
+clue = SubResource("Clue")
+text_key = "s5_letter_memory"
+dialogue = "letter"
+tint = Color(0.851,0.671,0.529, 1)
+desk_position = Vector3(-0.728, 0.81, 0.21)
+width = 0.315
+angle = -0.107

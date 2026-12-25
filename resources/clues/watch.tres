@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/core/ClueData.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/narrative/MemoryData.gd" id="2"]
+
+[sub_resource type="Resource" id="Clue"]
+script = ExtResource("1")
+id = "watch"
+title = "s5_watch"
+surface_description = "s5_watch_desc"
+true_description = "s5_watch_mark"
+
+[resource]
+script = ExtResource("2")
+id = "watch_trace"
+clue = SubResource("Clue")
+text_key = "s5_watch_memory"
+dialogue = "watch"
+tint = Color(0.784,0.749,0.890, 1)
+desk_position = Vector3(0.265, 0.823, 0.299)
+width = 0.086
+angle = -0.2
