@@ -74,6 +74,10 @@ func _ready() -> void:
 		await wait_seconds(2.)
 		await focus(false)
 		check(story.speech!=null and GameState.is_in_dialogue,"Memory")
+		if story.speech:
+			var is_intro:=story.speech.subtitle.text==tr("s5_small")
+			check(is_intro==(obj.target_id=="ledger"),"Mentor introduction belongs to ledger")
+			if is_intro: check(story.speech.voice.bus==&"Mentor","Mentor voice routing")
 		await key(KEY_SPACE)
 		if i==0 and story.speech:
 			await key(KEY_TAB)
@@ -93,6 +97,11 @@ func _ready() -> void:
 		check(obj.model.visible and obj.global_transform==origin and obj.memory.discovered(),"Restoration")
 		await inspect()
 		check(story.view!=null and story.view.revealed,"Repeat")
+		if obj.target_id=="ledger":
+			await focus(true)
+			await wait_seconds(2.)
+			await focus(false)
+			check(not story.speech,"Do not replay Mentor introduction")
 		await key(KEY_E)
 	check(GameState.clues_found.size()==5,"Deduplication")
 	var data:=story.serialize()

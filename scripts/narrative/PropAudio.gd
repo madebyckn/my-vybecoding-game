@@ -36,7 +36,14 @@ static func motion(id: String, part: String, opening: bool) -> AudioStream:
 	return CLICK
 
 
+# Only material sounds may enter SFX. The story folder also contains dialogue.
+static func is_effect(clip: AudioStream) -> bool:
+	if clip == null: return false
+	return clip == PAGE or clip.resource_path.begins_with(BASE) or clip.resource_path.begins_with("res://assets/audio/flat/")
+
+
 static func play(parent: Node, clip: AudioStream, db: float, pitch: float = 1.) -> void:
+	if not is_effect(clip): return
 	var sound := AudioStreamPlayer.new()
 	sound.bus = &"SFX"
 	sound.stream = clip

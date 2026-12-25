@@ -61,7 +61,8 @@ func _page(index: int) -> void:
 	paper_take(label_at("—   %02d   —"%(tab*2+2),Rect2(711,572,366,35),17,INK,true))
 	paper.queue_redraw()
 	if bookmark: bookmark.kill()
-	foley(preload("res://assets/audio/story/page.ogg"))
+	const PageAudio = preload("res://scripts/narrative/PropAudio.gd")
+	PageAudio.play(self, PageAudio.PAGE, 0.)
 	_turn(1.)
 	if not GameState.reduce_distortion:
 		bookmark=create_tween().set_trans(Tween.TRANS_SINE)

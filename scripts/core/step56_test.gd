@@ -30,6 +30,24 @@ func _ready() -> void:
 		check(sound.distant.playing and sound.distant.bus==&"Ambience","Outside event")
 	check(Foley.contact("cup")!=Foley.contact("wine"),"Porcelain and glass")
 	var story:OfficeStory=$OfficeStory
+	var dialogue:=preload("res://resources/dialogue/office.tres")
+	var count_before:=get_child_count()
+	for voice:AudioStream in dialogue.voices.values():
+		Foley.play(self,voice,-12.)
+	check(get_child_count()==count_before,"No dialogue allowed through inspection audio")
+	var objects:=story.items.duplicate()
+	for id:String in preload("res://scripts/narrative/HouseholdItems.gd").PLACES:
+		objects.append(get_node(id))
+	for item:OfficeClue in objects:
+		story._inspect(null,item)
+		check(story.speech==null,"Unexpected speech on pickup "+item.target_id)
+		check(Foley.is_effect(Foley.contact(item.target_id)),"Pickup sound "+item.target_id)
+		for part:String in story.view.prop.joints:
+			for opening:bool in [true,false]:
+				check(Foley.is_effect(Foley.motion(item.target_id,part,opening)),"Mechanism sound "+part)
+		story._close()
+		await get_tree().process_frame
+	print("Inspection audio checked: ",objects.size()," props, ",dialogue.voices.size()," excluded voices")
 	story._inspect(null,$locket)
 	story.view.prop.activate("lid")
 	await get_tree().create_timer(.1).timeout
