@@ -28,6 +28,7 @@ func _ready() -> void:
 	var torch: SpotLight3D = $Player/Head/Camera3D/Flashlight
 	torch.light_energy = 1.35
 	FlatAudio.ambience(self)
+	add_child(preload("res://scripts/core/house_audio.gd").new())
 	_wall_tick = FlatAudio.source($Minute, FlatAudio.TICK, -12.0, 5.0)
 	_prepare_evening()
 	var sanity := SanityController.new()
