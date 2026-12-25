@@ -695,6 +695,7 @@ func _inlay(tile:int, pos:Vector3, size:Vector2, round_cut:bool=false)->MeshInst
 			surface.add_vertex(Vector3(p.x*size.x,p.y*size.y,0))
 	var panel:=MeshInstance3D.new()
 	panel.mesh=surface.commit()
+	panel.set_meta("print_tile",tile)
 	var paint:=StandardMaterial3D.new()
 	paint.albedo_texture=preload("res://assets/textures/atelier/miniatures.png")
 	paint.roughness=.64

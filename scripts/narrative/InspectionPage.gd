@@ -7,6 +7,12 @@ const RED=Color("893e31")
 var kind:String
 var key:String
 var back:bool
+var distress:=0
+func stain(level:int)->void:
+	if distress==level: return
+	distress=level
+	queue_redraw()
+	(get_viewport() as SubViewport).render_target_update_mode=SubViewport.UPDATE_ONCE
 
 func _notification(what:int)->void:
 	if what==NOTIFICATION_TRANSLATION_CHANGED and is_inside_tree():
@@ -14,6 +20,14 @@ func _notification(what:int)->void:
 		(get_viewport() as SubViewport).render_target_update_mode=SubViewport.UPDATE_ONCE
 
 func line(text:String,y:float,points:int=37,color:Color=INK)->void:
+	if distress>=2:
+		if text=="17 / IX": text="31 / II"
+		elif text=="19 / IX": text="17 / IX"
+		elif text=="III     IV     VI": text="VI     IV     III"
+		elif text.is_valid_int(): text="0" if kind=="book" else "17"
+		if distress>=3:
+			if kind=="book" and y in [279.,330.]: y=609.-y
+			elif kind!="book" and y in [279.,618.]: y=897.-y
 	draw_set_transform_matrix(Transform2D(Vector2(1,-.025),Vector2(-.17,1),Vector2(0,y)))
 	draw_string(FONT,Vector2(45,0),tr(text),HORIZONTAL_ALIGNMENT_CENTER,510,points,color)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
@@ -39,6 +53,11 @@ func _draw()->void:
 		draw_line(Vector2(56,y),Vector2(544,y),Color("9669428c"),1.3)
 	var margin:=493 if back else 107
 	draw_line(Vector2(margin,118),Vector2(margin,695),Color("983a3277"),2.)
+	if distress>0:
+		for i in 31:
+			var p:=Vector2(edge+side*(62.+i*4.),685.+22.*sin(i*.61))
+			draw_circle(p,(32-i)*distress*.43,Color(.09,.014,.021,.19))
+		if distress>=3: line("D57_line_"+kind,506 if kind=="book" else 542,31,RED)
 	if kind=="book":
 		var stanza:=("poem_back" if back else "poem_front")+key
 		line("•    •    •",126,34,RED)

@@ -1298,3 +1298,141 @@ msgstr "The watch runs slow."
 
 msgid "poem_end"
 msgstr "End of the volume"
+
+msgid "D57_title"
+msgstr "Object distortions"
+
+msgid "D57_object"
+msgstr "Object"
+
+msgid "D57_stage"
+msgstr "Stage"
+
+msgid "D57_effect"
+msgstr "Distortion"
+
+msgid "D57_force"
+msgstr "Trigger"
+
+msgid "D57_repeat"
+msgstr "Replay"
+
+msgid "D57_reset"
+msgstr "Reset object"
+
+msgid "D57_freeze"
+msgstr "Freeze effect"
+
+msgid "D57_disable"
+msgstr "Disable automatic object distortions"
+
+msgid "D57_keys"
+msgstr "R · Replay   T · Freeze   X · Reset   Esc · Back"
+
+msgid "D57_normal"
+msgstr "Undistorted    R · Replay    Esc · Back"
+
+msgid "D57_frozen"
+msgstr "Frozen    T · Resume    X · Reset    Esc · Back"
+
+msgid "D57_both"
+msgstr "Full composition"
+
+msgid "D57_stain"
+msgstr "Ink veins"
+
+msgid "D57_watch"
+msgstr "Backwards movement"
+
+msgid "D57_locket"
+msgstr "Fleeting gaze"
+
+msgid "D57_ledger"
+msgstr "Phantom appointment"
+
+msgid "D57_notes"
+msgstr "Missing night"
+
+msgid "D57_book"
+msgstr "Displaced verses"
+
+msgid "D57_drug"
+msgstr "Rising sediment"
+
+msgid "D57_scent"
+msgstr "Breathing glass"
+
+msgid "D57_ink"
+msgstr "Shadows in ink"
+
+msgid "D57_matches"
+msgstr "Charred matches"
+
+msgid "D57_box"
+msgstr "Well beneath velvet"
+
+msgid "D57_pen"
+msgstr "Ascending ink"
+
+msgid "D57_razor"
+msgstr "Alien engraving"
+
+msgid "D57_letter"
+msgstr "Unaddressed letter"
+
+msgid "D57_recipe"
+msgstr "The extra line"
+
+msgid "D57_photo"
+msgstr "Erased face"
+
+msgid "D57_portrait"
+msgstr "Gaze from the past"
+
+msgid "D57_clock"
+msgstr "Diverging hands"
+
+msgid "D57_record"
+msgstr "Slipping grooves"
+
+msgid "D57_mirror"
+msgstr "Another reflection"
+
+msgid "D57_cup"
+msgstr "Ripples in the cup"
+
+msgid "D57_line_ledger"
+msgstr "Unscheduled. Again."
+
+msgid "D57_line_notes"
+msgstr "I never slept."
+
+msgid "D57_line_book"
+msgstr "The echo reads along."
+
+msgid "D57_line_pen"
+msgstr "Again…"
+
+msgid "D57_line_letter"
+msgstr "To whom do I write?"
+
+msgid "D57_line_recipe"
+msgstr "Until dawn."
+
+msgid "D57_line_photo"
+msgstr "31 · II · 1891"
+
+msgid "D57_line_portrait"
+msgstr "Do not turn."
+
+msgid "D57_line_box"
+msgstr "Deeper"
+
+msgid "D57_steel"
+msgstr "Not mine"
+
+msgid "D57_missing"
+msgstr "… … …"
+
+msgid "D57_silence"
+msgstr "SILENCE"

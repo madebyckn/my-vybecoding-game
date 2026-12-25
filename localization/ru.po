@@ -1298,3 +1298,141 @@ msgstr "Часы отстают."
 
 msgid "poem_end"
 msgstr "Конец тетради"
+
+msgid "D57_title"
+msgstr "Искажения предметов"
+
+msgid "D57_object"
+msgstr "Предмет"
+
+msgid "D57_stage"
+msgstr "Стадия"
+
+msgid "D57_effect"
+msgstr "Искажение"
+
+msgid "D57_force"
+msgstr "Вызвать"
+
+msgid "D57_repeat"
+msgstr "Повторить"
+
+msgid "D57_reset"
+msgstr "Сбросить предмет"
+
+msgid "D57_freeze"
+msgstr "Заморозить эффект"
+
+msgid "D57_disable"
+msgstr "Отключить автоматические искажения предметов"
+
+msgid "D57_keys"
+msgstr "R · Повтор   T · Стоп-кадр   X · Сброс   Esc · Назад"
+
+msgid "D57_normal"
+msgstr "Без искажений    R · Повтор    Esc · Назад"
+
+msgid "D57_frozen"
+msgstr "Стоп-кадр    T · Продолжить    X · Сброс    Esc · Назад"
+
+msgid "D57_both"
+msgstr "Все эффекты предмета"
+
+msgid "D57_stain"
+msgstr "Жилки чернил"
+
+msgid "D57_watch"
+msgstr "Обратный ход"
+
+msgid "D57_locket"
+msgstr "Ускользающий взгляд"
+
+msgid "D57_ledger"
+msgstr "Несуществующий приём"
+
+msgid "D57_notes"
+msgstr "Пропущенная ночь"
+
+msgid "D57_book"
+msgstr "Перепутанные строки"
+
+msgid "D57_drug"
+msgstr "Восходящая взвесь"
+
+msgid "D57_scent"
+msgstr "Дыхание стекла"
+
+msgid "D57_ink"
+msgstr "Тени в чернилах"
+
+msgid "D57_matches"
+msgstr "Обугленные спички"
+
+msgid "D57_box"
+msgstr "Колодец под бархатом"
+
+msgid "D57_pen"
+msgstr "Чернила против тяжести"
+
+msgid "D57_razor"
+msgstr "Чужая гравировка"
+
+msgid "D57_letter"
+msgstr "Письмо без адресата"
+
+msgid "D57_recipe"
+msgstr "Лишняя строка"
+
+msgid "D57_photo"
+msgstr "Стертое лицо"
+
+msgid "D57_portrait"
+msgstr "Взгляд из прошлого"
+
+msgid "D57_clock"
+msgstr "Расходящиеся стрелки"
+
+msgid "D57_record"
+msgstr "Смещённые дорожки"
+
+msgid "D57_mirror"
+msgstr "Чужое отражение"
+
+msgid "D57_cup"
+msgstr "Круги в чашке"
+
+msgid "D57_line_ledger"
+msgstr "Без очереди. Снова."
+
+msgid "D57_line_notes"
+msgstr "Я не смыкал глаз."
+
+msgid "D57_line_book"
+msgstr "И эхо читает за мной."
+
+msgid "D57_line_pen"
+msgstr "Ещё…"
+
+msgid "D57_line_letter"
+msgstr "Кому я пишу?"
+
+msgid "D57_line_recipe"
+msgstr "До рассвета."
+
+msgid "D57_line_photo"
+msgstr "31 · II · 1891"
+
+msgid "D57_line_portrait"
+msgstr "Не оборачивайся."
+
+msgid "D57_line_box"
+msgstr "Глубже"
+
+msgid "D57_steel"
+msgstr "Не моё"
+
+msgid "D57_missing"
+msgstr "… … …"
+
+msgid "D57_silence"
+msgstr "ТИШИНА"

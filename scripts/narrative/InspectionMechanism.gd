@@ -454,13 +454,13 @@ func _jewels()->void:
 		_box(.469*s,0,0,.065,.641,.358,"58281b",HIDE)
 		for y:float in [-.235,.235]:
 			_screw(.474*s,y,.219,.013)
-	_box(0,0,-.163,.91,.58,.022,JADE,HIDE)
+	_box(0,0,-.163,.91,.58,.022,JADE,HIDE).set_meta("well",true)
 	_box(0,0,-.145,.59,.32,.013,IVORY,PAPER).rotation.z=.12
 	_print("А. В.    17 / IX",0,0,-.134,.059).rotation=Vector3(0,0,.12)
 	var start:=get_child_count()
 	_box(0,0,.024,.896,.571,.047,WINE,preload("res://assets/textures/psx/velvet.png"))
 	for i in 13:
-		_oval((i-6)*.065,0,.043,.076,.536,.052,"6b1527" if i%2 else "551429")
+		_oval((i-6)*.065,0,.043,.076,.536,.052,"6b1527" if i%2 else "551429").set_meta("velvet",i)
 	for signum:float in [-1.,1.]:
 		_box(.217*signum,0,.079,.014,.559,.074,BRONZE)
 		_box(.327*signum,0,.078,.218,.011,.065,GOLD)
@@ -585,6 +585,7 @@ func _book()->void:
 			paper.render_target_update_mode=SubViewport.UPDATE_ONCE
 			add_child(paper)
 			var ink:=preload("res://scripts/narrative/InspectionPage.gd").new()
+			ink.name="Inscription"
 			ink.kind=kind
 			ink.key=key
 			ink.back=face.get_meta("side")<0.

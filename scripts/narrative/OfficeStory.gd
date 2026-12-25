@@ -20,6 +20,7 @@ var player: FirstPersonPlayer
 var hud: CanvasLayer
 var book: Casebook
 var view: InspectionView
+var distortions:=preload("res://scripts/horror/ObjectDistortions.gd").new()
 var speech: InnerDialogue
 var script_data: DialogueResource
 var speed:=34.
@@ -67,6 +68,8 @@ func _ready() -> void:
 	history.assign(GameState.get_flag("office/history",[]))
 	script_data=DialogueManager.create_resource_from_text(Office.TEXT) as DialogueResource
 	if panel: _debug_menu()
+	add_child(distortions)
+	distortions.setup(self,get_parent().get_node("SanityController"))
 
 func _resize() -> void:
 	var area:=get_viewport().get_visible_rect().size
@@ -97,6 +100,7 @@ func _inspect(_who: Node, obj: OfficeClue, debug: bool=false) -> void:
 	view=InspectionView.new()
 	root.add_child(view)
 	view.present(obj,obj.memory.discovered() and not preview)
+	distortions.attach(view,preview)
 	if DISCOVERY.has(obj.target_id):
 		if not preview and obj.target_id in details: view.discovery.text="detail_"+obj.target_id
 		view.prop.settled.connect(_detail.bind(view))
@@ -113,6 +117,7 @@ func _detail(part:String,opened:bool,source:InspectionView)->void:
 func _close() -> void:
 	if not modal: return
 	if view and is_instance_valid(view.target):
+		distortions.clear_effect()
 		InspectionView.Foley.play(self, InspectionView.Foley.contact(view.target.target_id), -10., .9)
 	var changed:=view!=null and not preview and before_inspection!=serialize()
 	_restore_control()
@@ -126,6 +131,7 @@ func _restore_control() -> void:
 		speech.queue_free()
 		speech=null
 	if view:
+		distortions.detach()
 		var obj:=view.target
 		if is_instance_valid(obj):
 			obj.inspecting=false
@@ -146,7 +152,7 @@ func _exit_tree() -> void:
 	if modal: _restore_control()
 
 func _process(delta: float) -> void:
-	if not view or speech: return
+	if not view or speech or distortions.manual: return
 	var obj:=view.target
 	if not is_instance_valid(obj):
 		_close()
@@ -204,6 +210,9 @@ func _notify(key: String) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.echo: return
+	if view and not speech and distortions.handle(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not modal:
 		if panel and panel.visible: return
 		if GameState.is_player_input_locked or GameState.is_in_cutscene or GameState.is_in_dialogue: return
