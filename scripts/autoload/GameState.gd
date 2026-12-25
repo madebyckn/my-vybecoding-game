@@ -60,6 +60,7 @@ var blood_amount: float = 0.0:
 			blood_amount = next
 			blood_amount_changed.emit(next)
 
+var auto_flicker: bool = true
 var reduce_distortion: bool = false:
 	set(value):
 		reduce_distortion = value

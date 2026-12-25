@@ -69,24 +69,46 @@ func _automatic_lighting(logic: SanityController) -> void:
 	await get_tree().create_timer(.25).timeout
 	_check(not $BedsideLamp.active and $BedsideGlow.light_energy==0.,"Manual off")
 	var totals: Array[int]=[]
-	for sanity: float in [100.,80.,10.]:
+	var camera:=logic.state.camera
+	camera.global_position=Vector3(-3.,1.65,-2.)
+	camera.look_at(Vector3(-3.,2.,-5.))
+	for stage: int in 6:
 		lighting.rng.seed=4301
 		logic.restore()
-		GameState.sanity=sanity
+		logic.select_stage(stage)
 		# Isolate the lighting schedule from unrelated ambient story events.
 		logic.manager.next=INF
 		var count:=0
 		var dimmed:=false
+		var last:=0
+		var energy: Dictionary[String,float]={}
+		for id: String in lighting.sources: energy[id]=lighting.sources[id].light_energy
 		for i: int in 2400:
 			var idle:=lighting.auto_target.is_empty()
 			logic._process(.05)
-			if idle and not lighting.auto_target.is_empty(): count+=1
-			if not lighting.colors.is_empty(): dimmed=true
+			if idle and not lighting.auto_target.is_empty():
+				count+=1
+				var wait: Vector2=lighting.WAITS[stage]
+				var interval: float=(i+1-last)*.05
+				_check(interval>=wait.x and interval<=wait.y+.05,"Interval stage "+str(stage))
+				last=i+1
+				_check(lighting.auto_target in ["Pendant875","Desk846/DeskGlow"],"Wrong room")
+			for id: String in lighting.colors:
+				if lighting.sources[id].light_energy<energy[id]: dimmed=true
+			if not idle and lighting.auto_target.is_empty():
+				for id: String in energy:
+					_check(lighting.sources[id].light_energy==energy[id],"Energy drift "+id)
 			_check(lighting.auto_target!="BedsideGlow" and $BedsideGlow.light_energy==0.,"Off lamp selected")
 		totals.append(count)
-		_check(dimmed==(sanity<100.),"Unexpected lamp modulation")
-	_check(totals[0]==0 and totals[1]>0 and totals[2]>totals[1],"Flicker rate")
+		_check(dimmed==(stage>0),"Unexpected lamp modulation")
+	_check(totals[0]==0 and totals[1]>0 and totals[5]>totals[3] and totals[3]>totals[1],"Flicker rate")
 	_check(not logic.manager.trigger(logic.manager.events[3]),"Bedside event overrode player switch")
 	logic.restore()
 	_check(lighting.colors.is_empty() and not $BedsideLamp.active,"Flicker reset")
-	print("Auto flicker / 120 s at sanity 100, 80, 10: ",totals)
+	GameState.auto_flicker=false
+	logic.select_stage(5)
+	lighting.tick(90.,true,camera)
+	_check(lighting.auto_target.is_empty(),"Flicker opt out")
+	GameState.auto_flicker=true
+	logic.restore()
+	print("Auto flicker / 120 s stages 0–5: ",totals)

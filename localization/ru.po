@@ -698,3 +698,15 @@ msgstr "Прикроватная лампа"
 
 msgid "MANUAL_CEILING43"
 msgstr "Ручное управление потолком"
+
+msgid "AUTO_LIGHT43"
+msgstr "Автоматическое мерцание"
+
+msgid "LIGHT_WAIT43"
+msgstr "Следующее мерцание через %d секунд"
+
+msgid "LIGHT_INFO43"
+msgstr "Текущая стадия: %d   •   Текущая комната: %s\nПоследняя мерцавшая лампа: %s\n%s"
+
+msgid "PANTRY43"
+msgstr "Кладовая"

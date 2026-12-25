@@ -154,7 +154,8 @@ func _exit_tree() -> void:
 
 func _process(delta: float) -> void:
 	time += delta
+	lights.release_energy()
 	manager.tick(delta)
 	var automatic:=manager.automatic and not GameState.is_player_input_locked and not GameState.is_in_cutscene and not GameState.is_in_dialogue
-	lights.tick(delta,manager.frequency if automatic else 0.,state.camera.global_position)
+	lights.tick(delta,automatic and manager.frequency>0.,state.camera)
 	state.perceive(time,delta)

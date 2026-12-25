@@ -698,3 +698,15 @@ msgstr "Bedside lamp"
 
 msgid "MANUAL_CEILING43"
 msgstr "Manual ceiling control"
+
+msgid "AUTO_LIGHT43"
+msgstr "Automatic flicker"
+
+msgid "LIGHT_WAIT43"
+msgstr "Next flicker in %d seconds"
+
+msgid "LIGHT_INFO43"
+msgstr "Current stage: %d   •   Current room: %s\nLast flickering lamp: %s\n%s"
+
+msgid "PANTRY43"
+msgstr "Pantry"

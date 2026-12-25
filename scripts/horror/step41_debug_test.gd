@@ -241,6 +241,11 @@ func _environment_controls(logic: SanityController) -> void:
 		_check(is_equal_approx(arch.rise,1.2),"Return to current stage")
 		logic.select_stage(stage)
 		await _pick(panel.category,12)
+		_check(panel.light_info.text.contains("Текущая стадия" if stage==0 else "Current stage"),"Flicker diagnostics")
+		await _click("AUTO_LIGHT43")
+		_check(not GameState.auto_flicker,"Disable automatic flicker")
+		await _click("AUTO_LIGHT43")
+		_check(GameState.auto_flicker,"Enable automatic flicker")
 		for key: String in ["FREQ_LIGHT43","POWER43","DURATION43"]:
 			await _click(key)
 		_check(lights.duration>3.9 and lights.intensity<.6 and lights.frequency>1.2,"Flicker settings")

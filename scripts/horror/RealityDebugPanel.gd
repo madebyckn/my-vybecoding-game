@@ -6,6 +6,8 @@ var lights: Lighting
 var rooms:=OptionButton.new()
 var lamps:=OptionButton.new()
 var flicker: CheckBox
+var auto_light: CheckBox
+var light_info: Label
 var manual_ceiling: CheckBox
 var ceiling: HSlider
 var speed_slider: HSlider
@@ -188,6 +190,18 @@ func _build_lights() -> void:
 		controls=_line()
 		_button(key,_lighting_action.bind(key))
 	controls=null
+	auto_light=_check("AUTO_LIGHT43",GameState.auto_flicker,func(v: bool) -> void: GameState.auto_flicker=v)
+	light_info=_label(_line(),"")
+
+
+func _light_status() -> void:
+	auto_light.set_pressed_no_signal(GameState.auto_flicker)
+	var previous: String="—"
+	if not lights.last_lamp.is_empty(): previous=tr(lights.last_room)+" / "+tr(lights.last_lamp)
+	var wait_text: String="—"
+	if is_finite(lights.next_in) and GameState.auto_flicker and logic.manager.automatic and logic.manager.frequency>0.:
+		wait_text=tr("LIGHT_WAIT43")%ceili(lights.next_in)
+	light_info.text=tr("LIGHT_INFO43")%[GameState.apartment_stage,tr(lights.current_room),previous,wait_text]
 
 
 func _range(key: String, low: float, high: float, step: float, start: float, change: Callable) -> HSlider:
@@ -288,6 +302,7 @@ func _process(delta: float) -> void:
 		arch.pose_ceiling()
 		if arch.rise==target: direction=0.
 	if visible and category.selected==11: _sync_height()
+	if visible and category.selected==12: _light_status()
 
 
 func _line() -> HBoxContainer:
