@@ -41,13 +41,13 @@ func _ready() -> void:
 	cam.environment=Environment.new()
 	cam.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	cam.environment.ambient_light_color=Color("fef4dd")
-	cam.environment.ambient_light_energy=.8
+	cam.environment.ambient_light_energy=.54
 	viewport.add_child(pivot)
 	for angle: float in [-24.,145.]:
 		var lamp:=DirectionalLight3D.new()
 		viewport.add_child(lamp)
 		lamp.rotation_degrees=Vector3(-23,angle,0)
-		lamp.light_energy=1.35
+		lamp.light_energy=1.08
 	surface.texture=viewport.get_texture()
 	surface.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	put(surface,Rect2(42,56,700,590))
@@ -63,9 +63,13 @@ func present(item: OfficeClue, known: bool) -> void:
 	zoom=1.
 	pivot.basis=Basis.IDENTITY
 	prop=OfficeProp.new()
-	prop.build(item.memory)
+	prop.build(item.memory,true)
 	pivot.add_child(prop)
-	prop.mark.visible=known
+	if item.supports_focus: prop.mark.visible=known
+	else:
+		dial.hide()
+		controls.text="object_controls"
+		pivot.rotation=Vector3(.16,-.21,0) if prop.upright else Vector3.ZERO
 	var data:=item.memory.clue
 	title=label_at(data.title,Rect2(782,215,450,102),34,GOLD)
 	_outlined(title)
@@ -92,6 +96,7 @@ func update_focus(amount: float) -> void:
 	mat.set_shader_parameter("tint",shift)
 	mat.set_shader_parameter("focus",amount)
 	mat.set_shader_parameter("echo_gain",0. if GameState.reduce_distortion else amount)
+	if not target.supports_focus: return
 	prop.mark.visible=revealed or progress>.24
 	prop.mark.modulate.a=1. if revealed else smoothstep(.24,1.,progress)
 	if revealed: caption.text=target.memory.text_key
@@ -109,7 +114,8 @@ func conversation(active: bool) -> void:
 func _process(delta: float) -> void:
 	if not prop: return
 	var fit:=minf(1.15, .99/prop.height)
-	if target.target_id=="watch": fit=.81
+	if target.target_id=="watch": fit=.78
+	if not target.supports_focus: fit=1.07/prop.bounds.size.length()
 	var factor:=lerpf(prop.scale.x,fit*zoom,1.-exp(-15.*delta))
 	prop.scale=Vector3.ONE*factor
 

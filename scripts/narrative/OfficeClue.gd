@@ -11,7 +11,7 @@ func install(data: MemoryData) -> void:
 	name=target_id
 	prompt_text="s5_inspect"
 	focus_hold_duration=1.9
-	supports_focus=true
+	supports_focus=not data.id.is_empty()
 	collision_layer=2
 	collision_mask=0
 	model=OfficeProp.new()
@@ -24,8 +24,16 @@ func install(data: MemoryData) -> void:
 	var shape:=BoxShape3D.new()
 	shape.size=Vector3(maxf(.12,data.width),.035+data.width*model.depth,maxf(.12,model.height*data.width))
 	var hit:=CollisionShape3D.new()
+	if not supports_focus:
+		collision_layer=8
+		var dims:=model.bounds.size*data.width
+		if model.upright:
+			model.rotation.x=0.
+			position.y=data.desk_position.y+dims.y*.5
+		else: dims=Vector3(dims.x,dims.z,dims.y)
+		shape.size=dims.max(Vector3(.034,.019,.034))
 	hit.shape=shape
-	hit.position.y=.016
+	hit.position.y=.016 if supports_focus else 0.
 	add_child(hit)
 
 func set_focus_held(held: bool, delta: float, interactor: Node) -> void:

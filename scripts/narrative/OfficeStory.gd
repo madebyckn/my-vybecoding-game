@@ -44,6 +44,8 @@ func _ready() -> void:
 		get_parent().get_node("Desk846").add_child(obj)
 		obj.interacted.connect(_inspect.bind(obj))
 		items.append(obj)
+	preload("res://scripts/narrative/HouseholdItems.gd").install(get_parent(),_inspect)
+	player._ray.collision_mask|=8
 	add_child(root)
 	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	root.size=Vector2(1280,720)
@@ -87,7 +89,7 @@ func _inspect(_who: Node, obj: OfficeClue, debug: bool=false) -> void:
 	before_inspection=serialize()
 	obj.inspecting=true
 	obj.model.hide()
-	if not preview: GameState.discover_clue(obj.target_id)
+	if not preview and obj.supports_focus: GameState.discover_clue(obj.target_id)
 	view=InspectionView.new()
 	root.add_child(view)
 	view.present(obj,obj.memory.discovered() and not preview)
@@ -133,6 +135,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(obj):
 		_close()
 		return
+	if not obj.supports_focus: return
 	var held:=Input.is_action_pressed("focus") and (preview or obj.memory.available())
 	var amount:=obj.concentrate(held,delta,player)
 	view.update_focus(amount)

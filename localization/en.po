@@ -944,3 +944,174 @@ msgstr "Save missing or damaged"
 
 msgid "S51_KEYS"
 msgstr "In game     F5   Save     ·     F9   Load     ·     F8   Load autosave"
+
+msgid "item_pen"
+msgstr "Fountain pen"
+
+msgid "desc_pen"
+msgstr "The nib catches on the paper. I know this hand even in the dark."
+
+msgid "item_ink"
+msgstr "Inkwell"
+
+msgid "desc_ink"
+msgstr "The seam has blackened again. I should clean it with spirit."
+
+msgid "item_spec"
+msgstr "Spectacles"
+
+msgid "desc_spec"
+msgstr "I take these off when someone starts searching for words."
+
+msgid "item_key"
+msgstr "Brass key"
+
+msgid "desc_key"
+msgstr "I left the lock behind when I moved. Somehow I kept the key."
+
+msgid "item_fork"
+msgstr "Tuning fork"
+
+msgid "desc_fork"
+msgstr "I hold it to my ear. Even as it fades I expect another note."
+
+msgid "item_seal"
+msgstr "Seal stamp"
+
+msgid "desc_seal"
+msgstr "Wax has caught in the curl of my monogram."
+
+msgid "item_locket"
+msgstr "Locket"
+
+msgid "desc_locket"
+msgstr "I remember the cold of this chain against my wrist."
+
+msgid "item_scent"
+msgstr "Perfume flacon"
+
+msgid "desc_scent"
+msgstr "Violets again. I thought the scent had faded."
+
+msgid "item_comb"
+msgstr "Hair comb"
+
+msgid "desc_comb"
+msgstr "One tooth is shorter. I remember watching it being filed down."
+
+msgid "item_box"
+msgstr "Jewel casket"
+
+msgid "desc_box"
+msgstr "The hinges squeak. I keep forgetting the oil."
+
+msgid "item_portrait"
+msgstr "Family print"
+
+msgid "desc_portrait"
+msgstr "I stood behind the photographer. Only a shadow made the print."
+
+msgid "item_cup"
+msgstr "Teacup"
+
+msgid "desc_cup"
+msgstr "I always turn the chip away from my lips."
+
+msgid "item_matches"
+msgstr "Matches"
+
+msgid "desc_matches"
+msgstr "Three left. Enough for my evening."
+
+msgid "item_knife"
+msgstr "Bread knife"
+
+msgid "desc_knife"
+msgstr "Father taught me to cut bread thin enough to see the light through it."
+
+msgid "item_wine"
+msgstr "Glass bottle"
+
+msgid "desc_wine"
+msgstr "I keep water here. The cork still smells of wine."
+
+msgid "item_recipe"
+msgstr "Folded note"
+
+msgid "desc_recipe"
+msgstr "I wrote the quantities on the back of a pharmacy bill."
+
+msgid "item_bird"
+msgstr "Porcelain bird"
+
+msgid "desc_bird"
+msgstr "How many times have I mended that wing?"
+
+msgid "item_record"
+msgstr "Gramophone record"
+
+msgid "desc_record"
+msgstr "I know where the needle skips a bar of the waltz."
+
+msgid "item_candle"
+msgstr "Candlestick"
+
+msgid "desc_candle"
+msgstr "I leave the wax in place. It keeps the candle upright."
+
+msgid "item_book"
+msgstr "Poetry volume"
+
+msgid "desc_book"
+msgstr "I marked the page with a steamer ticket."
+
+msgid "item_clock"
+msgstr "Travel clock"
+
+msgid "desc_clock"
+msgstr "On journeys I wrapped it in a scarf so I could sleep."
+
+msgid "item_gloves"
+msgstr "Kid gloves"
+
+msgid "desc_gloves"
+msgstr "I can still feel the damp in the fingertips."
+
+msgid "item_card"
+msgstr "Calling card"
+
+msgid "desc_card"
+msgstr "The printer forgot the stop after my initial again."
+
+msgid "item_mirror"
+msgstr "Pocket mirror"
+
+msgid "desc_mirror"
+msgstr "I check my collar before every appointment."
+
+msgid "item_umbrella"
+msgstr "Umbrella"
+
+msgid "desc_umbrella"
+msgstr "I know it by the notch on the handle."
+
+msgid "item_drug"
+msgstr "Medicine vial"
+
+msgid "desc_drug"
+msgstr "I mark the dose on the glass. Paper gets damp here."
+
+msgid "item_razor"
+msgstr "Straight razor"
+
+msgid "desc_razor"
+msgstr "I shave before breakfast while my hand is steady."
+
+msgid "item_soap"
+msgstr "Soap dish"
+
+msgid "desc_soap"
+msgstr "The almond scent reminds me of home."
+
+msgid "object_controls"
+msgstr "Mouse   Rotate     ·     Wheel   Zoom     ·     E / Esc   Close"

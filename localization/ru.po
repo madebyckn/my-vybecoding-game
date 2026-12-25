@@ -944,3 +944,174 @@ msgstr "Сохранение отсутствует или повреждено"
 
 msgid "S51_KEYS"
 msgstr "В игре     F5   Сохранить     ·     F9   Загрузить     ·     F8   Загрузить автосохранение"
+
+msgid "item_pen"
+msgstr "Перо"
+
+msgid "desc_pen"
+msgstr "Перо цепляется за бумагу. Я узнаю этот почерк даже в темноте."
+
+msgid "item_ink"
+msgstr "Чернильница"
+
+msgid "desc_ink"
+msgstr "Шов у крышки опять почернел. Надо оттереть его спиртом."
+
+msgid "item_spec"
+msgstr "Очки"
+
+msgid "desc_spec"
+msgstr "Я снимаю их, когда собеседник начинает подбирать слова."
+
+msgid "item_key"
+msgstr "Латунный ключ"
+
+msgid "desc_key"
+msgstr "С замком я расстался при переезде. Ключ почему-то оставил."
+
+msgid "item_fork"
+msgstr "Камертон"
+
+msgid "desc_fork"
+msgstr "Я подношу его к уху. Даже после затихания жду ещё одну ноту."
+
+msgid "item_seal"
+msgstr "Печать"
+
+msgid "desc_seal"
+msgstr "Воск застрял в завитке моего вензеля."
+
+msgid "item_locket"
+msgstr "Медальон"
+
+msgid "desc_locket"
+msgstr "Я помню холод этой цепочки на запястье."
+
+msgid "item_scent"
+msgstr "Флакон духов"
+
+msgid "desc_scent"
+msgstr "Снова фиалка. Мне казалось, запах давно выветрился."
+
+msgid "item_comb"
+msgstr "Гребень"
+
+msgid "desc_comb"
+msgstr "Один зубец короче остальных. Я помню, как его подпиливали."
+
+msgid "item_box"
+msgstr "Шкатулка"
+
+msgid "desc_box"
+msgstr "Петли скрипят. Всё забываю принести масло."
+
+msgid "item_portrait"
+msgstr "Семейная карточка"
+
+msgid "desc_portrait"
+msgstr "Я стоял за спиной фотографа. В кадр попала одна тень."
+
+msgid "item_cup"
+msgstr "Чайная чашка"
+
+msgid "desc_cup"
+msgstr "Я всегда разворачиваю скол от губ."
+
+msgid "item_matches"
+msgstr "Спички"
+
+msgid "desc_matches"
+msgstr "Осталось три. На вечер мне хватит."
+
+msgid "item_knife"
+msgstr "Хлебный нож"
+
+msgid "desc_knife"
+msgstr "Отец учил меня резать хлеб тонко, на свет."
+
+msgid "item_wine"
+msgstr "Бутылка"
+
+msgid "desc_wine"
+msgstr "Я храню здесь воду из графина. Пробка всё ещё пахнет вином."
+
+msgid "item_recipe"
+msgstr "Записка"
+
+msgid "desc_recipe"
+msgstr "Я записал пропорции на обороте аптечного счёта."
+
+msgid "item_bird"
+msgstr "Фарфоровая птица"
+
+msgid "desc_bird"
+msgstr "Сколько раз я подклеивал это крыло…"
+
+msgid "item_record"
+msgstr "Пластинка"
+
+msgid "desc_record"
+msgstr "Я знаю, где игла перескочит через такт вальса."
+
+msgid "item_candle"
+msgstr "Подсвечник"
+
+msgid "desc_candle"
+msgstr "Я не соскребаю воск. Он держит свечу прямо."
+
+msgid "item_book"
+msgstr "Томик стихов"
+
+msgid "desc_book"
+msgstr "Я заложил страницу билетом на пароход."
+
+msgid "item_clock"
+msgstr "Дорожные часы"
+
+msgid "desc_clock"
+msgstr "В дороге я заворачивал их в шарф, чтобы уснуть."
+
+msgid "item_gloves"
+msgstr "Перчатки"
+
+msgid "desc_gloves"
+msgstr "Я всё ещё чувствую сырость в кончиках пальцев."
+
+msgid "item_card"
+msgstr "Визитная карточка"
+
+msgid "desc_card"
+msgstr "В типографии опять забыли точку после инициала."
+
+msgid "item_mirror"
+msgstr "Зеркальце"
+
+msgid "desc_mirror"
+msgstr "Я проверяю воротничок перед каждым приёмом."
+
+msgid "item_umbrella"
+msgstr "Зонт"
+
+msgid "desc_umbrella"
+msgstr "Я узнаю его по насечке на рукояти."
+
+msgid "item_drug"
+msgstr "Аптечный пузырёк"
+
+msgid "desc_drug"
+msgstr "Я пишу дозу на стекле. Бумага здесь быстро сыреет."
+
+msgid "item_razor"
+msgstr "Бритва"
+
+msgid "desc_razor"
+msgstr "Я бреюсь до завтрака, пока рука спокойна."
+
+msgid "item_soap"
+msgstr "Мыльница"
+
+msgid "desc_soap"
+msgstr "Запах миндаля напоминает мне о доме."
+
+msgid "object_controls"
+msgstr "Мышь   Вращать     ·     Колесо   Масштаб     ·     E / Esc   Закрыть"
