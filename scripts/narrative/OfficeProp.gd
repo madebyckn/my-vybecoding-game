@@ -129,10 +129,12 @@ func build(data: MemoryData) -> void:
 			_box(0,0,0,1,height,depth,"ffeacd",PAPER)
 			var print_mesh:=QuadMesh.new()
 			print_mesh.size=Vector2(.899,.925)
-			_part(print_mesh,Vector3(0,.04,z+.003),"e9c39b",preload("res://assets/textures/atelier/garden.png"))
+			_part(print_mesh,Vector3(0,.04,z+.003),"e9c39b",preload("res://assets/textures/atelier/embankment.png"))
 			_print("s5_garden",0,-.486,z+.009,.05)
 			_print("IX   •   1891",0,.14,-z-.004,.061)
 			_print("А. В.",0,-.13,-z-.004,.048)
 	mark=_print(data.clue.true_description,.237 if id=="ledger" else 0.,trace_y,z+(.049 if id=="watch" else .022),.035 if id=="ledger" else .047,"742820")
+	if id=="photo" or id=="notes":
+		mark.modulate=Color("ffe7ae")
 	mark.rotation.z=.043
 	mark.visible=false

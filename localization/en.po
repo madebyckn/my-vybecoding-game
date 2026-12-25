@@ -733,7 +733,7 @@ msgid "s5_photo"
 msgstr "An old photograph"
 
 msgid "s5_photo_desc"
-msgstr "The Summer Garden. The edges have faded as if the print spent years in a frame."
+msgstr "The embankment by the Summer Garden. The edges have faded as if the print spent years in a frame."
 
 msgid "s5_photo_mark"
 msgstr "Our usual place"
@@ -826,7 +826,7 @@ msgid "s5_sleep"
 msgstr "On sleep"
 
 msgid "s5_garden"
-msgstr "Summer Garden"
+msgstr "By the Summer Garden"
 
 msgid "s5_doctor"
 msgstr "Dr Vorontsov"

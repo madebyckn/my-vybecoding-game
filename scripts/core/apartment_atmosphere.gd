@@ -29,6 +29,7 @@ func _ready() -> void:
 	var sanity := SanityController.new()
 	sanity.name = "SanityController"
 	add_child(sanity)
+	add_child(preload("res://scripts/narrative/OfficeStory.gd").new())
 
 
 func _exit_tree() -> void:

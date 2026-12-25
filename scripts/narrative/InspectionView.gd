@@ -1,0 +1,106 @@
+class_name InspectionView
+extends PaperUI
+var viewport:=SubViewport.new()
+var pivot:=Node3D.new()
+var prop: OfficeProp
+var zoom:=1.
+var progress:=0.
+var caption: Label
+var shade:=ColorRect.new()
+var target: OfficeClue
+var revealed:=false
+var shift:=Color.WHITE
+var entrance: Tween
+var dial:=Control.new()
+var surface:=TextureRect.new()
+var controls: Label
+
+func _ready() -> void:
+	mouse_filter=MOUSE_FILTER_IGNORE
+	var mat:=ShaderMaterial.new()
+	mat.shader=preload("res://shaders/inspection.gdshader")
+	shade.material=mat
+	put(shade,Rect2(0,0,1280,720))
+	viewport.size=Vector2i(1400,1180)
+	viewport.own_world_3d=true
+	viewport.transparent_bg=true
+	viewport.msaa_3d=Viewport.MSAA_4X
+	viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	add_child(viewport)
+	var cam:=Camera3D.new()
+	viewport.add_child(cam)
+	cam.position.z=2.2
+	cam.fov=32.
+	cam.environment=Environment.new()
+	cam.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	cam.environment.ambient_light_color=Color("fef4dd")
+	cam.environment.ambient_light_energy=.8
+	viewport.add_child(pivot)
+	for angle: float in [-24.,145.]:
+		var lamp:=DirectionalLight3D.new()
+		viewport.add_child(lamp)
+		lamp.rotation_degrees=Vector3(-23,angle,0)
+		lamp.light_energy=1.35
+	surface.texture=viewport.get_texture()
+	surface.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	put(surface,Rect2(42,56,700,590))
+	put(dial,Rect2(0,0,1280,720))
+	dial.draw.connect(_draw_dial)
+	controls=label_at("s5_rotate",Rect2(30,656,1220,46),18,IVORY,true)
+
+func present(item: OfficeClue, known: bool) -> void:
+	target=item
+	revealed=known
+	progress=0.
+	zoom=1.
+	pivot.basis=Basis.IDENTITY
+	prop=OfficeProp.new()
+	prop.build(item.memory)
+	pivot.add_child(prop)
+	prop.mark.visible=known
+	var data:=item.memory.clue
+	label_at(data.title,Rect2(782,215,450,102),34,GOLD)
+	caption=label_at(data.surface_description,Rect2(782,334,418,245),24)
+	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	modulate.a=0.
+	entrance=create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	entrance.tween_property(self,"modulate:a",1.,.25)
+	entrance.tween_property(pivot,"position",Vector3.ZERO,.33).from(Vector3(0,-.25,-.85))
+	update_focus(0.)
+
+func turn(relative: Vector2) -> void:
+	pivot.rotate(Vector3.UP,relative.x*.009)
+	pivot.rotate(Vector3.RIGHT,relative.y*.009)
+	pivot.orthonormalize()
+
+func update_focus(amount: float) -> void:
+	progress=amount
+	shift=target.memory.tint
+	var mat:=shade.material as ShaderMaterial
+	mat.set_shader_parameter("tint",shift)
+	mat.set_shader_parameter("focus",amount)
+	prop.mark.visible=revealed or progress>.24
+	prop.mark.modulate.a=1. if revealed else smoothstep(.24,1.,progress)
+	if revealed: caption.text=target.memory.text_key
+	dial.queue_redraw()
+
+func conversation(active: bool) -> void:
+	caption.visible=not active
+	dial.visible=not active
+	controls.visible=not active
+	surface.pivot_offset=Vector2(350,295)
+	surface.scale=Vector2.ONE*(.62 if active else 1.)
+	surface.position.y=-90. if active else 56.
+
+func _process(delta: float) -> void:
+	if not prop: return
+	var fit:=minf(1.15, .99/prop.height)
+	if target.target_id=="watch": fit=.81
+	var factor:=lerpf(prop.scale.x,fit*zoom,1.-exp(-15.*delta))
+	prop.scale=Vector3.ONE*factor
+
+func _draw_dial() -> void:
+	dial.draw_line(Vector2(782,310),Vector2(1194,310),Color(GOLD,.55))
+	var p:=Vector2(990,569)
+	dial.draw_arc(p,14,0,TAU,48,Color(IVORY,.25),2.,true)
+	dial.draw_arc(p,14,-PI/2.,TAU*progress-PI/2.,48,GOLD,3.,true)

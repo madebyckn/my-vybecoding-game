@@ -733,7 +733,7 @@ msgid "s5_photo"
 msgstr "Старая фотография"
 
 msgid "s5_photo_desc"
-msgstr "Летний сад. Снимок выцвел по краям, словно долго стоял в рамке."
+msgstr "Набережная у Летнего сада. Снимок выцвел по краям, словно долго стоял в рамке."
 
 msgid "s5_photo_mark"
 msgstr "На прежнем месте"
@@ -826,7 +826,7 @@ msgid "s5_sleep"
 msgstr "О сне"
 
 msgid "s5_garden"
-msgstr "Летний сад"
+msgstr "У Летнего сада"
 
 msgid "s5_doctor"
 msgstr "Доктору Воронцову"

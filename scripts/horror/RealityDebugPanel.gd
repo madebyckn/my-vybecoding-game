@@ -463,19 +463,26 @@ func _input(event: InputEvent) -> void:
 	if event.keycode!=KEY_F3 and not (visible and event.keycode==KEY_ESCAPE):
 		return
 	get_viewport().set_input_as_handled()
+	if visible: close_panel()
+	else: open_panel()
+
+
+func close_panel() -> void:
 	var player: FirstPersonPlayer = logic.state.player
-	if visible:
-		hide()
-		player.set_process_unhandled_input(previous_input)
-		player.set_physics_process(previous_physics)
-		Input.mouse_mode = previous_mouse
-	else:
-		previous_mouse = Input.mouse_mode
-		previous_physics = player.is_physics_processing()
-		previous_input = player.is_processing_unhandled_input()
-		player.set_process_unhandled_input(false)
-		player.set_physics_process(false)
-		player._update_interaction(0.,false)
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		sync()
-		show()
+	hide()
+	player.set_process_unhandled_input(previous_input)
+	player.set_physics_process(previous_physics)
+	Input.mouse_mode = previous_mouse
+
+
+func open_panel() -> void:
+	var player: FirstPersonPlayer = logic.state.player
+	previous_mouse = Input.mouse_mode
+	previous_physics = player.is_physics_processing()
+	previous_input = player.is_processing_unhandled_input()
+	player.set_process_unhandled_input(false)
+	player.set_physics_process(false)
+	player._update_interaction(0.,false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	sync()
+	show()
