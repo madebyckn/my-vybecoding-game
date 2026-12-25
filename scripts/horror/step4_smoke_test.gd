@@ -110,5 +110,28 @@ func _automatic_lighting(logic: SanityController) -> void:
 	lighting.tick(90.,true,camera)
 	_check(lighting.auto_target.is_empty(),"Flicker opt out")
 	GameState.auto_flicker=true
+	lighting.restore()
+	lighting.rng.seed=28
+	var patterns: Dictionary[int,bool]={}
+	for i: int in 32:
+		lighting.tick(0.,true,camera)
+		lighting.tick(lighting.next_in+.001,true,camera)
+		patterns[lighting.pattern]=true
+		var lamp:=lighting.sources[lighting.auto_target]
+		var first:=lamp.light_energy
+		lighting.tick(.1,true,camera)
+		_check(first==lamp.light_energy,"Contact faded during a hold")
+		lighting.tick(3.7,true,camera)
+		_check(lighting.colors.is_empty(),"Contact did not recover")
+	_check(patterns.size()==4,"Missing contact pattern")
+	GameState.reduce_distortion=true
+	lighting.tick(lighting.next_in+.001,true,camera)
+	var target:=lighting.auto_target
+	_check(lighting.sources[target].light_energy>=lighting.nominal[target]*.72,"Reduced contact intensity")
+	GameState.auto_flicker=false
+	lighting.tick(.01,true,camera)
+	_check(lighting.sources[target].light_energy==lighting.nominal[target],"Opt out mid-fault")
+	GameState.reduce_distortion=false
+	GameState.auto_flicker=true
 	logic.restore()
 	print("Auto flicker / 120 s stages 0–5: ",totals)

@@ -710,3 +710,6 @@ msgstr "Текущая стадия: %d   •   Текущая комната: %
 
 msgid "PANTRY43"
 msgstr "Кладовая"
+
+msgid "FAULT43"
+msgstr "Неисправная лампочка"

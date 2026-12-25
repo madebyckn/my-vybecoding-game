@@ -251,6 +251,23 @@ func _environment_controls(logic: SanityController) -> void:
 		_check(lights.duration>3.9 and lights.intensity<.6 and lights.frequency>1.2,"Flicker settings")
 		await _pick(panel.rooms,0)
 		await _pick(panel.lamps,2)
+		var desk_energy: float=$Desk846/DeskGlow.light_energy
+		var pendant_energy: float=$Pendant875.light_energy
+		for repeat: int in 2:
+			await _click("FAULT43")
+			_check($Desk846/DeskGlow.light_energy<desk_energy and $Pendant875.light_energy==pendant_energy,"Fault selection")
+			lights.tick(3.9)
+			_check($Desk846/DeskGlow.light_energy==desk_energy,"Fault recovery")
+		await _pick(panel.lamps,0)
+		await _click("FAULT43")
+		_check($Desk846/DeskGlow.light_energy<desk_energy and $Pendant875.light_energy<pendant_energy,"Room fault")
+		$Desk846/DeskLamp.set_active(false,true)
+		await _click("FAULT43")
+		_check($Desk846/DeskGlow.light_energy==0. and $Pendant875.light_energy<pendant_energy,"Off lamp excluded")
+		await _click("RESTORE_LIGHT43")
+		_check($Desk846/DeskGlow.light_energy==0. and $Pendant875.light_energy==pendant_energy,"Reset during fault")
+		$Desk846/DeskLamp.set_active(true,true)
+		await _pick(panel.lamps,2)
 		await _click("FLICKER43")
 		await get_tree().create_timer(.15).timeout
 		_check(lights.enabled and lights.colors.size()==1 and lights.colors.has("Desk846/DeskGlow"),"Flicker target")

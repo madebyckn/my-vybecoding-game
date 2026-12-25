@@ -710,3 +710,6 @@ msgstr "Current stage: %d   •   Current room: %s\nLast flickering lamp: %s\n%s
 
 msgid "PANTRY43"
 msgstr "Pantry"
+
+msgid "FAULT43"
+msgstr "Faulty bulb"

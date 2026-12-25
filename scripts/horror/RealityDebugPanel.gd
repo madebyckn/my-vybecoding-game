@@ -186,8 +186,8 @@ func _build_lights() -> void:
 	rooms.item_selected.connect(_choose_room)
 	lamps.item_selected.connect(func(i: int) -> void: lights.lamp=i)
 	_choose_room(0)
-	for key: String in ["SINGLE43","RANDOM43","ROOM_OFF43","ALL_OFF43","HALL_OFF43","RESTORE_LIGHT43"]:
-		controls=_line()
+	for key: String in ["FAULT43","SINGLE43","RANDOM43","ROOM_OFF43","ALL_OFF43","HALL_OFF43","RESTORE_LIGHT43"]:
+		if key!="RANDOM43": controls=_line()
 		_button(key,_lighting_action.bind(key))
 	controls=null
 	auto_light=_check("AUTO_LIGHT43",GameState.auto_flicker,func(v: bool) -> void: GameState.auto_flicker=v)
@@ -277,6 +277,9 @@ func _choose_room(index: int) -> void:
 
 func _lighting_action(key: String) -> void:
 	match key:
+		"FAULT43":
+			flicker.set_pressed_no_signal(false)
+			lights.preview_fault()
 		"SINGLE43","RANDOM43": lights.trigger(key=="RANDOM43")
 		"ROOM_OFF43","ALL_OFF43": lights.blackout(key=="ALL_OFF43")
 		"HALL_OFF43": lights.corridor()
