@@ -15,6 +15,10 @@ s5_mentor: s5_work
 		s5_andrey: s5_pages
 	=> END
 
+~ ledger
+s5_andrey: s5_ledger_memory
+=> END
+
 ~ photo
 s5_andrey: s5_photo_memory
 => END

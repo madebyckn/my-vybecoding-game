@@ -1,10 +1,9 @@
 class_name InnerDialogue
 extends PaperUI
 signal finished(completed: bool)
-signal recorded(key: String)
 const Office=preload("res://resources/dialogue/office.gd")
 var resource: DialogueResource
-var source:=Office.new()
+var source: Office=preload("res://resources/dialogue/office.tres")
 var voice:=AudioStreamPlayer.new()
 var speed:=34.
 var auto:=false
@@ -75,8 +74,7 @@ func _read(key: String) -> void:
 		voice.bus=&"Mentor" if mentor else &"Voices"
 		voice.stream=clip
 		voice.play()
-	transcript.append(tr(line.character)+"   ·   "+tr(line.text))
-	recorded.emit(line.text)
+	transcript.append(line.character+"\t"+line.text)
 	queue_redraw()
 
 func _draw() -> void:
@@ -110,29 +108,36 @@ func _process(delta: float) -> void:
 	if auto and not voice.playing and elapsed>length/rate+1.65: _read(line.next_id)
 
 func _choose(response: DialogueResponse) -> void:
-	if waiting or closed: return
-	transcript.append("◇   "+tr(response.text))
-	recorded.emit(response.text)
+	if waiting or closed or archive.visible: return
+	transcript.append("◇\t"+response.text)
 	_read(response.next_id)
 
 func handle(event: InputEventKey) -> void:
 	if event.keycode==KEY_TAB or (archive.visible and event.keycode==KEY_ESCAPE):
 		archive.visible=not archive.visible
 		voice.stream_paused=archive.visible
-		history_text.text=tr("s5_history")+"     ·     "+tr("s5_back")+"\n\n"+"\n\n".join(transcript)
+		for b: Button in answers: b.visible=not archive.visible
+		var rows:=PackedStringArray()
+		for entry: String in transcript:
+			var parts:=entry.split("\t",true,1)
+			if parts.size()==2: rows.append(tr(parts[0])+"   ·   "+tr(parts[1]))
+		history_text.text=tr("s5_history")+"     ·     "+tr("s5_back")+"\n\n"+"\n\n".join(rows)
 		return
 	if archive.visible: return
 	if event.keycode==KEY_ESCAPE:
 		end(false)
 		return
 	if waiting or not line: return
-	match event.keycode:
+	var key:=event.physical_keycode if event.physical_keycode!=KEY_NONE else event.keycode
+	if event.is_action_pressed("interact"): key=KEY_E
+	elif event.is_action_pressed("dialogue_advance") and key!=KEY_SPACE: key=KEY_ENTER
+	match key:
 		KEY_A:
 			auto=not auto
 			hint.text=tr("s5_next")+("   ✓" if auto else "")
 		KEY_SPACE,KEY_E,KEY_ENTER:
-			if subtitle.visible_characters<tr(line.text).length() or event.keycode==KEY_SPACE:
-				elapsed=tr(line.text).length()/(speed*(.84 if mentor else 1.))
+			if subtitle.visible_characters<tr(line.text).length() or key==KEY_SPACE:
+				elapsed=(tr(line.text).length()+.01)/(speed*(.84 if mentor else 1.))
 				subtitle.visible_characters=tr(line.text).length()
 			elif line.responses.is_empty(): _read(line.next_id)
 

@@ -25,7 +25,6 @@ var original_mouse: Input.MouseMode
 var hud_visible:=true
 var history: Array[String]=[]
 var preview_history: Array[String]=[]
-var _pending: MemoryData
 var _shown:=false
 var _restore_f3:=false
 
@@ -46,6 +45,7 @@ func _ready() -> void:
 	root.size=Vector2(1280,720)
 	_resize()
 	get_viewport().size_changed.connect(_resize)
+	history.assign(GameState.get_flag("office/history",[]))
 	script_data=DialogueManager.create_resource_from_text(Office.TEXT) as DialogueResource
 	if panel: _debug_menu()
 
@@ -61,6 +61,7 @@ func _begin(debug: bool=false) -> bool:
 	_restore_f3=panel!=null and panel.visible
 	if _restore_f3: panel.close_panel()
 	modal=true
+	player.velocity=Vector3.ZERO
 	original_mouse=Input.mouse_mode
 	hud_visible=hud.visible
 	hud.hide()
@@ -86,7 +87,6 @@ func _close() -> void:
 
 func _restore_control() -> void:
 	modal=false
-	_pending=null
 	if speech:
 		speech.queue_free()
 		speech=null
@@ -116,17 +116,20 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(obj):
 		_close()
 		return
-	var held:=Input.is_action_pressed("focus")
+	var held:=Input.is_action_pressed("focus") and (preview or obj.memory.available())
 	var amount:=obj.concentrate(held,delta,player)
 	view.update_focus(amount)
 	if amount<1. or _shown: return
 	var m:=obj.memory
-	if not preview and not m.available(): return
 	_shown=true
 	view.revealed=true
 	view.update_focus(1.)
-	if not preview and m.discovered(): return
-	_pending=m
+	# The inscription is discovered at full focus. Dismissing the voice
+	# cannot consume a second introduction on a later visit.
+	if not preview:
+		if m.discovered(): return
+		GameState.set_flag("memory/"+m.id)
+		if m.dialogue=="intro": GameState.set_flag("office/notes",[m.text_key])
 	_talk(m.dialogue,m.audio)
 
 func _talk(key: String, clip: AudioStream=null) -> void:
@@ -144,22 +147,14 @@ func _talk(key: String, clip: AudioStream=null) -> void:
 	speech.finished.connect(_end_dialogue)
 	speech.start(key)
 
-func _end_dialogue(completed: bool) -> void:
-	if completed and _pending and not preview:
-		GameState.set_flag("memory/"+_pending.id)
-		if _pending.dialogue=="intro":
-			GameState.set_flag("office/notes",["s5_ledger_memory"])
-	_pending=null
+func _end_dialogue(_completed: bool) -> void:
+	if not preview: GameState.set_flag("office/history",history.duplicate())
 	GameState.is_in_dialogue=false
 	speech.queue_free()
 	speech=null
 	if view:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 		view.conversation(false)
-		if not completed:
-			view.revealed=false
-			view.caption.text=view.target.memory.clue.surface_description
-			_shown=false
 		view.target.concentrate(false,1.,player)
 	else: _close()
 
@@ -200,6 +195,7 @@ func deserialize(data: Dictionary) -> void:
 		if m.clue.id in data.get("found",[]): GameState.discover_clue(m.clue.id)
 		if m.id in data.get("memories",[]): GameState.set_flag("memory/"+m.id)
 	history.assign(data.get("history",[]))
+	GameState.set_flag("office/history",history.duplicate())
 	GameState.set_flag("office/notes",data.get("notes",[]))
 
 func _reset(story: bool) -> void:
@@ -208,6 +204,7 @@ func _reset(story: bool) -> void:
 		if story: GameState.flags.erase("memory/"+m.id)
 	if story:
 		history.clear()
+		GameState.flags.erase("office/history")
 		GameState.flags.erase("office/notes")
 	if panel: panel.status.text="s5_done"
 
@@ -247,7 +244,10 @@ func _debug_menu() -> void:
 	_action("replay",func() -> void: _inspect(player,items[0],true))
 	panel._range("s5_speed",10.,85.,1.,speed,func(v: float) -> void: speed=v)
 	var memories:=_choose(15)
-	_action("recall",_preview_line.bind(memories))
+	_action("recall",func() -> void:
+		if not _begin(true): return
+		var data:=ENTRIES[memories.selected]
+		_talk(data.clue.id,data.audio))
 	panel.section=16
 	_action("summon",func() -> void:
 		if _begin(true): _talk("mentor"))

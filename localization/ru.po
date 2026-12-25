@@ -22,7 +22,7 @@ msgid "UI_BACK"
 msgstr "Назад"
 
 msgid "UI_KEYS"
-msgstr "WASD — движение   ·   Shift — бег   ·   F — фонарь\nE / ЛКМ — действие   ·   ПКМ — сосредоточиться"
+msgstr "WASD — движение   ·   Shift — бег   ·   F — фонарь\nE / ЛКМ — действие   ·   ПКМ — сосредоточиться\nJ — записная книжка"
 
 msgid "UI_STATUS"
 msgstr "Фонарь: %s   ·   Рассудок: %.0f   ·   Улики: %d"

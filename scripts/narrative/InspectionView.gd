@@ -65,7 +65,8 @@ func present(item: OfficeClue, known: bool) -> void:
 	modulate.a=0.
 	entrance=create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	entrance.tween_property(self,"modulate:a",1.,.25)
-	entrance.tween_property(pivot,"position",Vector3.ZERO,.33).from(Vector3(0,-.25,-.85))
+	if not GameState.reduce_distortion:
+		entrance.tween_property(pivot,"position",Vector3.ZERO,.33).from(Vector3(0,-.25,-.85))
 	update_focus(0.)
 
 func turn(relative: Vector2) -> void:

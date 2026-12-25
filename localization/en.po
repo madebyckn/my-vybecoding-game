@@ -22,7 +22,7 @@ msgid "UI_BACK"
 msgstr "Back"
 
 msgid "UI_KEYS"
-msgstr "WASD — Move   ·   Shift — Sprint   ·   F — Flashlight\nE / LMB — Interact   ·   RMB — Focus"
+msgstr "WASD — Move   ·   Shift — Sprint   ·   F — Flashlight\nE / LMB — Interact   ·   RMB — Focus\nJ — Journal"
 
 msgid "UI_STATUS"
 msgstr "Flashlight: %s   ·   Sanity: %.0f   ·   Clues: %d"
