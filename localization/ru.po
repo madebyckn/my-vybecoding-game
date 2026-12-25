@@ -1190,3 +1190,42 @@ msgstr "Перевернуть страницу"
 
 msgid "part_leaf_back"
 msgstr "Листать назад"
+
+msgid "page_book_page"
+msgstr "Вдоль чёрных вод"
+
+msgid "page_book_leaf"
+msgstr "Под аркой — снег."
+
+msgid "page_notes_page"
+msgstr "Сон. Запись III"
+
+msgid "page_notes_leaf"
+msgstr "Проверить часы"
+
+msgid "page_ledger_page"
+msgstr "Приёмъ   •   IX"
+
+msgid "page_ledger_leaf"
+msgstr "Переносъ"
+
+msgid "page_time"
+msgstr "17 / IX    •    14 ч."
+
+msgid "page_fix"
+msgstr "Нет, в четверг."
+
+msgid "page_last"
+msgstr "Число исправлено."
+
+msgid "page_margin"
+msgstr "На полях — А. В."
+
+msgid "dose_front"
+msgstr "До еды"
+
+msgid "dose_inside"
+msgstr "По три капли на ночь."
+
+msgid "paper_inside"
+msgstr "В четверг не звоните."

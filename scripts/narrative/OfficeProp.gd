@@ -289,6 +289,7 @@ func _extras(id:String)->void:
 					var a:=i*TAU/56.
 					_oval(.485*cos(a),.485*sin(a),0,.04,.04,.18,BRONZE)
 				for v:Vector3 in [Vector3(-.14,.09,.176),Vector3(.144,-.08,.127),Vector3(.16,.173,.085),Vector3(-.12,-.19,.079)]:
+					var wheel_start:=get_child_count()
 					_ring(v.x,v.y,-.117,v.z,.012,BRONZE)
 					_disc(v.x,v.y,-.128,.031,.036,WINE)
 					_disc(v.x,v.y,-.148,.019,.008,GOLD)
@@ -297,7 +298,10 @@ func _extras(id:String)->void:
 						var a:=TAU*j/20.
 						_box(v.x+sin(a)*v.z,v.y+cos(a)*v.z,-.121,.021,.04,.02,BRONZE).rotation.z=-a
 						if j%5==0: _box(v.x+sin(a)*v.z*.5,v.y+cos(a)*v.z*.5,-.116,.018,v.z,.019,BRONZE).rotation.z=-a
+					_group(wheel_start,"Gear"+str(wheel_start),Vector3(v.x,v.y,-.12))
+				var crown_start:=get_child_count()
 				for i:int in 9: _stem(.492+i*.008,.005,.075,.075,GOLD)
+				_group(crown_start,"Crown",Vector3(0,.524,0))
 		"ledger","notes":
 			if id=="ledger":
 				_box(0,0,.008,.019,height,depth*.97,WINE,HIDE)

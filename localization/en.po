@@ -1190,3 +1190,42 @@ msgstr "Turn page"
 
 msgid "part_leaf_back"
 msgstr "Turn back"
+
+msgid "page_book_page"
+msgstr "Along black waters"
+
+msgid "page_book_leaf"
+msgstr "Snow under the arch."
+
+msgid "page_notes_page"
+msgstr "Sleep. Entry III"
+
+msgid "page_notes_leaf"
+msgstr "Check the watch"
+
+msgid "page_ledger_page"
+msgstr "Visits   •   IX"
+
+msgid "page_ledger_leaf"
+msgstr "Postponed"
+
+msgid "page_time"
+msgstr "17 / IX    •    2 pm"
+
+msgid "page_fix"
+msgstr "No, Thursday."
+
+msgid "page_last"
+msgstr "Date amended."
+
+msgid "page_margin"
+msgstr "In margin — A. V."
+
+msgid "dose_front"
+msgstr "Before meals"
+
+msgid "dose_inside"
+msgstr "Three drops at bedtime."
+
+msgid "paper_inside"
+msgstr "Do not ring on Thursday."

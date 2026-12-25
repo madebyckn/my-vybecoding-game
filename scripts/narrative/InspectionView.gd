@@ -175,7 +175,7 @@ func handle_parts(event:InputEvent)->bool:
 		pointer_mode(event.pressed)
 		return true
 	if not pointer or not event is InputEventMouse: return false
-	var point:=surface.get_global_transform().affine_inverse()*event.position
+	var point:Vector2=surface.get_global_transform().affine_inverse()*event.position
 	if event is InputEventMouseMotion:
 		if pressed!="" and pressed in ["tray","crown","cap"]:
 			var delta:Vector2=point-start_point
