@@ -9,10 +9,10 @@ void vertex(){
 	float wave = sin(p.x*2.45+p.y*1.7);
 	VERTEX.y += margin*amount*(.013+.012*wave);
 	NORMAL = normalize(vec3(-.029*cos(p.x*2.45+p.y*1.7)*amount,1.,.023*p.y*amount));
-	// Increase the number of visible boards with distance, leaving near feet stable.
-	float depth = max(0.,-(MODELVIEW_MATRIX*vec4(VERTEX,1.)).z);
+	// Use a fixed world-space grain so boards do not slide when the viewer moves.
+	float depth = abs(p.x);
 	float far_weight = smoothstep(1.,10.,depth)*amount*margin;
-	grain = vec2(p.x*(1.+.57*far_weight),p.y+.086*wave*far_weight)*.43;
+	grain = vec2(p.x*(1.+.027*far_weight),p.y+.035*wave*far_weight)*.43;
 }
 void fragment(){
 	ALBEDO = texture(oak,grain).rgb;

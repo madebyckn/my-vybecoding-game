@@ -57,7 +57,7 @@ var events: Array[RealityEvent] = [
 var frequency: float = 1.
 var last_id: String
 var history: Array[String] = []
-const CONFLICTS := [["missing","lift"],["freeze","upward"],["blackout","pattern"],["still","reverse","spin","stop","delay"]]
+const CONFLICTS := [["missing","lift"],["ornament","expand"],["periphery","double","prism","bend"],["freeze","upward"],["blackout","pattern"],["still","reverse","spin","stop","delay"]]
 var manual_timers: Dictionary[String,bool] = {}
 var force_mode: bool
 var error: String
@@ -175,15 +175,16 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 	if not _valid_target(event):
 		error = "NO_OBJECT"
 		return false
-	if not manual:
-		for group: Array in CONFLICTS:
-			if key in group:
-				for other: String in group:
-					if active.has(other): return false
 	if active.has(key) or (not force_mode and GameState.apartment_stage < event.minimum_stage):
 		return false
 	if not _safe_to_move(event) or (not manual and (elapsed < available.get(key,0.) or (event.require_hidden and observed(event)))):
 		return false
+	for group: Array in CONFLICTS:
+		if key not in group: continue
+		for other: String in group:
+			if not active.has(other): continue
+			if not manual: return false
+			end(other)
 	var node: Node3D = state.home.get_node(event.target)
 	var t: Transform3D = node.transform
 	var undo: Callable = func() -> void: node.transform = t
@@ -284,7 +285,7 @@ func reset_temporary() -> void:
 
 func reconcile(stage: int) -> void:
 	for event: RealityEvent in events:
-		if event.minimum_stage>stage:
+		if event.minimum_stage>stage or (event.id=="machine" and manual_timers.has(event.id)):
 			end(event.id)
 	if stage==0:
 		available.clear()
@@ -301,9 +302,6 @@ func force_trigger_event(id: String) -> bool:
 			return false
 		if not _safe_to_move(event): return false
 		end(id)
-		for conflict: Array in CONFLICTS:
-			if id in conflict:
-				for other: String in conflict: end(other)
 		force_mode=true
 		var ok:=trigger(event,true)
 		force_mode=false
@@ -324,11 +322,11 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 			arch.overrides[key]=true
 			group.show()
 			group.scale=Vector3.ONE
-			group.position.y=lerpf(2.66,3.87,arch.weight) if key=="machine" else 0.
+			if key=="steps": group.position.y=-.05
+			arch.apply(arch.weight,arch.low)
 			return func() -> void:
 				arch.overrides.erase(key)
 				group.hide()
-				if key=="machine": group.position.y=3.87
 				arch.apply(arch.weight,arch.low)
 		"spoon":
 			arch.overrides[key]=true
@@ -338,7 +336,11 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 				arch.cutlery.set_shader_parameter("turn",0.)
 				node.transform=initial
 				state.refresh()
-		"lift","expand":
+		"expand":
+			return func() -> void:
+				arch.expansion=0.
+				arch.pose_paintings()
+		"lift":
 			return func() -> void: node.transform=initial
 		"stack":
 			var second: Node3D=home.get_node("Detail939")
@@ -399,7 +401,7 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 				picture.material_override=state.original_prints[picture]
 				state.refresh()
 		"swing":
-			arch.swing=1.
+			arch.swing=0.
 			return func() -> void:
 				arch.swing=0.
 				arch.pose_lights()
@@ -436,9 +438,8 @@ func _animate(key: String,age: float,intensity: float) -> void:
 			lid.position.y=1.026+intensity*(.29+.065*cos(age*1.5))
 			lid.rotation.y=age*.52
 		"expand":
-			var painting: Node3D=h.get_node("FramedPainting860/Detail1")
-			painting.transform=state.architecture.prints[painting].scaled_local(Vector3(1.+.98*intensity,1.+.98*intensity,1.))
-			painting.position.z+=.14*intensity
+			state.architecture.expansion=intensity
+			state.architecture.pose_paintings()
 		"rug": h.get_node("Rug850/Detail1").material_override.uv1_offset.x=sin(age*.46)*.11
 		"double","prism","bend": state.extra_vision[["double","prism","bend"].find(key)]=intensity
 		"steps": state.architecture.groups.steps.position.y=lerpf(-.05,0.,intensity)

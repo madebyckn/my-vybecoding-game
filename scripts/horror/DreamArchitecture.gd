@@ -12,7 +12,13 @@ var groups: Dictionary[String, Node3D] = {}
 var gears: Array[Node3D] = []
 var debris: Array[Node3D] = []
 var roofs: Dictionary[Node3D, Vector3] = {}
-var pieces: Dictionary[Node3D, Transform3D] = {}
+var ceiling_batch: MeshInstance3D
+var original_batch: Mesh
+var raised_batch:=ArrayMesh.new()
+var suspension: MeshInstance3D
+var tracery_mat := ShaderMaterial.new()
+var expansion: float
+var eye_position: Vector3
 var prints: Dictionary[Node3D, Transform3D] = {}
 var tops: Array[MeshInstance3D] = []
 var chandeliers: Array[MeshInstance3D] = []
@@ -37,14 +43,15 @@ func _init(apartment: Node3D) -> void:
 	home.add_child(root)
 	brass.shader = preload("res://shaders/clockwork.gdshader")
 	brass.set_shader_parameter("age",preload("res://assets/textures/atelier/patina.png"))
-	for key: String in ["vault","arches","machine","roots","library","china","stairs","door","steps","phantom","shadow","teacup","columns","ornaments"]:
+	tracery_mat=brass.duplicate() as ShaderMaterial
+	for key: String in ["vault","arches","machine","roots","library","china","stairs","door","steps","phantom","shadow","teacup","columns"]:
 		var container := Node3D.new()
 		container.name = key
 		root.add_child(container)
 		container.hide()
 		groups[key] = container
 	for n: Node in home.get_children():
-		if n.name.begins_with("Slab") and n.position.y>4.:
+		if (n.name.begins_with("Slab") and n.position.y>4.) or (n.name.begins_with("Detail") and is_equal_approx(n.position.y,3.973)):
 			roofs[n as Node3D] = n.position
 		elif n.name.begins_with("Drape"):
 			veil.append(n.material_override)
@@ -57,26 +64,44 @@ func _init(apartment: Node3D) -> void:
 			var extension := MeshInstance3D.new()
 			var box := BoxMesh.new()
 			var dims: Vector3 = n.mesh.size if n is MeshInstance3D else n.size
-			box.size = Vector3(dims.x,3.45,dims.z)
+			box.size = Vector3(dims.x,1.,dims.z)
 			extension.mesh = box
 			extension.material_override = n.mesh.material if n is MeshInstance3D else n.material
 			extension.rotation = n.rotation
-			extension.position = Vector3(n.position.x,5.72,n.position.z)
+			extension.position = Vector3(n.position.x,4.,n.position.z)
 			groups.vault.add_child(extension)
 			tops.append(extension)
-		elif n.name.begins_with("Rain"):
-			pieces[n as Node3D] = n.transform
 	cutlery.shader=preload("res://shaders/antique_brass.gdshader")
 	cutlery.set_shader_parameter("brass",preload("res://assets/textures/atelier/brass.png"))
 	for path: String in ["Supper10","Chamber10","Salon10","Washroom10","Domestic10"]:
 		var batch: MeshInstance3D=home.get_node(path)
 		metal[batch]=batch.material_override
+	_build_ceiling_trim()
 	_build_surfaces()
 	_build_clock()
 	_build_vault()
 	_build_roots()
 	_build_objects()
 	_build_portals()
+
+
+func _build_ceiling_trim() -> void:
+	# Salon14 also contains low tabletop brass. Only the high islands belong to the ceiling.
+	ceiling_batch=home.get_node("Salon14")
+	original_batch=ceiling_batch.mesh
+	var base:=original_batch.surface_get_arrays(0)
+	var points: PackedVector3Array=base[Mesh.ARRAY_VERTEX]
+	for i: int in points.size():
+		if points[i].y>3.9: points[i].y+=3.4
+	var lifted: Array=[]
+	lifted.resize(Mesh.ARRAY_MAX)
+	lifted[Mesh.ARRAY_VERTEX]=points
+	lifted[Mesh.ARRAY_NORMAL]=base[Mesh.ARRAY_NORMAL]
+	lifted[Mesh.ARRAY_TANGENT]=base[Mesh.ARRAY_TANGENT]
+	raised_batch.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+	raised_batch.add_blend_shape("Ceiling")
+	raised_batch.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base,[lifted])
+	raised_batch.custom_aabb=original_batch.get_aabb().expand(Vector3(0,7.4,0))
 
 
 func _build_surfaces() -> void:
@@ -104,12 +129,13 @@ func _build_surfaces() -> void:
 		var points:PackedVector3Array=base[Mesh.ARRAY_VERTEX]
 		for j: int in points.size():
 			var v:=points[j]
-			var curve:=cos(PI*v.x/box.size.x)*cos(PI*v.y/box.size.y)
-			points[j].z+=curve*curve*(.105 if path in ["Partition11","Partition41","Partition54"] else -.105)
+			var curve:=cos(PI*v.x/box.size.x)*sin(PI*clampf((v.y-.74)/1.02,0.,1.))
+			points[j].z+=curve*curve*(.086 if path in ["Partition11","Partition41","Partition54"] else -.086)
 		target[Mesh.ARRAY_VERTEX]=points
 		target[Mesh.ARRAY_NORMAL]=base[Mesh.ARRAY_NORMAL]
 		target[Mesh.ARRAY_TANGENT]=base[Mesh.ARRAY_TANGENT]
 		var shape:=ArrayMesh.new()
+		shape.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
 		shape.add_blend_shape("Inward")
 		shape.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,base,[target])
 		shape.surface_set_material(0,box.material)
@@ -117,30 +143,62 @@ func _build_surfaces() -> void:
 
 
 func _build_clock() -> void:
-	var dial := G.new()
-	for r: float in [1.63,1.51,1.37,1.29,.955]:
-		dial.ring(Vector3.ZERO,r,.022 if r<1.6 else .07,G.GOLD)
+	# Local origin is the hub. The entire escapement grows from the lintel.
+	var dial:=G.new()
+	for r: float in [1.18,1.08,.89,.84]:
+		dial.ring(Vector3.ZERO,r,.042 if r>1.1 else .019,G.GOLD)
 	for i: int in 60:
-		var a := TAU*i/60.
-		var p := Vector3(cos(a),sin(a),0.)
-		dial.box(p*1.43,Vector3(.24 if i%5==0 else .084,.025,.057),G.LIGHT,a)
+		var a:=TAU*i/60.
+		var p:=Vector3(cos(a),sin(a),0.)
+		dial.box(p*.98,Vector3(.18 if i%5==0 else .061,.022,.042),G.LIGHT,a)
 		if i%5==0:
-			dial.ring(p*1.14,.135,.018,G.GOLD)
-			dial.box(p*1.14,Vector3(.089,.089,.06),G.LIGHT,PI*.25)
-	for i: int in 2:
-		var hand := Vector3(-.65,.86,.03) if i==0 else Vector3(.82,.23,.04)
-		dial.rod(Vector3.ZERO,hand,.06,.009,G.LIGHT)
-	dial.finish(groups.machine,brass)
-	groups.machine.position = Vector3(-3.06,3.87,-7.61)
-	for spec: Vector4 in [Vector4(-1.78,-1.04,.15,.99),Vector4(1.64,-.95,.19,.84),Vector4(-.53,-.41,.24,.49),Vector4(.41,-.33,.27,.51),Vector4(1.68,.49,.11,.68),Vector4(-1.61,.51,.1,.65),Vector4(-3.67,-1.27,3.25,1.23),Vector4(4.14,-1.67,6.57,.86)]:
-		var g := G.new()
-		g.gear(36 if spec.w>.7 else 24)
-		var gear := g.finish(groups.machine,brass)
-		gear.position = Vector3(spec.x,spec.y,spec.z)
-		gear.scale = Vector3.ONE*spec.w
-		if spec.z>2. and spec.z<4.: gear.rotation.y=PI/2.
+			dial.rod(p*.21,p*.89,.027,.016,G.WOOD)
+			dial.ring(p*.71,.106,.014,G.GOLD)
+	for side: int in [-1,1]:
+		var foot:=Vector3(side*2.48,-1.18,-.12)
+		var joint:=Vector3(side*1.58,.06,-.12)
+		dial.rod(foot,joint,.097,.056,G.ROOT)
+		dial.rod(joint,Vector3(0,0,-.12),.061,.093,G.GOLD)
+		dial.rod(joint,Vector3(side*.74,.89,-.12),.06,.04,G.WOOD)
+		dial.box(foot,Vector3(.25,.18,.46),G.GOLD)
+		dial.briar(foot,Vector3(-side*.67,1.94,0.),side)
+	for hand: Vector3 in [Vector3(-.47,.69,.34),Vector3(.64,.18,.34)]:
+		dial.rod(Vector3(0,0,.34),hand,.051,.008,G.LIGHT)
+	for spec: Vector4 in [Vector4(0,0,.16,.56),Vector4(-1.58,.06,.14,.67),Vector4(1.58,.06,.14,.67),Vector4(-2.19,-.66,.14,.31),Vector4(2.19,-.66,.14,.31)]:
+		var hub:=Vector3(spec.x,spec.y,spec.z)
+		dial.rod(hub-Vector3.BACK*.52,hub+Vector3.BACK*.15,.083,.083,G.ROOT,14)
+		dial.ring(hub+Vector3.BACK*.084,spec.w*.164,.031,G.LIGHT)
+		dial.rod(hub+Vector3.BACK*.095,hub+Vector3.BACK*.154,.068,.015,G.GOLD,12)
+		var g:=G.new()
+		g.gear(32 if spec.w>.5 else 16)
+		var gear:=g.finish(groups.machine,brass)
+		gear.position=hub
+		gear.scale=Vector3.ONE*spec.w
 		gears.append(gear)
+	dial.finish(groups.machine,brass)
+	# Extend the suspension of each ceiling rose instead of moving the fixture.
+	var rods:=G.new()
+	for anchor: Vector3 in [Vector3(-3,0,-3.65),Vector3(3,0,-4),Vector3.ZERO,Vector3(4.72,0,3.15)]:
+		rods.rod(anchor,anchor+Vector3.UP,.038,.054,G.GOLD,10)
+		for k: int in 6:
+			var p:=anchor+Vector3.UP*k/6.
+			rods.rod(p,p+Vector3.UP*.026,.091,.048,G.WOOD,10)
+	suspension=rods.finish(groups.vault,brass)
+	suspension.position.y=3.98
 
+
+func seat_clock() -> void:
+	var clock_group:=groups.machine
+	if overrides.has("machine") and weight<.54:
+		# A manual preview at normal ceiling height sits on the solid study wall.
+		clock_group.position=Vector3(-.23,2.69,-5.93)
+		clock_group.rotation.y=-PI*.5
+		clock_group.scale=Vector3.ONE*.44
+	else:
+		var size:=maxf(.001,weight*1.21)
+		clock_group.position=Vector3(-3.,3.84+1.25*size,-7.99)
+		clock_group.rotation.y=0.
+		clock_group.scale=Vector3.ONE*size
 
 func _build_vault() -> void:
 	var arch := G.new()
@@ -150,7 +208,7 @@ func _build_vault() -> void:
 			for j: int in 41:
 				var u := j/40.
 				var phase := strand*TAU/3.+u*12.
-				var p := Vector3(side*(1.02-.19*sin(PI*u))+.068*sin(phase),u*2.89,.068*cos(phase))
+				var p := Vector3(side*(1.05-.092*sin(PI*u))+.068*sin(phase),u*2.89,.068*cos(phase))
 				if j: arch.rod(prev,p,.032,.032,G.GOLD if strand==0 else G.WOOD)
 				prev=p
 		for band: int in 3:
@@ -162,60 +220,54 @@ func _build_vault() -> void:
 				last=tip
 		arch.briar(Vector3(side*1.03,2.32,0),Vector3(-side*.69,1.49,0),side)
 	arch.ring(Vector3(0,3.71,0),.24,.023,G.LIGHT)
-	var first := arch.finish(groups.arches,brass)
+	var first := arch.finish(groups.arches,tracery_mat)
 	for i: int in 8:
 		var rib := first if i==0 else first.duplicate() as MeshInstance3D
 		if i: groups.arches.add_child(rib)
 		rib.position.x = [-7.16,-5.36,-2.53,-.42,.46,2.32,5.29,6.93][i]
 		rib.rotation.y = PI/2.
-	# A receding arcade over the existing path; the lower twisted posts are
-	# placed on solid piers only. Their bases stay outside the clear width.
-	for x: float in [-7.18,-5.42,-2.48,-.44,.46,2.37,5.22,7.14]:
-		var rib := first.duplicate() as MeshInstance3D
-		groups.ornaments.add_child(rib)
-		rib.position = Vector3(x,2.54,0.)
-		rib.rotation.y=PI/2.
-		rib.scale = Vector3(.84,.8,.84)
+	# The crown terminates on the two piers, leaving the walking lane clear.
 	var tracery := G.new()
 	for i: int in [-1,1]:
 		for j: int in 4:
-			var p := Vector3(i*(1.62+.083*j),0.,0.)
+			var p := Vector3(i*(1.88+.048*j),0.,0.)
 			for k: int in range(1,49):
 				var f := k/48.
 				var a := f*10.+j*PI*.5
-				var q := Vector3(i*(1.78+.15*cos(a)-.92*pow(f,5.)),f*5.72,.14*sin(a))
+				var q := Vector3(i*(1.95+.104*cos(a)-.59*pow(f,5.)),f*5.72,.14*sin(a))
 				tracery.rod(p,q,.061,.045,G.GOLD if j==1 else G.WOOD)
 				p=q
-		tracery.briar(Vector3(1.89*i,.27,.1),Vector3(-.18*i,4.14,.23),i,.113)
+		tracery.briar(Vector3(2.04*i,.04,.1),Vector3(-.18*i,4.14,.23),i,.113)
 	for i: int in 2:
-		var frame := tracery.finish(groups.columns,brass) if not i else groups.columns.get_child(0).duplicate() as MeshInstance3D
+		var frame := tracery.finish(groups.columns,tracery_mat) if not i else groups.columns.get_child(0).duplicate() as MeshInstance3D
 		if i: groups.columns.add_child(frame)
 		var echo:=frame.duplicate() as MeshInstance3D
 		groups.columns.add_child(echo)
 		echo.hide()
 		returns.append(echo)
-		frame.position = Vector3(-3,0,-7.65) if not i else Vector3(3,0,-6.69)
+		frame.position = Vector3(-3,0,-7.88) if not i else Vector3(3,0,-6.84)
 	for door: String in ["Study","Salon","Bathroom","Pantry","Kitchen","Bedroom","FrontDoor","BackStairs"]:
 		var jamb: Node3D = home.get_node(door+"Jambs")
 		var spike := first.duplicate() as MeshInstance3D
 		groups.columns.add_child(spike)
-		spike.transform = jamb.transform.scaled_local(Vector3(.656,1.16,.92))
+		spike.transform = jamb.transform.scaled_local(Vector3(.725,1.09,.84))
+		spike.position+=jamb.basis.z*(.142 if door in ["Study","Salon","Bedroom"] else -.142)
 
 
 func _build_roots() -> void:
 	var tree := G.new()
 	for s: int in [-1,1]:
-		for j: int in 7:
-			var x := -3.+s*(2.02+j*.121)
-			tree.briar(Vector3(x,.12,-7.38+j*.044),Vector3(-s*(1.25-j*.123),3.51+j*.38,.13),j*1.3,.065+j*.012)
-			tree.briar(Vector3(-3.+s*4.05,1.42,-2.19-j*.57),Vector3(-s*2.51,3.13,.38),j,.102)
-			tree.briar(Vector3(-6.5+2*j,2.87,1.02*s),Vector3(2.46,1.34,-.34*s),j,.072)
+		for j: int in 4:
+			var x: float=-3.+s*(2.03+j*.089)
+			tree.briar(Vector3(x,0,-7.77+j*.093),Vector3(s*(.19+j*.092),4.41+j*.35,.17),j*1.3,.067+j*.009)
+			tree.briar(Vector3(-6.99,0.,-2.74-j*.95),Vector3(.33,3.72+j*.29,.39*s),j,.081)
+			tree.briar(Vector3(-6.51+3.36*j,3.77,1.02*s),Vector3(2.96,1.41,-.25*s),j,.07)
 		for i: int in 4:
-			tree.briar(Vector3(-3.36+s*.95,.21,-4.67),Vector3(-s*(.63+i*.23),.6,.04),i,.03)
+			tree.briar(Vector3(-3.36+s*.95,.01,-4.67),Vector3(-s*(.63+i*.23),.6,.04),i,.03)
 		tree.briar(Vector3(-3.36+s*.88,.54,-4.68),Vector3(s*.21,1.13,-.51),s,.041)
-		tree.briar(Vector3(6.55,.15,-4.5+s),Vector3(.35,1.87,-s*1.2),s,.07)
-		tree.briar(Vector3(-10.44+s,.43,-1.8),Vector3(-s*.83,1.94,-.1),s,.053)
-	tree.finish(groups.roots,brass)
+		tree.briar(Vector3(6.55,.01,-4.5+s),Vector3(.35,1.87,-s*1.2),s,.07)
+		tree.briar(Vector3(-10.44+s,.01,-2.09),Vector3(-s*.83,1.94,-.1),s,.053)
+	tree.finish(groups.roots,tracery_mat)
 
 
 func _build_objects() -> void:
@@ -306,32 +358,30 @@ func apply(amount: float, reduced: bool) -> void:
 	weight = amount
 	low = reduced
 	brass.set_shader_parameter("tarnish",weight)
-	for key: String in ["vault","arches","machine","roots","library","china","columns","ornaments"]:
-		var part: Node3D = groups[key]
-		if overrides.has(key): continue
-		part.visible = amount>.001
-		if key=="vault": continue
-		if key=="machine": part.position.y=3.87
-		if key in ["machine","roots"]:
-			part.scale=Vector3.ONE*maxf(.001,amount) if key=="machine" else Vector3(1,maxf(.001,amount),1)
-		elif key in ["arches","columns","ornaments"]:
-			part.position.y=(1.-amount)*4.1
-		else:
-			part.position.y=(1.-amount)*4.3
+	var rise:=3.4*amount
+	if amount>.001:
+		if ceiling_batch.mesh!=raised_batch: ceiling_batch.mesh=raised_batch
+		ceiling_batch.set_blend_shape_value(0,amount)
+	elif ceiling_batch.mesh!=original_batch:
+		ceiling_batch.mesh=original_batch
+	tracery_mat.set_shader_parameter("tarnish",amount)
+	tracery_mat.set_shader_parameter("growth",clampf(amount/.78,0.,1.))
+	for key: String in ["vault","arches","machine","roots","library","china","columns"]:
+		groups[key].visible=amount>.001 or overrides.has(key)
+	(groups.roots.get_child(0) as MeshInstance3D).material_override=brass if overrides.has("roots") else tracery_mat
+	seat_clock()
+	suspension.scale.y=.024+rise
 	for roof: Node3D in roofs:
-		roof.position = roofs[roof]+Vector3.UP*3.4*amount
+		roof.position=roofs[roof]+Vector3.UP*rise
 	for top: MeshInstance3D in tops:
-		top.scale.y=maxf(.001,amount)
-		top.position.y=3.99+1.72*amount
-	for pane: Node3D in pieces:
-		pane.transform=pieces[pane].scaled_local(Vector3(1.,1.+amount*.19,1.))
-	for painting: Node3D in prints:
-		painting.transform=prints[painting].scaled_local(Vector3(1.+.59*amount,1.+.73*amount,1.))
-		painting.position.z+=.135*amount
+		top.scale.y=rise+.016
+		top.position.y=4.+rise*.5
+	groups.arches.scale.y=(3.94+rise)/4.68
+	groups.columns.scale.y=(3.95+rise)/5.76
+	pose_paintings()
 	for mat: ShaderMaterial in veil:
 		mat.set_shader_parameter("breath",0. if low else amount)
 	if amount==0.:
-		groups.ornaments.rotation.x=0.
 		for echo: Node3D in returns: echo.hide()
 		revisit=0
 		seen=0
@@ -341,16 +391,25 @@ func apply(amount: float, reduced: bool) -> void:
 	pose_lights()
 
 
+func pose_paintings() -> void:
+	for picture: Node3D in prints:
+		var enlarge:=expansion if picture.get_parent().name==&"FramedPainting860" else 0.
+		var factor:=1.+.76*enlarge
+		picture.transform=prints[picture].scaled_local(Vector3(factor,factor,1.))
+		picture.position.z+=.112*smoothstep(0.,.12,enlarge)
+
+
 func pose_lights() -> void:
-	var angle: float = .205*weight + (.034 if low else .184)*swing*sin(clock*1.79)
+	var angle: float = .084*weight + (.018 if low else .115)*swing*sin(clock*1.79)
 	for part: MeshInstance3D in chandeliers:
 		# Mesh batches contain both fixtures. Rotate around their common suspension line.
-		var pivot := Vector3(0,3.94,-3.81)
+		var pivot := Vector3(0,3.36,-3.825)
 		var basis := Basis(Vector3.RIGHT,angle)
 		part.transform=Transform3D(basis,pivot-basis*pivot)
 
 
 func tick(delta: float,eye: Vector3) -> void:
+	eye_position=eye
 	clock+=delta*(.16 if low else 1.)
 	if swing>0.:pose_lights()
 	if weight<=.001:
@@ -362,25 +421,30 @@ func tick(delta: float,eye: Vector3) -> void:
 		seen |= zone
 		room=zone
 	room_fade=move_toward(room_fade,1. if revisit==room and room!=0 else 0.,delta*.35)
-	groups.ornaments.rotation.x=room_fade*.14
 	for i: int in returns.size():
 		var echo:=returns[i]
 		echo.visible=room_fade>.01 and revisit==i+1
-		echo.position=Vector3(-3. if i==0 else 3.,(1.-room_fade)*5.,-5.88)
-		echo.scale=Vector3(1.52,1.16,1.)
-		echo.rotation.z=.13*room_fade
+		echo.position=Vector3(-3. if i==0 else 3.,0.,-6.34)
+		echo.scale=Vector3(1.37,maxf(.001,room_fade),1.)
+		echo.rotation.z=0.
 	animate_objects()
 
 
 func animate_objects() -> void:
 	for i: int in gears.size():
-		gears[i].rotation.z=clock*(1.7 if overrides.has("machine") else 1.)*(.151 if i%2 else -.113)/gears[i].scale.x
+		gears[i].rotation.z=clock*(1.7 if overrides.has("machine") else 1.)*(.151 if i in [1,2] else -.151)/gears[i].scale.x
 	for i: int in debris.size():
 		var p: Node3D = debris[i]
-		var a := i*2.39996+clock*(.17 if i<8 else -.26)
-		var center := Vector3(-3.34,1.86,-5.11) if i<21 else Vector3(-2.17,1.56,2.93)
-		var r := 1.23+.54*sin(i*8.) if i<21 else .39
-		if overrides.has("library" if i<21 else "china"): r*=1.14
-		p.position=center+Vector3(cos(a)*r,(.72 if i<21 else .32)*sin(i*17.+clock*.39),sin(a)*r)
-		p.rotation=Vector3(a*.32,a+PI*.5,sin(a)*.74)
-		p.scale=Vector3.ONE*(1.+room_fade*.48)
+		var book:=i<21
+		var a:=i*2.39996+clock*(.135 if i<8 else (-.17 if book else .29))
+		var center:=Vector3(-3.34,2.06,-5.43) if book else Vector3(-2.32,1.53,2.93)
+		var radius:=1.04+.25*sin(i*8.) if book else .21
+		var drift:=.34 if book else .19
+		var key: String="library" if book else "china"
+		var gain:=1. if overrides.has(key) else smoothstep(.19+.046*(i%7),.68+.012*(i%7),weight)
+		p.position=center+Vector3(cos(a)*radius,drift*sin(i*17.+clock*.39),sin(a)*radius*.79)
+		p.rotation=Vector3(.29*sin(a),a+PI*.5,sin(a)*.57)
+		var clearance:=smoothstep(.34,.87,eye_position.distance_to(p.position))
+		var size:=gain*clearance*(1.+room_fade*.19)
+		p.visible=size>.006
+		p.scale=Vector3.ONE*maxf(.001,size)

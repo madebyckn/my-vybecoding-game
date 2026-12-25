@@ -14,7 +14,7 @@ void vertex() {
 	float wind = sin(t*1.31+p.x*.88+p.y*.57)*gust;
 	if (mode < 2) {
 		float hem = smoothstep(0.,2.9,3.63-p.y);
-		VERTEX.z += breath*1.18*sin(t*.81+p.y)*sin(hem*3.14);
+		VERTEX.z += breath*.24*sin(t*.81+p.y)*sin(hem*3.14);
 		float free = mode == 0 ? .17*abs(p.y-1.91) : .078;
 		VERTEX.z += hem*wind*free;
 		VERTEX.x += hem*free*.54*sin(t*1.22+p.y);

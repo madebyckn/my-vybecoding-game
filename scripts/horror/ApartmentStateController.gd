@@ -107,7 +107,7 @@ func apply(level: float, amounts: Vector4) -> void:
 	for material: DeteriorationMaterial in wear:
 		material.apply(level, amounts, stain)
 	var loss: float = level / 5.0
-	var growth := smoothstep(2.,5.,level) * architecture_gain
+	var growth := smoothstep(2.,5.,level) * architecture_gain * .78
 	architecture.apply(growth,low_motion)
 	city.apply(loss*exterior_gain,env,original,low_motion)
 	var cold: float = smoothstep(1.0, 5.0, level)
@@ -116,7 +116,7 @@ func apply(level: float, amounts: Vector4) -> void:
 	lens.set_shader_parameter("loss", loss)
 	env.ambient_light_energy = original.ambient_light_energy * (1.0 - cold * 0.56)
 	env.ambient_light_color = original.ambient_light_color.lerp(Color("526594"), cold * 0.72)
-	env.fog_density = original.fog_density + cold * 0.012 + smoothstep(3.,5.,level)*0.018
+	env.fog_density = original.fog_density + cold * 0.009 + smoothstep(3.,5.,level)*0.01
 	env.volumetric_fog_density = original.volumetric_fog_density + cold * 0.002
 	env.fog_light_energy = original.fog_light_energy * (1. - .32*cold)
 	env.adjustment_contrast = original.adjustment_contrast + cold * 0.062
@@ -133,7 +133,7 @@ func apply(level: float, amounts: Vector4) -> void:
 		mesh.material_override = prints[mesh] if warp > 0. else original_prints[mesh]
 	# Event-only overlays must work even without a stage profile.
 	for mesh: MeshInstance3D in silhouettes:
-		mesh.transform = silhouettes[mesh].scaled(Vector3(1.,1.+0.36*growth,1.))
+		mesh.transform = silhouettes[mesh].scaled(Vector3(1.,1.+.22*growth,1.))
 	if not enabled:
 		player.perception_fov = 0.
 
@@ -152,7 +152,7 @@ func perceive(time: float, delta: float) -> void:
 	if absf(pos.x) > 7.4:
 		corridor = 0.
 	var motion: float = 0. if low_motion else strength*camera_gain
-	player.perception_fov = motion * (0.39*sin(time*.54) + corridor*3.2)
+	player.perception_fov = motion * (.17*sin(time*.54) + corridor*1.48)
 	lens.set_shader_parameter("distortion_intensity", motion)
 	lens.set_shader_parameter("extra", Vector3.ZERO if low_motion else extra_vision*camera_gain)
 	lens.set_shader_parameter("architecture", 0. if low_motion else architecture.weight*camera_gain)

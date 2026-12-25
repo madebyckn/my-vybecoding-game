@@ -100,6 +100,7 @@ func _ready() -> void:
 		_check(manager.active.size()==9 and GameState.apartment_stage==5,"Collapse")
 		await _click("NORMAL41")
 		_check(manager.active.is_empty() and GameState.apartment_stage==0,"Restore")
+	_check_combinations(logic)
 	logic.select_stage(4)
 	await get_tree().create_timer(.32).timeout
 	await _click("NORMAL41")
@@ -111,3 +112,39 @@ func _ready() -> void:
 	print("F3 events ",manager.events.size()," • meshes ",snapshot.size()," • failures ",failures)
 	print("STEP 4.1 PASS" if failures==0 else "STEP 4.1 FAIL")
 	get_tree().quit(failures)
+
+
+func _check_combinations(logic: SanityController) -> void:
+	var manager:=logic.manager
+	var architecture:=logic.state.architecture
+	var gradual:=logic.gradual
+	logic.gradual=false
+	# Try both orders. A manual replacement must run its predecessor's undo first.
+	for group: Array in RealityEventManager.CONFLICTS:
+		for first: String in group:
+			for second: String in group:
+				if first==second: continue
+				_check(manager.force_trigger_event(first),"Conflict start "+first)
+				manager.tick(.25)
+				_check(manager.force_trigger_event(second),"Conflict replace "+second)
+				_check(not manager.active.has(first) and manager.active.size()==1,"Conflict "+first+" / "+second)
+				manager.end(second)
+	# Run every event alongside other owners and refresh profiles mid-animation.
+	for pass_index: int in 2:
+		logic.select_stage(5)
+		for event: RealityEvent in manager.events:
+			_check(manager.force_trigger_event(event.id),"Combined "+event.id)
+			manager.tick(.024)
+			logic.state.refresh()
+		_check(architecture.expansion>0.,"Picture lost on profile refresh")
+		logic.select_stage(2)
+		for event: RealityEvent in manager.events:
+			_check(event.minimum_stage<=2 or not manager.active.has(event.id),"Stage removal "+event.id)
+		logic.select_stage(4)
+		logic.restore()
+		_check(manager.active.is_empty() and manager.until.is_empty() and manager.manual_timers.is_empty(),"Timer residue")
+		_check(architecture.overrides.is_empty() and architecture.expansion==0. and architecture.swing==0.,"Architecture residue")
+		_check(logic.state.extra_vision==Vector3.ZERO and logic.state.player.perception_fov==0.,"Camera residue")
+		for part: Node3D in architecture.groups.values():
+			_check(not part.visible,"Visible after reset "+str(part.name))
+	logic.gradual=gradual
