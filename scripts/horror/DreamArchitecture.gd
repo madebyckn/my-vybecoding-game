@@ -15,6 +15,14 @@ var roofs: Dictionary[Node3D, Vector3] = {}
 var ceiling_batch: MeshInstance3D
 var original_batch: Mesh
 var raised_batch:=ArrayMesh.new()
+const BASE_HEIGHT := 4.0
+const MAX_RISE := 3.4
+var ceiling_override: float = -1.
+var rise: float = 0.
+var rose := MeshInstance3D.new()
+var fixture: MeshInstance3D
+var complete_fixture: Mesh
+var hanging := ArrayMesh.new()
 var suspension: MeshInstance3D
 var tracery_mat := ShaderMaterial.new()
 var expansion: float
@@ -53,7 +61,11 @@ func _init(apartment: Node3D) -> void:
 		container.hide()
 		groups[key] = container
 	for n: Node in home.get_children():
-		if (n.name.begins_with("Slab") and n.position.y>4.) or (n.name.begins_with("Detail") and is_equal_approx(n.position.y,3.973)):
+		if n is MeshInstance3D and ((n.name.begins_with("Trim") and n.position.y>3.8)
+				or (n.name.begins_with("Turned") and n.position.y>3.85)
+				or (n.name.begins_with("Detail") and is_equal_approx(n.position.y,3.973))):
+			roofs[n as Node3D] = n.position
+		elif n.name.begins_with("Slab") and n.position.y>4.:
 			roofs[n as Node3D] = n.position
 		elif n.name.begins_with("Drape"):
 			veil.append(n.material_override)
@@ -87,14 +99,44 @@ func _init(apartment: Node3D) -> void:
 	_build_portals()
 
 
+func _split_roses() -> void:
+	# The two rosettes and hanging lamp parts share one OBJ. Split the index
+	# buffer once so the rosettes translate without inheriting the swing.
+	fixture=home.get_node("interior14")
+	complete_fixture=fixture.mesh
+	var arrays:=complete_fixture.surface_get_arrays(0)
+	var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+	if indices.is_empty():
+		indices=PackedInt32Array(range(vertices.size()))
+	var top:=PackedInt32Array()
+	var bottom:=PackedInt32Array()
+	for i: int in range(0,indices.size(),3):
+		var triangle:=indices.slice(i,i+3)
+		if vertices[indices[i]].y>3.8:
+			top.append_array(triangle)
+		else:
+			bottom.append_array(triangle)
+	var ornament:=ArrayMesh.new()
+	arrays[Mesh.ARRAY_INDEX]=top
+	ornament.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	arrays[Mesh.ARRAY_INDEX]=bottom
+	hanging.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	rose.mesh=ornament
+	rose.material_override=fixture.material_override
+	rose.cast_shadow=fixture.cast_shadow
+	groups.vault.add_child(rose)
+
+
 func _build_ceiling_trim() -> void:
+	_split_roses()
 	# Salon14 also contains low tabletop brass. Only the high islands belong to the ceiling.
 	ceiling_batch=home.get_node("Salon14")
 	original_batch=ceiling_batch.mesh
 	var base:=original_batch.surface_get_arrays(0)
 	var points: PackedVector3Array=base[Mesh.ARRAY_VERTEX]
 	for i: int in points.size():
-		if points[i].y>3.9: points[i].y+=3.4
+		if points[i].y>3.9: points[i].y+=MAX_RISE
 	var lifted: Array=[]
 	lifted.resize(Mesh.ARRAY_MAX)
 	lifted[Mesh.ARRAY_VERTEX]=points
@@ -197,7 +239,7 @@ func seat_clock() -> void:
 		clock_group.rotation.y=-PI*.5
 		clock_group.scale=Vector3.ONE*.44
 	else:
-		var size:=maxf(.001,weight*1.21)
+		var size:=maxf(.001,minf(weight*1.21,(rise+.13)/2.5))
 		# Keep the back of the mounting plate flush even as the assembly grows.
 		clock_group.position=Vector3(-3.,3.84+1.25*size,-8.25+.34*size)
 		clock_group.rotation.y=0.
@@ -361,27 +403,12 @@ func apply(amount: float, reduced: bool) -> void:
 	weight = amount
 	low = reduced
 	brass.set_shader_parameter("tarnish",weight)
-	var rise:=3.4*amount
-	if amount>.001:
-		if ceiling_batch.mesh!=raised_batch: ceiling_batch.mesh=raised_batch
-		ceiling_batch.set_blend_shape_value(0,amount)
-	elif ceiling_batch.mesh!=original_batch:
-		ceiling_batch.mesh=original_batch
 	tracery_mat.set_shader_parameter("tarnish",amount)
 	tracery_mat.set_shader_parameter("growth",clampf(amount/.78,0.,1.))
-	for key: String in ["vault","arches","machine","roots","library","china","columns"]:
+	for key: String in ["arches","machine","roots","library","china","columns"]:
 		groups[key].visible=amount>.001 or overrides.has(key)
 	(groups.roots.get_child(0) as MeshInstance3D).material_override=brass if overrides.has("roots") else tracery_mat
-	seat_clock()
-	suspension.scale.y=.024+rise
-	for roof: Node3D in roofs:
-		roof.position=roofs[roof]+Vector3.UP*rise
-	for top: MeshInstance3D in tops:
-		# The lower edge meets the existing wall at exactly 4 m.
-		top.scale.y=maxf(.001,rise)
-		top.position.y=4.+rise*.5
-	groups.arches.scale.y=(3.94+rise)/4.68
-	groups.columns.scale.y=(3.95+rise)/5.76
+	pose_ceiling()
 	pose_paintings()
 	for mat: ShaderMaterial in veil:
 		mat.set_shader_parameter("breath",0. if low else amount)
@@ -391,8 +418,35 @@ func apply(amount: float, reduced: bool) -> void:
 		seen=0
 		room_fade=0.
 		room=0
-
 	pose_lights()
+
+
+func pose_ceiling() -> void:
+	rise=MAX_RISE*weight if ceiling_override<0. else clampf(ceiling_override,0.,MAX_RISE)
+	var raised:=rise>.0001
+	groups.vault.visible=raised or weight>.001
+	floor_skin.visible=weight>.001
+	suspension.visible=raised
+	suspension.scale.y=.024+rise
+	rose.visible=raised
+	rose.position.y=rise
+	if raised:
+		if fixture.mesh!=hanging: fixture.mesh=hanging
+		if ceiling_batch.mesh!=raised_batch: ceiling_batch.mesh=raised_batch
+		ceiling_batch.set_blend_shape_value(0,rise/MAX_RISE)
+	else:
+		if fixture.mesh!=complete_fixture: fixture.mesh=complete_fixture
+		if ceiling_batch.mesh!=original_batch: ceiling_batch.mesh=original_batch
+	seat_clock()
+	for roof: Node3D in roofs:
+		roof.position=roofs[roof]+Vector3.UP*rise
+	for top: MeshInstance3D in tops:
+		# The lower edge meets the existing wall at exactly 4 m.
+		top.visible=raised
+		top.scale.y=maxf(.001,rise)
+		top.position.y=4.+rise*.5
+	groups.arches.scale.y=(3.94+rise)/4.68
+	groups.columns.scale.y=(3.95+rise)/5.76
 
 
 func pose_paintings() -> void:
