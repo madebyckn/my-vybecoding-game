@@ -15,6 +15,7 @@ var _shade: StandardMaterial3D
 var _energy: float
 var _lit: Color
 var _emission: float
+var switch_revision: int = 0
 
 
 func _ready() -> void:
@@ -44,6 +45,8 @@ func interact(interactor: Node) -> void:
 	if not can_interact or (_tween != null and _tween.is_running()):
 		return
 	super.interact(interactor)
+	if kind==Kind.LIGHT:
+		switch_revision+=1
 	set_active(not active)
 
 

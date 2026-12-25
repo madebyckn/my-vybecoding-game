@@ -56,5 +56,37 @@ func _ready() -> void:
 	events.automatic = true
 	events.tick(400.)
 	_check(GameState.sanity == 100. and events.active.is_empty(), "Unexpected event in normal reality")
+	await _automatic_lighting(logic)
 	print("STEP 4 PASS" if failures == 0 else "STEP 4 FAIL")
 	get_tree().quit(failures)
+
+
+func _automatic_lighting(logic: SanityController) -> void:
+	# Never open F3. Exercise gameplay updates with a repeatable random sequence.
+	var lighting:=logic.lights
+	$BedsideLamp.set_active(true,true)
+	$BedsideLamp.interact($Player)
+	await get_tree().create_timer(.25).timeout
+	_check(not $BedsideLamp.active and $BedsideGlow.light_energy==0.,"Manual off")
+	var totals: Array[int]=[]
+	for sanity: float in [100.,80.,10.]:
+		lighting.rng.seed=4301
+		logic.restore()
+		GameState.sanity=sanity
+		# Isolate the lighting schedule from unrelated ambient story events.
+		logic.manager.next=INF
+		var count:=0
+		var dimmed:=false
+		for i: int in 2400:
+			var idle:=lighting.auto_target.is_empty()
+			logic._process(.05)
+			if idle and not lighting.auto_target.is_empty(): count+=1
+			if not lighting.colors.is_empty(): dimmed=true
+			_check(lighting.auto_target!="BedsideGlow" and $BedsideGlow.light_energy==0.,"Off lamp selected")
+		totals.append(count)
+		_check(dimmed==(sanity<100.),"Unexpected lamp modulation")
+	_check(totals[0]==0 and totals[1]>0 and totals[2]>totals[1],"Flicker rate")
+	_check(not logic.manager.trigger(logic.manager.events[3]),"Bedside event overrode player switch")
+	logic.restore()
+	_check(lighting.colors.is_empty() and not $BedsideLamp.active,"Flicker reset")
+	print("Auto flicker / 120 s at sanity 100, 80, 10: ",totals)

@@ -1,7 +1,7 @@
 class_name RealityDebugPanel
 extends CanvasLayer
 ## Constructed only by debug builds. The apartment continues to animate while testing.
-const Lighting=preload("res://scripts/horror/DebugLighting.gd")
+const Lighting=preload("res://scripts/horror/ApartmentLighting.gd")
 var lights: Lighting
 var rooms:=OptionButton.new()
 var lamps:=OptionButton.new()
@@ -172,7 +172,7 @@ func _build_ceiling() -> void:
 
 func _build_lights() -> void:
 	section=12
-	lights=Lighting.new(logic.state.home)
+	lights=logic.lights
 	flicker=_check("FLICKER43",false,func(v: bool) -> void:
 		lights.enabled=v
 		lights.cycle=0.
@@ -286,13 +286,11 @@ func _reset_overrides() -> void:
 	_ceiling_controls(false)
 	direction=0.
 	logic.state.architecture.ceiling_override=-1.
-	lights.restore()
 	flicker.set_pressed_no_signal(false)
 
 
 func _process(delta: float) -> void:
 	# Keep previews running after F3 closes, independently of the event scheduler.
-	lights.tick(delta)
 	if direction!=0.:
 		var arch:=logic.state.architecture
 		var target:=DreamArchitecture.MAX_RISE if direction>0. else 0.

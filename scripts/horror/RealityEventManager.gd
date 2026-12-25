@@ -186,6 +186,8 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 			if not manual: return false
 			end(other)
 	var node: Node3D = state.home.get_node(event.target)
+	if not manual and node is HouseholdControl and node.kind==HouseholdControl.Kind.LIGHT:
+		if node.switch_revision>0 and not node.active: return false
 	var t: Transform3D = node.transform
 	var undo: Callable = func() -> void: node.transform = t
 	match key:
@@ -201,12 +203,14 @@ func trigger(event: RealityEvent, manual: bool = false) -> bool:
 			var control := node as HouseholdControl
 			var desired: bool = key != "dim"
 			var initial_active := control.active
+			var revision:=control.switch_revision
 			if force_mode and control.active==desired:
 				control.set_active(not desired,true)
 			if control.active==desired or (not force_mode and control._tween and control._tween.is_running()):
 				return false
 			control.set_active(desired)
-			undo = func() -> void: control.set_active(initial_active,true)
+			undo = func() -> void:
+				if control.switch_revision==revision: control.set_active(initial_active,true)
 		"delay":
 			node.set("delay",7.)
 			undo = func() -> void: node.set("delay",0.)
@@ -374,6 +378,7 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 		"ajar","shut","empty":
 			var control:=node as HouseholdControl
 			var saved:=control.active
+			var revision:=control.switch_revision
 			if key=="ajar":
 				control.set_active(false,true)
 				control.rotation.y=-.151
@@ -383,7 +388,8 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 			else:
 				control.set_active(false,true)
 				control.set_active(true)
-			return func() -> void: control.set_active(saved,true)
+			return func() -> void:
+				if control.switch_revision==revision: control.set_active(saved,true)
 		"rug":
 			var carpet:=node as MeshInstance3D
 			var previous:=carpet.material_override

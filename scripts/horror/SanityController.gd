@@ -6,6 +6,8 @@ signal sanity_changed(value: float, previous: float)
 signal controls_changed
 signal reset_debug_overrides
 
+const Lighting=preload("res://scripts/horror/ApartmentLighting.gd")
+var lights: Lighting
 const CONFIG := GameState.CONFIG
 const PROFILES: Array[Vector4] = [
 	Vector4.ZERO, Vector4(0.,.055,0.,0.), Vector4(0.,.21,.31,.045),
@@ -23,6 +25,7 @@ func _ready() -> void:
 	state = ApartmentStateController.new(get_parent())
 	state.low_motion = GameState.reduce_distortion
 	manager = RealityEventManager.new(state)
+	lights=Lighting.new(state.home)
 	GameState.sanity_changed.connect(_on_sanity)
 	GameState.blood_amount_changed.connect(_on_blood)
 	GameState.motion_changed.connect(_motion)
@@ -97,6 +100,7 @@ func select_stage(stage: int) -> void:
 
 
 func collapse() -> void:
+	lights.restore()
 	reset_debug_overrides.emit()
 	manager.reconcile(0)
 	state.scale_all = 1.
@@ -111,6 +115,7 @@ func collapse() -> void:
 
 
 func restore() -> void:
+	lights.restore()
 	reset_debug_overrides.emit()
 	state.scale_all = 1.
 	state.architecture_gain = 1.
@@ -149,4 +154,6 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	time += delta
 	manager.tick(delta)
+	var automatic:=manager.automatic and not GameState.is_player_input_locked and not GameState.is_in_cutscene and not GameState.is_in_dialogue
+	lights.tick(delta,manager.frequency if automatic else 0.,state.camera.global_position)
 	state.perceive(time,delta)
