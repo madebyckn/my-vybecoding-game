@@ -6,7 +6,11 @@ var lights: Lighting
 var rooms:=OptionButton.new()
 var lamps:=OptionButton.new()
 var flicker: CheckBox
+var manual_ceiling: CheckBox
 var ceiling: HSlider
+var speed_slider: HSlider
+var ceiling_buttons: Array[Button]=[]
+var ceiling_return: Tween
 var height_text: Label
 var direction: float
 var speed: float=1.2
@@ -152,14 +156,17 @@ func _ready() -> void:
 
 func _build_ceiling() -> void:
 	section=11
+	manual_ceiling=_check("MANUAL_CEILING43",false,_toggle_ceiling)
 	ceiling=_range("HEIGHT43",4.,7.4,.01,4.,_set_height)
-	_range("SPEED43",.1,3.,.1,speed,func(v: float) -> void: speed=v)
+	speed_slider=_range("SPEED43",.1,3.,.1,speed,func(v: float) -> void: speed=v)
 	controls=_line()
-	_button("UP43",func() -> void: direction=1.)
-	_button("DOWN43",func() -> void: direction=-1.)
+	ceiling_buttons.append(_button("UP43",func() -> void: direction=1.))
+	ceiling_buttons.append(_button("DOWN43",func() -> void: direction=-1.))
 	controls=_line()
-	_button("MAX43",_set_height.bind(7.4))
-	_button("RESET_HEIGHT43",_set_height.bind(4.))
+	ceiling_buttons.append(_button("MAX43",_set_height.bind(7.4)))
+	_button("RESET_HEIGHT43",_release_ceiling)
+	_ceiling_controls(false)
+	logic.stage_changed.connect(func(_stage: int) -> void: _release_ceiling())
 	controls=null
 
 
@@ -206,7 +213,41 @@ func _range(key: String, low: float, high: float, step: float, start: float, cha
 	return slider
 
 
+func _ceiling_controls(active: bool) -> void:
+	manual_ceiling.set_pressed_no_signal(active)
+	ceiling.editable=active
+	speed_slider.editable=active
+	for button: Button in ceiling_buttons:
+		button.disabled=not active
+
+
+func _release_ceiling() -> void:
+	if manual_ceiling.button_pressed:
+		_toggle_ceiling(false)
+
+
+func _toggle_ceiling(active: bool) -> void:
+	direction=0.
+	_ceiling_controls(active)
+	if ceiling_return: ceiling_return.kill()
+	var arch:=logic.state.architecture
+	var start:=arch.rise
+	if active:
+		arch.ceiling_override=start
+		return
+	# Follow the live profile during a simultaneous gradual stage transition.
+	ceiling_return=create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var blend:=func(t: float) -> void:
+		arch.ceiling_override=lerpf(start,DreamArchitecture.MAX_RISE*arch.weight,t)
+		arch.pose_ceiling()
+	ceiling_return.tween_method(blend,0.,1.,.8)
+	ceiling_return.tween_callback(func() -> void:
+		arch.ceiling_override=-1.
+		arch.pose_ceiling())
+
+
 func _set_height(metres: float) -> void:
+	if not manual_ceiling.button_pressed: return
 	direction=0.
 	var arch:=logic.state.architecture
 	arch.ceiling_override=metres-DreamArchitecture.BASE_HEIGHT
@@ -241,6 +282,8 @@ func _lighting_action(key: String) -> void:
 
 
 func _reset_overrides() -> void:
+	if ceiling_return: ceiling_return.kill()
+	_ceiling_controls(false)
 	direction=0.
 	logic.state.architecture.ceiling_override=-1.
 	lights.restore()
@@ -374,13 +417,14 @@ func _slider(key: String, maximum: float, callback: Callable) -> void:
 	values.append(number)
 
 
-func _button(key: String, callback: Callable) -> void:
+func _button(key: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = key
 	button.pressed.connect(callback)
 	button.name=key
 	button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	(controls if controls else page).add_child(button)
+	return button
 
 
 func _check(key: String, value: bool, callback: Callable) -> CheckBox:

@@ -695,3 +695,6 @@ msgstr "Ceiling light"
 
 msgid "BEDSIDE43"
 msgstr "Bedside lamp"
+
+msgid "MANUAL_CEILING43"
+msgstr "Manual ceiling control"

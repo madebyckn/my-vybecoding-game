@@ -695,3 +695,6 @@ msgstr "Потолочный свет"
 
 msgid "BEDSIDE43"
 msgstr "Прикроватная лампа"
+
+msgid "MANUAL_CEILING43"
+msgstr "Ручное управление потолком"

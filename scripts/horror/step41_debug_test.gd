@@ -188,8 +188,12 @@ func _environment_controls(logic: SanityController) -> void:
 			await _click("PAUSE41")
 		_check(logic.manager.automatic==(stage==5),"Scheduler state")
 		await _pick(panel.category,11)
-		await _click("RESET_HEIGHT43")
-		_check(arch.rise==0. and not arch.rose.visible,"Reset ceiling")
+		var automatic_rise:=DreamArchitecture.MAX_RISE*arch.weight
+		_check(not panel.manual_ceiling.button_pressed and not panel.ceiling.editable,"Ceiling defaults to automatic")
+		await _click("MAX43")
+		_check(arch.ceiling_override<0. and is_equal_approx(arch.rise,automatic_rise),"Disabled manual ceiling")
+		await _click("MANUAL_CEILING43")
+		_check(panel.ceiling.editable and panel.speed_slider.editable,"Enable manual ceiling")
 		await _click("HEIGHT43")
 		await _click("SPEED43")
 		_check(arch.rise>1. and arch.rise<2. and panel.speed>1.3,"Height and speed")
@@ -208,6 +212,23 @@ func _environment_controls(logic: SanityController) -> void:
 		await _click("MAX43")
 		_check(is_equal_approx(arch.rise,3.4) and panel.direction==0.,"Maximum height")
 		_check(is_equal_approx(arch.ceiling_batch.get_blend_shape_value(0),1.),"Ceiling filigree")
+		await _click("MANUAL_CEILING43")
+		await get_tree().create_timer(.32).timeout
+		_check(arch.rise>automatic_rise and arch.rise<3.4,"Smooth release")
+		await get_tree().create_timer(.56).timeout
+		_check(arch.ceiling_override<0. and is_equal_approx(arch.rise,automatic_rise),"Automatic profile resumed")
+		await _click("MANUAL_CEILING43")
+		await _click("MAX43")
+		await _click("RESET_HEIGHT43")
+		await get_tree().create_timer(.9).timeout
+		_check(not panel.manual_ceiling.button_pressed and arch.ceiling_override<0. and is_equal_approx(arch.rise,automatic_rise),"Stage-aware reset")
+		_check(GameState.apartment_stage==stage,"Ceiling reset kept stage")
+		await _click("MANUAL_CEILING43")
+		await _click("MAX43")
+		logic.select_stage(3)
+		await get_tree().create_timer(.9).timeout
+		_check(not panel.manual_ceiling.button_pressed and arch.ceiling_override<0. and is_equal_approx(arch.rise,DreamArchitecture.MAX_RISE*arch.weight),"Stage clears stale override")
+		logic.select_stage(stage)
 		await _pick(panel.category,12)
 		for key: String in ["FREQ_LIGHT43","POWER43","DURATION43"]:
 			await _click(key)
@@ -253,6 +274,8 @@ func _environment_controls(logic: SanityController) -> void:
 		await _click("ALL_OFF43")
 		await _click("FLICKER43")
 		await _pick(panel.category,11)
+		await _click("MANUAL_CEILING43")
+		await _click("MAX43")
 		await _click("DOWN43")
 		await _click("NORMAL41")
 		_check(arch.rise==0. and panel.direction==0. and not lights.enabled and not panel.flicker.button_pressed,"Global reset")
