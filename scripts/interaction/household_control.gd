@@ -66,14 +66,17 @@ func set_active(value: bool, immediate: bool = false) -> void:
 			_water.play()
 		else:
 			_water.stop()
-	if not immediate and active != value:
+	var audible := not immediate and active != value
+	if audible:
 		match kind:
 			Kind.LIGHT, Kind.TAP:
 				FlatAudio.play(self, preload("res://assets/audio/flat/switch.ogg"), -9.0, 1.1 if value else .88)
 			Kind.DRAWER:
-				FlatAudio.play(self, preload("res://assets/audio/flat/drawer.ogg"), -10.0, 1.03 if value else .96)
+				var slide := preload("res://assets/audio/flat/drawer.ogg") if value else preload("res://assets/audio/flat/drawer_back.ogg")
+				FlatAudio.play(self, slide, -13.)
 			Kind.CUPBOARD:
-				FlatAudio.play(self, FlatAudio.SWING, -14.0, 1.23)
+				var hinge := preload("res://assets/audio/flat/cabinet_open.ogg") if value else preload("res://assets/audio/flat/cabinet_swing.ogg")
+				FlatAudio.play(self, hinge, -11. if value else -16.)
 	active = value
 	_update_text()
 	_tween = create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
@@ -92,7 +95,7 @@ func set_active(value: bool, immediate: bool = false) -> void:
 			_tween.tween_property(self, "position", _rest + Vector3.BACK * travel if active else _rest, 0.46)
 		Kind.CUPBOARD:
 			_tween.tween_property(self, "rotation:y", deg_to_rad(travel) if active else 0.0, 0.53)
-			if not immediate and not active:
-				_tween.chain().tween_callback(FlatAudio.play.bind(self, FlatAudio.SHUT, -12.0, 1.45))
+			if audible and not active:
+				_tween.chain().tween_callback(FlatAudio.play.bind(self, preload("res://assets/audio/flat/cabinet_shut.ogg"), -12.))
 	if immediate:
 		_tween.custom_step(1.0)
