@@ -51,6 +51,7 @@ func _on_sanity(value: float, previous: float) -> void:
 
 func _set_profile(stage: int, instant: bool) -> void:
 	manager.reconcile(stage)
+	state.architecture.follow_stage(stage,0. if instant else CONFIG.reality_transition_seconds)
 	amounts = PROFILES[stage] * CONFIG.reality_strength
 	_sync_blood()
 	_present(stage,instant)

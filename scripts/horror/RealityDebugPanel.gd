@@ -10,7 +10,6 @@ var manual_ceiling: CheckBox
 var ceiling: HSlider
 var speed_slider: HSlider
 var ceiling_buttons: Array[Button]=[]
-var ceiling_return: Tween
 var height_text: Label
 var direction: float
 var speed: float=1.2
@@ -166,7 +165,6 @@ func _build_ceiling() -> void:
 	ceiling_buttons.append(_button("MAX43",_set_height.bind(7.4)))
 	_button("RESET_HEIGHT43",_release_ceiling)
 	_ceiling_controls(false)
-	logic.stage_changed.connect(func(_stage: int) -> void: _release_ceiling())
 	controls=null
 
 
@@ -229,21 +227,14 @@ func _release_ceiling() -> void:
 func _toggle_ceiling(active: bool) -> void:
 	direction=0.
 	_ceiling_controls(active)
-	if ceiling_return: ceiling_return.kill()
 	var arch:=logic.state.architecture
 	var start:=arch.rise
 	if active:
 		arch.ceiling_override=start
 		return
-	# Follow the live profile during a simultaneous gradual stage transition.
-	ceiling_return=create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	var blend:=func(t: float) -> void:
-		arch.ceiling_override=lerpf(start,DreamArchitecture.MAX_RISE*arch.weight,t)
-		arch.pose_ceiling()
-	ceiling_return.tween_method(blend,0.,1.,.8)
-	ceiling_return.tween_callback(func() -> void:
-		arch.ceiling_override=-1.
-		arch.pose_ceiling())
+	arch.automatic_rise=start
+	arch.ceiling_override=-1.
+	arch.follow_stage(GameState.apartment_stage,.8)
 
 
 func _set_height(metres: float) -> void:
@@ -282,7 +273,6 @@ func _lighting_action(key: String) -> void:
 
 
 func _reset_overrides() -> void:
-	if ceiling_return: ceiling_return.kill()
 	_ceiling_controls(false)
 	direction=0.
 	logic.state.architecture.ceiling_override=-1.

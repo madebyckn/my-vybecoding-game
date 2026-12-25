@@ -180,6 +180,13 @@ func _environment_controls(logic: SanityController) -> void:
 	for id: String in lights.sources: start_colors[id]=lights.sources[id].light_color
 	var old_gradual:=logic.gradual
 	logic.gradual=false
+	for i: int in 6:
+		logic.select_stage(i)
+		var height: float=[4.,4.2,4.6,5.2,6.2,7.4][i]
+		_check(is_equal_approx($Slab4.position.y-.1,height),"Ceiling stage "+str(i))
+		_check(is_equal_approx($Trim17.position.y+.06,height),"Cornice stage "+str(i))
+		for top: MeshInstance3D in arch.tops:
+			if i>0: _check(is_equal_approx(top.position.y+top.scale.y*.5,height),"Wall extension")
 	for stage: int in [0,5]:
 		TranslationServer.set_locale("ru" if stage==0 else "en")
 		logic.select_stage(stage)
@@ -188,7 +195,7 @@ func _environment_controls(logic: SanityController) -> void:
 			await _click("PAUSE41")
 		_check(logic.manager.automatic==(stage==5),"Scheduler state")
 		await _pick(panel.category,11)
-		var automatic_rise:=DreamArchitecture.MAX_RISE*arch.weight
+		var automatic_rise:=DreamArchitecture.CEILING_HEIGHTS[stage]-4.
 		_check(not panel.manual_ceiling.button_pressed and not panel.ceiling.editable,"Ceiling defaults to automatic")
 		await _click("MAX43")
 		_check(arch.ceiling_override<0. and is_equal_approx(arch.rise,automatic_rise),"Disabled manual ceiling")
@@ -212,9 +219,10 @@ func _environment_controls(logic: SanityController) -> void:
 		await _click("MAX43")
 		_check(is_equal_approx(arch.rise,3.4) and panel.direction==0.,"Maximum height")
 		_check(is_equal_approx(arch.ceiling_batch.get_blend_shape_value(0),1.),"Ceiling filigree")
+		if stage==5: await _click("HEIGHT43")
 		await _click("MANUAL_CEILING43")
 		await get_tree().create_timer(.32).timeout
-		_check(arch.rise>automatic_rise and arch.rise<3.4,"Smooth release")
+		_check(arch.rise>0. and arch.rise<3.4,"Smooth release")
 		await get_tree().create_timer(.56).timeout
 		_check(arch.ceiling_override<0. and is_equal_approx(arch.rise,automatic_rise),"Automatic profile resumed")
 		await _click("MANUAL_CEILING43")
@@ -227,7 +235,10 @@ func _environment_controls(logic: SanityController) -> void:
 		await _click("MAX43")
 		logic.select_stage(3)
 		await get_tree().create_timer(.9).timeout
-		_check(not panel.manual_ceiling.button_pressed and arch.ceiling_override<0. and is_equal_approx(arch.rise,DreamArchitecture.MAX_RISE*arch.weight),"Stage clears stale override")
+		_check(panel.manual_ceiling.button_pressed and is_equal_approx(arch.rise,3.4),"Stage preserves manual override")
+		await _click("MANUAL_CEILING43")
+		await get_tree().create_timer(.9).timeout
+		_check(is_equal_approx(arch.rise,1.2),"Return to current stage")
 		logic.select_stage(stage)
 		await _pick(panel.category,12)
 		for key: String in ["FREQ_LIGHT43","POWER43","DURATION43"]:

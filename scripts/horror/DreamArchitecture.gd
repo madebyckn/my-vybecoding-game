@@ -17,6 +17,9 @@ var original_batch: Mesh
 var raised_batch:=ArrayMesh.new()
 const BASE_HEIGHT := 4.0
 const MAX_RISE := 3.4
+const CEILING_HEIGHTS: Array[float] = [4.0, 4.2, 4.6, 5.2, 6.2, 7.4]
+var automatic_rise: float = 0.
+var _ceiling_motion: Tween
 var ceiling_override: float = -1.
 var rise: float = 0.
 var rose := MeshInstance3D.new()
@@ -421,8 +424,25 @@ func apply(amount: float, reduced: bool) -> void:
 	pose_lights()
 
 
+# The ceiling has its own track. Refreshing materials or changing the
+# strength of the nightmare must never change its destination.
+func follow_stage(stage: int, seconds: float) -> void:
+	if _ceiling_motion: _ceiling_motion.kill()
+	var target:=CEILING_HEIGHTS[stage]-BASE_HEIGHT
+	if seconds<=0. or ceiling_override>=0. or is_equal_approx(automatic_rise,target):
+		_set_rise(target)
+		return
+	_ceiling_motion=home.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_ceiling_motion.tween_method(_set_rise,automatic_rise,target,seconds)
+
+
+func _set_rise(value: float) -> void:
+	automatic_rise=value
+	pose_ceiling()
+
+
 func pose_ceiling() -> void:
-	rise=MAX_RISE*weight if ceiling_override<0. else clampf(ceiling_override,0.,MAX_RISE)
+	rise=automatic_rise if ceiling_override<0. else clampf(ceiling_override,0.,MAX_RISE)
 	var raised:=rise>.0001
 	groups.vault.visible=raised or weight>.001
 	floor_skin.visible=weight>.001
