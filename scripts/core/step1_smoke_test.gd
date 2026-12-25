@@ -29,7 +29,7 @@ func _ready() -> void:
 	var buses: Array[String] = []
 	for index: int in range(AudioServer.bus_count):
 		buses.append(AudioServer.get_bus_name(index))
-	_check(buses == ["Master", "Ambience", "SFX", "Voices", "Music", "Mental"],
+	_check(buses == ["Master", "Ambience", "SFX", "Voices", "Music", "Mental", "Mentor"],
 			"Audio " + ", ".join(buses))
 	for action: String in BINDINGS:
 		_check(_matches_bindings(action), "Input " + action)
