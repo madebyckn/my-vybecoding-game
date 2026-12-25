@@ -63,6 +63,7 @@ func _ready()->void:
 		count+=1
 	check(story.serialize()==base,"Changed story state")
 	print("STEP 5.4 PASS" if failures==0 else "STEP 5.4 FAIL"," objects ",count," failures ",failures)
+	await preload("res://scripts/core/audio_test_cleanup.gd").drain(self)
 	get_tree().quit(failures)
 
 func press()->void:

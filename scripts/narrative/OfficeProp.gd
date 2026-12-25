@@ -120,7 +120,7 @@ func build(data: MemoryData, close_up:bool=false) -> void:
 				var a:=TAU*i/60.
 				var v:=Vector2(sin(a),cos(a))
 				_box(v.x*.424,v.y*.424,z+.022,.006,.037 if i%5==0 else .018,.004,INK).rotation.z=-a
-				if i%5==0: _print(str(12 if i==0 else i/5),v.x*.357,v.y*.357,z+.028,.065)
+				if i%5==0: _print(["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"][i/5],v.x*.357,v.y*.357,z+.028,.057)
 			_box(0,-.131,z+.036,.014,.39,.012,INK)
 			_box(-.076,-.076,z+.045,.023,.275,.012,INK).rotation.z=-PI/4.
 			_disc(0,0,z+.06,.038,.02,GOLD)
@@ -154,7 +154,7 @@ func build(data: MemoryData, close_up:bool=false) -> void:
 				_frame(.835,1.094,z+.015,GOLD)
 				_frame(.802,1.06,z+.015,GOLD)
 				_print("s5_habit",0,.24,z+.019,.077,GOLD)
-				_print("s5_sleep",0,.07,z+.019,.061,GOLD)
+				_inlay(Print.STAFF,Vector3(0,-.056,z+.021),Vector2(.492,.492))
 				_print("•   А. В.   •",0,-.388,z+.019,.055,GOLD)
 				for y: float in [-.43,-.37,.37,.43]: _box(-.49,y,0,.041,.019,depth+.03,GOLD)
 			_frame(.91,height-.085,-z-.002,GOLD)
@@ -171,9 +171,7 @@ func build(data: MemoryData, close_up:bool=false) -> void:
 			_print("s5_doctor",0,0,-z-.004,.054)
 		"photo":
 			_box(0,0,0,1,height,depth,"ffeacd",PAPER)
-			var print_mesh:=QuadMesh.new()
-			print_mesh.size=Vector2(.899,.925)
-			_part(print_mesh,Vector3(0,.04,z+.003),"e9c39b",preload("res://assets/textures/atelier/embankment.png"))
+			_inlay(Print.PHOTO,Vector3(0,.04,z+.003),Vector2(.899,.925))
 			_print("s5_garden",0,-.486,z+.009,.05)
 			_print("IX   •   1891",0,.14,-z-.004,.061)
 			_print("А. В.",0,-.13,-z-.004,.048)
@@ -278,6 +276,12 @@ func _extras(id:String)->void:
 			_ring(0,0,.12,.294,.006,BRONZE)
 			_chain(.025,.687,10)
 			if detail:
+				var crystal:=_oval(0,0,.165,.917,.917,.029,STEEL)
+				var polish:=StandardMaterial3D.new()
+				polish.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+				polish.albedo_color=Color(.72,.89,1.,.055)
+				polish.roughness=.11
+				crystal.material_override=polish
 				_print("ПЕТЕРБУРГЪ",0,.207,.128,.029)
 				_ring(0,-.164,.128,.079,.004,BRONZE)
 				_box(.016,-.16,.136,.087,.005,.006,INK).rotation.z=.45
@@ -288,17 +292,7 @@ func _extras(id:String)->void:
 				for i:int in 56:
 					var a:=i*TAU/56.
 					_oval(.485*cos(a),.485*sin(a),0,.04,.04,.18,BRONZE)
-				for v:Vector3 in [Vector3(-.14,.09,.176),Vector3(.144,-.08,.127),Vector3(.16,.173,.085),Vector3(-.12,-.19,.079)]:
-					var wheel_start:=get_child_count()
-					_ring(v.x,v.y,-.117,v.z,.012,BRONZE)
-					_disc(v.x,v.y,-.128,.031,.036,WINE)
-					_disc(v.x,v.y,-.148,.019,.008,GOLD)
-					_box(v.x,v.y,-.153,.029,.004,.003,INK).rotation.z=v.x*8.
-					for j:int in 20:
-						var a:=TAU*j/20.
-						_box(v.x+sin(a)*v.z,v.y+cos(a)*v.z,-.121,.021,.04,.02,BRONZE).rotation.z=-a
-						if j%5==0: _box(v.x+sin(a)*v.z*.5,v.y+cos(a)*v.z*.5,-.116,.018,v.z,.019,BRONZE).rotation.z=-a
-					_group(wheel_start,"Gear"+str(wheel_start),Vector3(v.x,v.y,-.12))
+				_train()
 				var crown_start:=get_child_count()
 				for i:int in 9: _stem(.492+i*.008,.005,.075,.075,GOLD)
 				_group(crown_start,"Crown",Vector3(0,.524,0))
@@ -346,6 +340,8 @@ func _craft(id:String)->void:
 				_stem(.4,.17,.055,.003,GOLD).scale.z=.26
 				_box(0,.4,.01,.004,.14,.006,INK)
 				_disc(0,.367,.017,.01,.006,INK)
+				for side:float in [-1.,1.]:
+					_box(.015*side,.361,.014,.003,.044,.003,BRONZE).rotation.z=side*.55
 				_oval(.042,-.31,0,.028,.26,.026,GOLD)
 			elif id=="key":
 				_ring(0,.32,0,.163,.028)
@@ -353,7 +349,8 @@ func _craft(id:String)->void:
 				_stem(-.143,.615,.038,.038,BRONZE)
 				for y:float in [-.42,-.28,.084,.145]: _stem(y,.026,.056,.056,GOLD)
 				_box(.103,-.359,0,.161,.098,.04,GOLD)
-				_box(.149,-.445,0,.04,.09,.04,GOLD)
+				for i in 3: _box(.055+i*.049,-.418,0,.027,.037+.025*i,.04,GOLD)
+				_rosette(0,.32,.012,.067,5)
 			elif id=="fork":
 				_stem(-.306,.387,.023,.023,STEEL)
 				_oval(0,-.478,0,.07,.055,.07,STEEL)
@@ -361,7 +358,11 @@ func _craft(id:String)->void:
 				for x:float in [-.081,.081]: _box(x,.19,0,.038,.62,.04,STEEL)
 				_stem(-.15,.04,.041,.041,GOLD)
 			else:
-				_oval(0,-.29,0,.115,.45,.069,WINE)
+				_oval(0,-.29,0,.132,.46,.069,EBONY)
+				for sign_x:float in [-1.,1.]:
+					_oval(.032*sign_x,-.285,.033,.009,.348,.008,GOLD)
+				for i in 7:
+					_disc(.016*sin(i*PI*.5),-.37+i*.03,.035,.006,.006,GOLD)
 				for y:float in [-.425,-.285,-.165]: _disc(0,y,0,.012,.068,GOLD)
 				var hinge:=get_child_count()
 				_box(0,.139,0,.133,.437,.023,STEEL)
@@ -372,7 +373,9 @@ func _craft(id:String)->void:
 					_box(0,.413,0,.132,.129,.022,STEEL)
 					_box(.048,.19,.015,.026,.566,.006,IVORY)
 					_box(-.059,.187,0,.026,.584,.036,EBONY)
-					_print("III",0,.16,.019,.035,INK)
+					_print("ПЕТЕРБУРГЪ",-.012,.15,.02,.023,INK).rotation.z=PI/2
+					for y:float in [.025,.275,.34]:
+						_ring(-.012,y,.018,.018,.003,BRONZE)
 				_box(0,-.073,0,.16,.045,.071,GOLD)
 				_group(hinge,"Blade",Vector3(0,-.073,0))
 			for n:Node3D in get_children():
@@ -390,13 +393,21 @@ func _craft(id:String)->void:
 				lens.material_override=glass
 				_box(s*.12,0,-.046,.7,.018,.017,BRONZE).rotation.z=s*.178
 				_disc(s*.47,0,-.024,.024,.087,GOLD)
+				if detail:
+					_box(s*.47,0,.021,.031,.004,.004,INK).rotation.z=.53*s
+					_oval(s*.077,-.042,-.022,.03,.082,.026,IVORY).rotation.z=-.3*s
 			_box(0,0,0,.154,.025,.021,GOLD)
 		"ink","scent","drug","wine","seal","candle","umbrella":
 			if id=="candle":
 				_profile([-.5,.23,-.47,.25,-.44,.19,-.4,.124,-.31,.061,-.24,.091,-.16,.04,.07,.038,.13,.151,.15,.148,.18,.083],GOLD)
 				_stem(.324,.304,.067,.06,IVORY)
 				_stem(.49,.034,.008,.006,INK)
-				_oval(.058,.42,0,.031,.156,.034,IVORY)
+				for i in 7:
+					var a:=i*TAU/7.
+					var drip:=.094+.064*sin(2.7*i)
+					_oval(.059*cos(a),.478-.5*drip,.059*sin(a),.03,drip,.033,IVORY)
+				_ring(0,.469,0,.056,.012,IVORY).rotation.x=0.
+				_ring(0,.144,0,.145,.009,BRONZE).rotation.x=0.
 				_ring(.119,-.07,0,.112,.017)
 			elif id=="seal":
 				_profile([-.5,.21,-.4,.21,-.36,.133,-.24,.117,-.18,.169],GOLD)
@@ -432,9 +443,14 @@ func _craft(id:String)->void:
 				_stem(.417,.101,.122,.143,GOLD)
 				_oval(0,.479,0,.29,.115,.29,c)
 				_group(cap,"Stopper",Vector3(0,.369,0))
-				_disc(0,-.185,r+.031,.129,.068,IVORY)
-				_print({"drug":"℞","wine":"1892","scent":"V","ink":"АВ"}[id],0,-.185,r+.069,.075)
-				_ring(0,-.185,r+.066,.124,.009)
+				if id in ["drug","scent"]:
+					var offset:=r+(.035 if id=="scent" else .004)
+					_box(0,-.204,offset,.36,.37,.014,BRONZE)
+					_inlay(Print.TINCTURE if id=="drug" else Print.VIOLET,Vector3(0,-.204,offset+.008),Vector2(.35,.355))
+				else:
+					_disc(0,-.185,r+.031,.129,.068,IVORY)
+					_print("1892" if id=="wine" else "АВ",0,-.185,r+.069,.075)
+					_ring(0,-.185,r+.066,.124,.009)
 		"cup","soap":
 			var dish:=id=="soap"
 			var top:=.105 if dish else .354
@@ -454,6 +470,12 @@ func _craft(id:String)->void:
 				for i:int in 12:
 					var a:=TAU*i/12.
 					_oval(.423*cos(a),.111,.423*sin(a),.048,.174,.048,JADE)
+					if detail:
+						for side:float in [-1.,1.]:
+							var leaf:=_oval(.427*cos(a+side*.082),.146,.427*sin(a+side*.082),.031,.088,.021,"446876")
+							leaf.rotation.y=PI/2.-a
+							leaf.rotate_object_local(Vector3.BACK,.57*side)
+						_oval(.432*cos(a),.207,.432*sin(a),.035,.035,.035,GOLD)
 		"clock","locket","mirror","record":
 			var r:=.336 if id=="clock" else .5
 			_disc(0,0,0,r,.26 if upright else .057,EBONY if id=="record" else GOLD)
@@ -514,6 +536,11 @@ func _craft(id:String)->void:
 				_oval(x+s*.159,-.047,0,.093,.34,.081,INK).rotation.z=-s*.51
 				_box(x,-.354,0,.304,.184,.102,INK,HIDE)
 				_disc(x,-.359,.055,.028,.018,GOLD)
+				if detail:
+					for j in 13:
+						_box(x-.13+.022*j,-.422,.052,.013,.004,.002,"b99869").rotation.z=.27
+					for j in 3:
+						_oval(x+.059*(j-1),-.11,.047,.009,.26,.008,BRONZE).rotation.z=.13*(1-j)
 		_:
 			_stationery(id)
 
@@ -570,8 +597,9 @@ func _stationery(id:String)->void:
 			_print("С.-Петербургъ",0,-.097,z+.011,.052)
 		_:
 			if id=="matches":
-				_print("СПИЧКИ",0,.143,z+.012,.114,IVORY)
-				for i:int in 5: _oval((i-2)*.064,-.093,z+.009,.046,.187,.012,GOLD).rotation.z=(2-i)*.29
+				_inlay(Print.SWALLOW,Vector3(0,0,z+.01),Vector2(.91,.597))
+			elif id=="box":
+				_inlay(Print.IRIS,Vector3(0,0,z+.015),Vector2(.64,.567))
 			else:
 				_rosette(0,0,z+.012,.207,5 if id=="box" else 9,foil)
 			if id=="book": _print("СТИХИ",0,.369,z+.016,.096,GOLD)
@@ -599,3 +627,89 @@ func _flap(half_width:float, crease:float, tip:float, z:float)->void:
 	var start:=get_child_count()
 	add_child(flap)
 	_group(start,"Fold",Vector3(0,crease,z))
+
+# A closed ribbon with a rectangular section for gear rims and the hairspring.
+func _ribbon(path: Array[Vector2], width: float, thick: float, pos: Vector3, tint: String) -> void:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var last:Array[Vector3]=[]
+	for p in path:
+		var edge:=p.normalized()*(width if width>0. else p.length()-.006)
+		var row:Array[Vector3]=[Vector3(p.x,p.y,0),Vector3(p.x,p.y,thick),
+			Vector3(edge.x,edge.y,thick),Vector3(edge.x,edge.y,0)]
+		if not last.is_empty():
+			for i in 4:
+				var j:=(i+1)%4
+				for vertex in [last[i],row[i],row[j],last[i],row[j],last[j]]:
+					st.add_vertex(vertex)
+		last=row
+	st.generate_normals()
+	var piece:=MeshInstance3D.new()
+	piece.mesh=st.commit()
+	var finish:=StandardMaterial3D.new()
+	finish.albedo_color=Color(tint)
+	finish.metallic=.52
+	finish.roughness=.31
+	finish.cull_mode=BaseMaterial3D.CULL_DISABLED
+	piece.material_override=finish
+	piece.position=pos
+	add_child(piece)
+
+
+const TEETH:=[30,20,16,12]
+func _train()->void:
+	_disc(0,0,-.106,.383,.006,EBONY)
+	# A common module and half-pitch offset on alternate wheels.
+	var centers:=[Vector2(-.12,.064),Vector2(.18,.064),Vector2(.18,-.152),Vector2(-.12,-.188)]
+	for i in TEETH.size():
+		var n:int=TEETH[i]
+		var r:=.006*n
+		var x:float=centers[i].x
+		var y:float=centers[i].y
+		var first:=get_child_count()
+		var outline:Array[Vector2]=[]
+		for j in n:
+			for k in 4:
+				var phase:float=[-.36,-.14,.14,.36][k]
+				var a:=TAU*(j+phase+(.5 if i==1 else 0.))/n
+				outline.append(Vector2.from_angle(a)*(r+(.009 if k==1 or k==2 else -.012)))
+		outline.append(outline[0])
+		_ribbon(outline,r-.026,.024,Vector3(x,y,-.139),"f2bd66" if i%2==0 else "ce8b50")
+		for j in 6:
+			var a:=TAU*j/6.
+			_box(x+cos(a)*r*.46,y+sin(a)*r*.46,-.126,r*.87,.014,.018,GOLD).rotation.z=a
+		_disc(x,y,-.128,.031,.038,BRONZE)
+		_disc(x,y,-.148,.019,.007,GOLD)
+		_box(x,y,-.152,.026,.004,.002,INK).rotation.z=.7
+		_group(first,"Gear"+str(i),Vector3(x,y,-.12))
+	var spring:Array[Vector2]=[]
+	for i in 161:
+		spring.append(Vector2.from_angle(i*TAU/32.)*(.018+.00044*i))
+	_ribbon(spring,0.,.006,Vector3(.07,.25,-.124),"d7be87")
+	_ring(.07,.25,-.131,.105,.006,BRONZE)
+
+# Two rows of four illustrations. The inset keeps adjacent prints off the rim.
+enum Print { PHOTO, TINCTURE, LADY, MOTH, STAFF, VIOLET, SWALLOW, IRIS }
+func _inlay(tile:int, pos:Vector3, size:Vector2, round_cut:bool=false)->MeshInstance3D:
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var count:=64 if round_cut else 4
+	for i in count:
+		var angle:=TAU*i/count
+		var start:=angle if round_cut else angle+PI/4.
+		var radius:=.5 if round_cut else sqrt(.5)
+		for p:Vector2 in [Vector2.ZERO,Vector2.from_angle(start+TAU/count)*radius,Vector2.from_angle(start)*radius]:
+			surface.set_normal(Vector3.BACK)
+			surface.set_uv((Vector2(tile%4,tile/4)+Vector2(.5,.5)+Vector2(p.x,-p.y)*.975)/Vector2(4,2))
+			surface.add_vertex(Vector3(p.x*size.x,p.y*size.y,0))
+	var panel:=MeshInstance3D.new()
+	panel.mesh=surface.commit()
+	var paint:=StandardMaterial3D.new()
+	paint.albedo_texture=preload("res://assets/textures/atelier/miniatures.png")
+	paint.roughness=.64
+	paint.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	panel.material_override=paint
+	panel.position=pos
+	add_child(panel)
+	return panel

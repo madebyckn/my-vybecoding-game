@@ -108,12 +108,12 @@ func pose(value:float,key:String)->void:
 			node.position.x+=.34*smoothstep(.4,1.,value)
 			node.rotate_y(PI*value)
 			node.rotate_z(-.35*smoothstep(.48,1.,value))
-		"blade": node.rotate_z(2.99*value)
+		"blade": node.rotate_z(-2.99*value)
 		"crown":
 			if kind=="clock": node.rotate_z(TAU*value)
 			else: node.rotate_y(TAU*value)
 			for i in gears.size():
-				var ratio:float=[-.0625,-.75][i] if kind=="clock" else (1. if i%2==0 else -1.)*(1.+.25*i)
+				var ratio:float=[-.0625,-.75][i] if kind=="clock" else (1. if i%2==0 else -1.)*(30./TEETH[i])
 				gears[i].rotation.z=(TAU*value+gear_phase)*ratio
 		"tray": node.position.y-=.52*value
 		"floor": node.rotate_x(-1.85*value)
@@ -139,8 +139,11 @@ func _process(delta:float)->void:
 	if kind=="watch" and amounts.get("crown",0.)>0.:
 		var tick:=delta*.38*amounts.crown
 		gear_phase+=tick
+		var beat:=sin(gear_phase*32.)
+		$Balance.rotation.z=.82*beat
+		$Pallet.rotation.z=.16*tanh(beat*4.)
 		for i in gears.size():
-			gears[i].rotate_z(tick*(1. if i%2==0 else -1.)*(1.+.25*i))
+			gears[i].rotate_z(tick*(1. if i%2==0 else -1.)*(30./TEETH[i]))
 	if not fluid: return
 	elapsed+=delta
 	var tilt:=clampf(global_basis.x.normalized().y,-.075,.075)
@@ -156,6 +159,9 @@ func _frame_open()->void:
 		"box":
 			framing.y=.18*open
 			fit_limit=lerpf(.83,.68,open)
+		"razor":
+			fit_limit=lerpf(1.68,1.23,amounts.blade)
+			framing.x=.238*(1.-amounts.blade)
 		"matches":
 			framing.y=-.26*amounts.tray
 			fit_limit=.85
@@ -213,6 +219,7 @@ func _assemble()->void:
 			blade.position.z+=.054
 			blade.scale.y=.76
 			_disc(blade.position.x,0,.026,.041,.135,GOLD)
+			blade.rotate_z(2.99)
 			joint("blade",blade)
 		"drug","scent","wine","ink": _bottle()
 	_frame_open()
@@ -228,10 +235,19 @@ func _watch()->void:
 	joint("crown",$Crown)
 	_stem(0,.175,.032,.032,GOLD,-.48,-.144)
 	var first:=get_child_count()
+	_ring(.07,.25,-.139,.088,.008)
+	_box(.07,.25,-.141,.172,.012,.014,GOLD)
+	_disc(.07,.25,-.146,.016,.013,WINE)
+	_group(first,"Balance",Vector3(.07,.25,-.138))
+	first=get_child_count()
+	_box(.243,-.222,-.136,.014,.112,.012,BRONZE).rotation.z=.47
+	_disc(.243,-.222,-.145,.014,.008,GOLD)
+	_group(first,"Pallet",Vector3(.243,-.222,-.136))
+	first=get_child_count()
 	_disc(0,0,-.179,.474,.038,GOLD)
 	_disc(0,0,-.20,.426,.009,WINE)
 	_ring(0,0,-.21,.41,.009)
-	_rosette(0,0,-.216,.32,12)
+	_inlay(Print.MOTH,Vector3(0,0,-.208),Vector2(.812,.812),true).rotation.y=PI
 	_ring(0,0,-.155,.403,.004,BRONZE)
 	_print("А. В.   •   1891",0,0,-.156,.06,INK).rotation.y=0.
 	_attach(first,"lid",Vector3(-.48,0,-.144))
@@ -239,23 +255,31 @@ func _watch()->void:
 func _locket()->void:
 	var lid:Node3D=$Lid
 	lid.position.z+=.046
-	_stem(0,.18,.032,.032,GOLD,-.453,.052)
+	_stem(0,.18,.032,.032,GOLD,-.453,.052).position-=bounds.get_center()
+	var first:=get_child_count()
 	joint("lid",lid)
 	_disc(0,0,.036,.417,.012,INK)
 	_disc(0,0,.044,.387,.01,"ceaa77")
 	_ring(0,0,.048,.365,.008,BRONZE)
-	# Sepia profile, velvet collar and a strand of seed pearls.
-	_oval(-.045,-.19,.051,.44,.238,.003,INK)
-	_oval(-.035,-.057,.053,.128,.198,.003,"89603e")
-	_oval(.002,.083,.054,.276,.343,.003,"80533b")
-	_oval(.134,.076,.056,.057,.048,.002,"80533b")
-	_oval(-.069,.17,.056,.321,.217,.002,INK)
-	_oval(-.192,.102,.058,.127,.174,.002,INK)
-	_oval(-.103,.076,.058,.118,.192,.002,INK)
-	_oval(.085,.11,.058,.037,.014,.002,INK)
-	for i in 11:
-		_disc(-.136+i*.018,-.13-.047*sin(PI*i/10.),.058,.009,.003,IVORY)
-	_print("IX • 91",.165,-.206,.06,.036)
+	_inlay(Print.LADY,Vector3(0,0,.051),Vector2(.728,.728),true)
+	_ring(0,0,.054,.372,.014)
+	for i in 44:
+		var a:=TAU*i/44.
+		_disc(.398*cos(a),.398*sin(a),.051,.009,.014,GOLD)
+	var glass:=_oval(0,0,.052,.72,.72,.026,STEEL)
+	var crystal:=StandardMaterial3D.new()
+	crystal.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	crystal.albedo_color=Color(.8,.89,1.,.075)
+	crystal.roughness=.09
+	glass.material_override=crystal
+	for node:Node3D in get_children().slice(first):
+		node.position-=bounds.get_center()
+	var inside:=get_child_count()
+	_ring(.45,0,.025,.39,.008)
+	_ring(.45,0,.025,.356,.004,BRONZE)
+	_print("IX  •  1891",.45,0,.022,.065,GOLD).rotation.y=PI
+	for node:Node3D in get_children().slice(inside):
+		node.reparent(lid,false)
 
 func _bottle()->void:
 	var center:=bounds.get_center()
@@ -293,18 +317,22 @@ func _matches()->void:
 		_box(0,0,s*.09,1.,.67,.016,WINE,HIDE)
 		_box(s*.49,0,0,.021,.67,.18,BRONZE)
 	_frame(.937,.612,.101,GOLD)
-	_print("СПИЧКИ",0,.152,.105,.105,IVORY)
-	_rosette(0,-.099,.104,.135,6)
+	_inlay(Print.SWALLOW,Vector3(0,0,.1),Vector2(.927,.597))
+	for side:float in [-1.,1.]:
+		_box(side*.502,0,0,.005,.61,.134,INK,HIDE)
+		for i in 22:
+			_box(side*.506,-.28+i*.026,0,.003,.006,.118,BRONZE).rotation.x=.22
 	var start:=get_child_count()
 	_box(0,0,-.066,.946,.68,.016,IVORY,PAPER)
 	for s:float in [-1.,1.]:
 		_box(s*.46,0,0,.02,.68,.151,IVORY,PAPER)
 		_box(0,s*.338,0,.944,.022,.15,BRONZE)
-	for i in 14:
-		var x:float=(i-6.5)*.063
-		var y:=.013*sin(3.*i)
-		_box(x,y,0,.035,.531,.035,IVORY)
-		_oval(x,y-.267,0,.053,.077,.054,WINE)
+	for i in 3:
+		var x:float=[-.298,-.072,.268][i]
+		var angle:float=[-.16,.27,-.34][i]
+		var y:float=[-.012,.01,-.022][i]
+		_box(x,y,-.031,.036,.53,.034,"deb780").rotation.z=angle
+		_oval(x+.263*sin(angle),y-.263*cos(angle),-.03,.055,.074,.051,WINE).rotation.z=angle
 	_box(0,-.367,0,.21,.047,.12,GOLD)
 	_attach(start,"tray",Vector3.ZERO)
 	# The illustrated sleeve doubles as the pull target from straight on.
@@ -319,6 +347,13 @@ func _jewels()->void:
 		_box(s*.478,0,.21,.043,.67,.012,GOLD)
 		_box(0,s*.314,.21,.92,.044,.012,GOLD)
 		_box(s*.308,.333,.216,.156,.06,.058,GOLD)
+		for t:float in [-1.,1.]:
+			_oval(.426*s,.27*t,-.223,.134,.1,.106,BRONZE)
+			_disc(.469*s,.306*t,.221,.028,.015,GOLD)
+			_box(.469*s,.306*t,.231,.032,.005,.003,INK).rotation.z=s*t*.66
+		for z:float in [-.146,.154]:
+			_box(0,.34*s,z,.965,.018,.027,GOLD)
+		_stem(.34,.198,.023,.023,BRONZE,.308*s,.217).rotation.z=PI/2.
 	_box(0,0,-.163,.91,.58,.022,JADE,HIDE)
 	_box(0,0,-.145,.59,.32,.013,IVORY,PAPER).rotation.z=.12
 	_print("А. В.    17 / IX",0,0,-.134,.059).rotation=Vector3(0,0,.12)
@@ -330,15 +365,30 @@ func _jewels()->void:
 	start=get_child_count()
 	_ring(0,0,.09,.126,.022)
 	_ring(0,0,.119,.126,.016)
-	_oval(0,.124,.131,.092,.082,.083,JADE)
+	var cut:=CylinderMesh.new()
+	cut.radial_segments=8
+	cut.top_radius=.034
+	cut.bottom_radius=.061
+	cut.height=.046
+	_part(cut,Vector3(0,.124,.153),"21998b").rotation.x=PI/2
+	for i in 6:
+		var a:=TAU*i/6.
+		_disc(.051*cos(a),.124+.051*sin(a),.15,.008,.043,GOLD)
 	for x:float in [-.045,.045]: _disc(x,.12,.14,.014,.042,GOLD)
 	_attach(start,"ring",Vector3(0,0,.09))
 	start=get_child_count()
 	_box(0,0,.267,1.01,.683,.098,WINE,HIDE)
 	_box(0,0,.215,.873,.562,.012,JADE,HIDE)
 	_box(0,-.35,.25,.159,.041,.12,GOLD)
+	_oval(0,-.296,.321,.116,.111,.021,GOLD)
+	_disc(0,-.283,.332,.014,.004,INK)
+	_box(0,-.306,.332,.012,.034,.004,INK)
 	_frame(.93,.603,.319,GOLD)
-	_rosette(0,0,.321,.227,9)
+	_inlay(Print.IRIS,Vector3(0,0,.318),Vector2(.58,.58))
+	_frame(.59,.59,.322,GOLD)
+	for x:float in [-.39,.39]:
+		_ring(x,0,.324,.072,.006).scale.z=2.1
+		_oval(x,0,.332,.059,.09,.022,JADE)
 	for x:float in [-.39,.39]:
 		for y:float in [-.225,.225]: _rosette(x,y,.321,.05,4)
 	_attach(start,"lid",Vector3(0,.34,.216))
@@ -393,7 +443,12 @@ func _book()->void:
 		_frame(.86,1.132,.155,GOLD)
 		_frame(.827,1.099,.155,GOLD)
 		_print("СТИХИ" if kind=="book" else "s5_habit",0,.332,.16,.076,GOLD)
-		_rosette(0,-.044,.162,.201,9)
+		if kind=="notes":
+			_inlay(Print.STAFF,Vector3(0,-.019,.159),Vector2(.512,.512))
+		else: _rosette(0,-.044,.162,.201,9)
+		for side:float in [-1.,1.]:
+			for j in 7:
+				_box(-.468,.092*j*side,.156,.044,.009,.013,IVORY).rotation.z=.21
 		_print("•  А. В.  •",0,-.383,.162,.055,GOLD)
 		_attach(start,"cover",Vector3(-.481,0,.094))
 		if kind=="notes":

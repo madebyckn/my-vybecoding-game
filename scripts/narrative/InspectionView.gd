@@ -50,11 +50,12 @@ func _ready() -> void:
 	cam.environment.ambient_light_color=Color("fef4dd")
 	cam.environment.ambient_light_energy=.54
 	viewport.add_child(pivot)
-	for angle: float in [-24.,145.]:
+	for angle: float in [-32.,145.,55.]:
 		var lamp:=DirectionalLight3D.new()
 		viewport.add_child(lamp)
 		lamp.rotation_degrees=Vector3(-23,angle,0)
-		lamp.light_energy=1.08
+		lamp.light_energy=.94 if angle<0. else (.85 if angle>100. else .32)
+		lamp.light_color=Color("ffdfbb" if angle>100. else ("d2e1ff" if angle>0 else "fff5ea"))
 	surface.texture=viewport.get_texture()
 	surface.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	put(surface,Rect2(42,56,700,590))
@@ -132,6 +133,7 @@ func _process(delta: float) -> void:
 	var fit:=minf(1.15, .99/prop.height)
 	if target.target_id=="watch": fit=.78
 	if not target.supports_focus: fit=1.07/prop.bounds.size.length()
+	if prop.kind=="razor": fit=prop.fit_limit
 	fit=minf(fit,prop.fit_limit)
 	prop.position=-prop.framing*prop.scale.x
 	if pointer and pressed=="" and prop.moving=="":

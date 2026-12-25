@@ -148,4 +148,5 @@ func _ready()->void:
 	TranslationServer.set_locale(locale)
 	await wait_time(.5)
 	print("STEP 5.5 PASS" if failures==0 else "STEP 5.5 FAIL"," clicks ",clicks," failures ",failures)
+	await preload("res://scripts/core/audio_test_cleanup.gd").drain(self)
 	get_tree().quit(failures)

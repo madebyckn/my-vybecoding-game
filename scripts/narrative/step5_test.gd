@@ -127,4 +127,5 @@ func _ready() -> void:
 	check(player.is_physics_processing() and (DisplayServer.get_name()=="headless" or Input.mouse_mode==Input.MOUSE_MODE_CAPTURED),"Player restored")
 	await wait_seconds(.35)
 	print("STEP 5 PASS" if failures==0 else "STEP 5 FAIL")
+	await preload("res://scripts/core/audio_test_cleanup.gd").drain(self)
 	get_tree().quit(failures)
