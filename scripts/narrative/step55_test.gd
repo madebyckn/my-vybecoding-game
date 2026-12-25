@@ -102,6 +102,19 @@ func _ready()->void:
 		view=story.view
 		await wait_time(.44)
 		if id in ["watch","clock"]: view.pivot.rotation.y=PI
+		if id=="matches":
+			check(view.prop.joints.tray.find_children("Match*","Node3D",false,false).size()==3,"Three remaining matches")
+		if id=="watch":
+			var train:=view.prop.gears
+			check(train.size()==3,"Gear train")
+			var rest:Array[float]=[]
+			for gear in train: rest.append(gear.rotation.z)
+			view.prop.pose(.04,"crown")
+			for i in 2:
+				var first:float=(train[i].rotation.z-rest[i])*[30,18][i]
+				var second:float=(train[i+1].rotation.z-rest[i+1])*[18,12][i]
+				check(absf(first+second)<.001,"Opposed pitch velocities")
+			view.prop.pose(0.,"crown")
 		for lang:String in ["en","ru"]:
 			TranslationServer.set_locale(lang)
 			for key:String in ACTIONS[id]:

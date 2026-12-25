@@ -1150,10 +1150,10 @@ msgid "part_tray_back"
 msgstr "Задвинуть · тянуть вверх"
 
 msgid "part_blade"
-msgstr "Сложить лезвие"
+msgstr "Разложить лезвие"
 
 msgid "part_blade_back"
-msgstr "Разложить лезвие"
+msgstr "Сложить лезвие"
 
 msgid "part_cap"
 msgstr "Снять · тянуть вверх"

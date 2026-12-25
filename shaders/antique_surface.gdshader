@@ -24,10 +24,10 @@ void fragment() {
 	float cut=sample3(grain,local*vec3(.78,17.,2.7),w);
 	float glint=pow(1.-max(dot(NORMAL,VIEW),0.),3.);
 	float scratch=smoothstep(.68,.86,cut)*smoothstep(.45,.7,wear);
-	vec3 base=pigment.rgb*(.48+.54*fibre+.39*wear);
-	base=mix(base,vec3(.055,.114,.09),metal*.65*(1.-smoothstep(.12,.43,wear)));
-	ALBEDO=base+vec3(.13,.094,.061)*(scratch+glint*.69);
+	vec3 base=pigment.rgb*(.52+.39*fibre+.27*wear);
+	base=mix(base,vec3(.036,.094,.081),metal*.65*(1.-smoothstep(.12,.43,wear)));
+	ALBEDO=base+vec3(.13,.094,.061)*(scratch*.55+glint*.38);
 	METALLIC=metal;
-	ROUGHNESS=clamp(.86-metal*.64+.25*(.5-wear)-scratch*.24,.23,.91);
+	ROUGHNESS=clamp(.81-metal*.63+.23*(.5-wear)-scratch*.14,.25,.9);
 	SPECULAR=.39;
 }

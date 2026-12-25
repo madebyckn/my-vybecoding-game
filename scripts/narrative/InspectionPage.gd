@@ -21,6 +21,15 @@ func line(text:String,y:float,points:int=37,color:Color=INK)->void:
 func _draw()->void:
 	draw_rect(Rect2(0,0,600,840),Color("edd19e"))
 	draw_texture_rect(PAPER,Rect2(0,0,600,840),false,Color(.83,.72,.51,.46))
+	# A translucent ink bloom and a folded, shadowed outer corner.
+	var edge:=0. if back else 600.
+	var side:=1. if back else -1.
+	for i in 22:
+		var spot:=Vector2(edge+side*(72.+sin(i*1.51)*32.),701.+cos(i*2.4)*24.)
+		draw_circle(spot,1.+i%5,Color(.24,.09,.02,.18))
+	draw_circle(Vector2(edge+side*71.,701.),9.,Color(.18,.07,.03,.54))
+	draw_colored_polygon(PackedVector2Array([Vector2(edge,0),Vector2(edge+side*79.,0),Vector2(edge,84.)]),Color("b2915e"))
+	draw_colored_polygon(PackedVector2Array([Vector2(edge+side*73.,5),Vector2(edge+side*72.,76),Vector2(edge+side*5.,77)]),Color("f7dea3"))
 	for i in 28:
 		var x:=600-i if back else i
 		draw_line(Vector2(x,0),Vector2(x,840),Color(.2,.09,.03,(28-i)*.016),2.)

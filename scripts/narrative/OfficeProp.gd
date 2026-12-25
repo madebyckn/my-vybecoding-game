@@ -171,7 +171,9 @@ func build(data: MemoryData, close_up:bool=false) -> void:
 			_print("s5_doctor",0,0,-z-.004,.054)
 		"photo":
 			_box(0,0,0,1,height,depth,"ffeacd",PAPER)
-			_inlay(Print.PHOTO,Vector3(0,.04,z+.003),Vector2(.899,.925))
+			var photograph:=QuadMesh.new()
+			photograph.size=Vector2(.899,.925)
+			_part(photograph,Vector3(0,.04,z+.003),"eac799",preload("res://assets/textures/atelier/embankment.png"))
 			_print("s5_garden",0,-.486,z+.009,.05)
 			_print("IX   •   1891",0,.14,-z-.004,.061)
 			_print("А. В.",0,-.13,-z-.004,.048)
@@ -348,8 +350,9 @@ func _craft(id:String)->void:
 				for x:float in [-.06,.06]: _ring(x,.32,0,.067,.013)
 				_stem(-.143,.615,.038,.038,BRONZE)
 				for y:float in [-.42,-.28,.084,.145]: _stem(y,.026,.056,.056,GOLD)
-				_box(.103,-.359,0,.161,.098,.04,GOLD)
-				for i in 3: _box(.055+i*.049,-.418,0,.027,.037+.025*i,.04,GOLD)
+				if not detail: _box(.103,-.359,0,.161,.098,.04,GOLD)
+				if not detail:
+					for i in 3: _box(.055+i*.049,-.418,0,.027,.037+.025*i,.04,GOLD)
 				_rosette(0,.32,.012,.067,5)
 			elif id=="fork":
 				_stem(-.306,.387,.023,.023,STEEL)
@@ -373,9 +376,10 @@ func _craft(id:String)->void:
 					_box(0,.413,0,.132,.129,.022,STEEL)
 					_box(.048,.19,.015,.026,.566,.006,IVORY)
 					_box(-.059,.187,0,.026,.584,.036,EBONY)
-					_print("ПЕТЕРБУРГЪ",-.012,.15,.02,.023,INK).rotation.z=PI/2
-					for y:float in [.025,.275,.34]:
-						_ring(-.012,y,.018,.018,.003,BRONZE)
+					if not detail:
+						_print("ПЕТЕРБУРГЪ",-.012,.15,.02,.023,INK).rotation.z=PI/2
+						for y:float in [.025,.275,.34]:
+							_ring(-.012,y,.018,.018,.003,BRONZE)
 				_box(0,-.073,0,.16,.045,.071,GOLD)
 				_group(hinge,"Blade",Vector3(0,-.073,0))
 			for n:Node3D in get_children():
@@ -391,7 +395,7 @@ func _craft(id:String)->void:
 				glass.albedo_color=Color(.58,.78,.77,.22)
 				glass.roughness=.12
 				lens.material_override=glass
-				_box(s*.12,0,-.046,.7,.018,.017,BRONZE).rotation.z=s*.178
+				if not detail: _box(s*.12,0,-.046,.7,.018,.017,BRONZE).rotation.z=s*.178
 				_disc(s*.47,0,-.024,.024,.087,GOLD)
 				if detail:
 					_box(s*.47,0,.021,.031,.004,.004,INK).rotation.z=.53*s
@@ -467,15 +471,10 @@ func _craft(id:String)->void:
 			else:
 				_ring(.453,.063,0,.184,.042,IVORY).scale.x=.82
 				_stem(top+.002,.006,.409,.407,"71371f")
-				for i:int in 12:
-					var a:=TAU*i/12.
-					_oval(.423*cos(a),.111,.423*sin(a),.048,.174,.048,JADE)
-					if detail:
-						for side:float in [-1.,1.]:
-							var leaf:=_oval(.427*cos(a+side*.082),.146,.427*sin(a+side*.082),.031,.088,.021,"446876")
-							leaf.rotation.y=PI/2.-a
-							leaf.rotate_object_local(Vector3.BACK,.57*side)
-						_oval(.432*cos(a),.207,.432*sin(a),.035,.035,.035,GOLD)
+				if not detail:
+					for i in 12:
+						var a:=TAU*i/12.
+						_oval(.423*cos(a),.111,.423*sin(a),.048,.174,.048,JADE)
 		"clock","locket","mirror","record":
 			var r:=.336 if id=="clock" else .5
 			_disc(0,0,0,r,.26 if upright else .057,EBONY if id=="record" else GOLD)
@@ -575,18 +574,7 @@ func _stationery(id:String)->void:
 	_frame(.927,h-.064,z+.004,foil)
 	match id:
 		"portrait":
-			var q:=QuadMesh.new()
-			q.size=Vector2(.857,.528)
-			_part(q,Vector3(0,0,z+.005),"cda877",preload("res://assets/textures/atelier/embankment.png"))
-			for side:float in [-1.,1.]:
-				var x:=side*.103
-				_oval(x,-.134,.017,.223,.247,.005,INK)
-				_oval(x,.013,.019,.122,.173,.005,INK)
-				_oval(x+.01,.004,.021,.098,.138,.004,"855437")
-				_oval(x-.021,.011,.024,.066,.123,.003,INK)
-				_box(x,-.073,.023,.056,.037,.004,"b59869").rotation.z=PI*.25
-				_oval(x,.079,.024,.162,.029,.005,INK)
-				_oval(x,.109,.024,.099,.074,.005,INK)
+			_inlay(Print.PHOTO,Vector3(0,0,z+.006),Vector2(.866,.552))
 			_print("VII • 1893",0,0,-z-.009,.071)
 		"recipe":
 			_print("3  :  1",0,.133,z+.013,.085)
@@ -701,7 +689,9 @@ func _inlay(tile:int, pos:Vector3, size:Vector2, round_cut:bool=false)->MeshInst
 		var radius:=.5 if round_cut else sqrt(.5)
 		for p:Vector2 in [Vector2.ZERO,Vector2.from_angle(start+TAU/count)*radius,Vector2.from_angle(start)*radius]:
 			surface.set_normal(Vector3.BACK)
-			surface.set_uv((Vector2(tile%4,tile/4)+Vector2(.5,.5)+Vector2(p.x,-p.y)*.975)/Vector2(4,2))
+			var uv:=Vector2(p.x,-p.y)
+			if tile==Print.PHOTO and size.x>1.4*size.y: uv.y=uv.y*.676-.064
+			surface.set_uv((Vector2(tile%4,tile/4)+Vector2(.5,.5)+uv*.975)/Vector2(4,2))
 			surface.add_vertex(Vector3(p.x*size.x,p.y*size.y,0))
 	var panel:=MeshInstance3D.new()
 	panel.mesh=surface.commit()

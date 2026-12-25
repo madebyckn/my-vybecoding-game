@@ -48,14 +48,16 @@ func _ready() -> void:
 	cam.environment=Environment.new()
 	cam.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	cam.environment.ambient_light_color=Color("fef4dd")
-	cam.environment.ambient_light_energy=.54
+	cam.environment.ambient_light_energy=.43
 	viewport.add_child(pivot)
-	for angle: float in [-32.,145.,55.]:
+	for spec: Vector3 in [Vector3(-32,-32,1.03),Vector3(9,52,.42),Vector3(-21,144,1.21)]:
 		var lamp:=DirectionalLight3D.new()
 		viewport.add_child(lamp)
-		lamp.rotation_degrees=Vector3(-23,angle,0)
-		lamp.light_energy=.94 if angle<0. else (.85 if angle>100. else .32)
-		lamp.light_color=Color("ffdfbb" if angle>100. else ("d2e1ff" if angle>0 else "fff5ea"))
+		lamp.rotation_degrees=Vector3(spec.x,spec.y,0)
+		lamp.light_color=Color("ffd5a0") if spec.y>90 else (Color("ccdfff") if spec.y>0 else Color("fff0d9"))
+		lamp.light_energy=spec.z
+		lamp.light_angular_distance=5.
+		lamp.light_specular=.65
 	surface.texture=viewport.get_texture()
 	surface.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	put(surface,Rect2(42,56,700,590))
@@ -132,7 +134,7 @@ func _process(delta: float) -> void:
 	if not target: return
 	var fit:=minf(1.15, .99/prop.height)
 	if target.target_id=="watch": fit=.78
-	if not target.supports_focus: fit=1.07/prop.bounds.size.length()
+	if not target.supports_focus: fit=minf(1.19/prop.bounds.size.length(),1.07/prop.bounds.size.y)
 	if prop.kind=="razor": fit=prop.fit_limit
 	fit=minf(fit,prop.fit_limit)
 	prop.position=-prop.framing*prop.scale.x

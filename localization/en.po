@@ -1150,10 +1150,10 @@ msgid "part_tray_back"
 msgstr "Slide in · drag up"
 
 msgid "part_blade"
-msgstr "Fold blade"
+msgstr "Unfold blade"
 
 msgid "part_blade_back"
-msgstr "Unfold blade"
+msgstr "Fold blade"
 
 msgid "part_cap"
 msgstr "Remove · drag up"
