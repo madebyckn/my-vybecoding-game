@@ -11,7 +11,7 @@ func _check(ok: bool, what: String) -> void:
 
 
 func _click(key: String) -> void:
-	var button := panel.find_child(key,true,false) as Button
+	var button := panel.find_child(key,true,false) as Control
 	var center := button.get_global_rect().get_center()
 	var motion := InputEventMouseMotion.new()
 	motion.position = center
@@ -113,6 +113,7 @@ func _ready() -> void:
 		_check(manager.active.size()==9 and GameState.apartment_stage==5,"Collapse")
 		await _click("NORMAL41")
 		_check(manager.active.is_empty() and GameState.apartment_stage==0,"Restore")
+	await _environment_controls(logic)
 	_check_combinations(logic)
 	logic.select_stage(4)
 	await get_tree().create_timer(.32).timeout
@@ -164,3 +165,89 @@ func _check_combinations(logic: SanityController) -> void:
 		for part: Node3D in architecture.groups.values():
 			_check(not part.visible,"Visible after reset "+str(part.name))
 	logic.gradual=gradual
+
+
+func _pick(menu: OptionButton,index: int) -> void:
+	menu.select(index)
+	menu.item_selected.emit(index)
+	for i: int in 3: await get_tree().process_frame
+
+
+func _environment_controls(logic: SanityController) -> void:
+	var arch:=logic.state.architecture
+	var lights:=panel.lights
+	var start_colors: Dictionary[String,Color]={}
+	for id: String in lights.sources: start_colors[id]=lights.sources[id].light_color
+	var old_gradual:=logic.gradual
+	logic.gradual=false
+	for stage: int in [0,5]:
+		TranslationServer.set_locale("ru" if stage==0 else "en")
+		logic.select_stage(stage)
+		await _pick(panel.category,11)
+		await _click("RESET_HEIGHT43")
+		_check(arch.rise==0. and not arch.rose.visible,"Reset ceiling")
+		await _click("HEIGHT43")
+		await _click("SPEED43")
+		_check(arch.rise>1. and arch.rise<2. and panel.speed>1.3,"Height and speed")
+		var initial:=arch.rise
+		await _click("UP43")
+		await _click("UP43")
+		await get_tree().create_timer(.18).timeout
+		_check(arch.rise>initial and arch.rose.visible,"Raise")
+		for item: Node3D in arch.roofs:
+			_check(is_equal_approx(item.position.y,arch.roofs[item].y+arch.rise),"Detached "+str(item.name))
+		_check(is_equal_approx(arch.rose.position.y,arch.rise) and arch.fixture.mesh==arch.hanging,"Fixture")
+		var peak:=arch.rise
+		await _click("DOWN43")
+		await get_tree().create_timer(.16).timeout
+		_check(arch.rise<peak,"Lower")
+		await _click("MAX43")
+		_check(is_equal_approx(arch.rise,3.4) and panel.direction==0.,"Maximum height")
+		_check(is_equal_approx(arch.ceiling_batch.get_blend_shape_value(0),1.),"Ceiling filigree")
+		await _pick(panel.category,12)
+		for key: String in ["FREQ_LIGHT43","POWER43","DURATION43"]:
+			await _click(key)
+		_check(lights.duration>3.9 and lights.intensity<.6 and lights.frequency>1.2,"Flicker settings")
+		await _pick(panel.rooms,0)
+		await _pick(panel.lamps,2)
+		await _click("FLICKER43")
+		await get_tree().create_timer(.15).timeout
+		_check(lights.enabled and lights.colors.size()==1 and lights.colors.has("Desk846/DeskGlow"),"Flicker target")
+		await _click("FLICKER43")
+		_check(not lights.enabled and lights.colors.is_empty(),"Stop flicker")
+		for i: int in panel.rooms.item_count:
+			await _pick(panel.rooms,i)
+			for j: int in range(1,panel.lamps.item_count):
+				await _pick(panel.lamps,j)
+				await _click("SINGLE43")
+				lights.tick(.4)
+				var id:=lights.selected()[0]
+				_check(lights.pulse==[id] and lights.sources[id].light_color!=start_colors[id],"Single "+id)
+			await _click("RANDOM43")
+			_check(lights.pulse.size()==1 and lights.pulse[0] in lights.sources,"Random")
+			await _click("ROOM_OFF43")
+			_check(lights.dark.size()==panel.lamps.item_count-1,"Room blackout")
+			await _click("RESTORE_LIGHT43")
+		await _click("ALL_OFF43")
+		for id: String in lights.sources:
+			_check(lights.sources[id].light_color==Color.BLACK,"Blackout "+id)
+		await _click("HALL_OFF43")
+		for i: int in 3:
+			lights.tick(.52)
+			_check(lights.dark.size()==lights.sources.size()-2+i,"Corridor "+str(i))
+		await _click("HALL_OFF43")
+		_check(not lights.dark.has("Sconce974"),"Restart sequence")
+		await _click("RESTORE_LIGHT43")
+		_check(lights.dark.is_empty() and lights.colors.is_empty(),"Restore lights")
+		await _click("ALL_OFF43")
+		await _click("FLICKER43")
+		await _pick(panel.category,11)
+		await _click("DOWN43")
+		await _click("NORMAL41")
+		_check(arch.rise==0. and panel.direction==0. and not lights.enabled and not panel.flicker.button_pressed,"Global reset")
+		for id: String in lights.sources:
+			_check(lights.sources[id].light_color==start_colors[id],"Restored "+id)
+		print("F3 ceiling and lighting • stage ",stage," • ",lights.sources.size()," lamps • failures ",failures)
+	TranslationServer.set_locale("ru")
+	logic.gradual=old_gradual
+	await _pick(panel.category,0)

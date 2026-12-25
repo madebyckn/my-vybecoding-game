@@ -4,6 +4,7 @@ extends Node
 signal stage_changed(stage: int)
 signal sanity_changed(value: float, previous: float)
 signal controls_changed
+signal reset_debug_overrides
 
 const CONFIG := GameState.CONFIG
 const PROFILES: Array[Vector4] = [
@@ -96,6 +97,7 @@ func select_stage(stage: int) -> void:
 
 
 func collapse() -> void:
+	reset_debug_overrides.emit()
 	manager.reconcile(0)
 	state.scale_all = 1.
 	state.architecture_gain = 1.
@@ -109,6 +111,7 @@ func collapse() -> void:
 
 
 func restore() -> void:
+	reset_debug_overrides.emit()
 	state.scale_all = 1.
 	state.architecture_gain = 1.
 	state.exterior_gain = 1.

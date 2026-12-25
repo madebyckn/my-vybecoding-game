@@ -581,3 +581,117 @@ msgstr "The print near the mirror turns white."
 
 msgid "OPTICS41"
 msgstr "Event failed to start. Lens effects are disabled."
+
+msgid "CAT11"
+msgstr "Ceiling distortion"
+
+msgid "CAT12"
+msgstr "Light flicker"
+
+msgid "HEIGHT43"
+msgstr "Ceiling height, m"
+
+msgid "SPEED43"
+msgstr "Height change speed, m/s"
+
+msgid "UP43"
+msgstr "Raise ceiling"
+
+msgid "DOWN43"
+msgstr "Lower ceiling"
+
+msgid "MAX43"
+msgstr "Maximum distortion"
+
+msgid "RESET_HEIGHT43"
+msgstr "Reset ceiling"
+
+msgid "FLICKER43"
+msgstr "Enable flicker"
+
+msgid "FREQ_LIGHT43"
+msgstr "Flicker frequency, Hz"
+
+msgid "POWER43"
+msgstr "Flicker intensity"
+
+msgid "DURATION43"
+msgstr "Flicker duration, s"
+
+msgid "ROOM43"
+msgstr "Room"
+
+msgid "LAMP43"
+msgstr "Lamp"
+
+msgid "SINGLE43"
+msgstr "Trigger single flicker"
+
+msgid "RANDOM43"
+msgstr "Trigger random flicker"
+
+msgid "ROOM_OFF43"
+msgstr "Switch off room lights"
+
+msgid "ALL_OFF43"
+msgstr "Switch off all apartment lights"
+
+msgid "HALL_OFF43"
+msgstr "Switch off corridor lights in sequence"
+
+msgid "RESTORE_LIGHT43"
+msgstr "Restore lighting"
+
+msgid "ALL_LAMPS43"
+msgstr "All lamps"
+
+msgid "STUDY43"
+msgstr "Study"
+
+msgid "SALON43"
+msgstr "Parlour"
+
+msgid "HALL43"
+msgstr "Corridor"
+
+msgid "ENTRY43"
+msgstr "Entrance hall"
+
+msgid "BATH43"
+msgstr "Bathroom"
+
+msgid "BED43"
+msgstr "Bedroom"
+
+msgid "KITCHEN43"
+msgstr "Kitchen"
+
+msgid "CHANDELIER43"
+msgstr "Chandelier"
+
+msgid "DESK43"
+msgstr "Desk lamp"
+
+msgid "TABLE43"
+msgstr "Table lamp"
+
+msgid "FLOOR43"
+msgstr "Floor lamp"
+
+msgid "LEFT43"
+msgstr "Left sconce"
+
+msgid "RIGHT43"
+msgstr "Right sconce"
+
+msgid "CENTRE43"
+msgstr "Central pendant"
+
+msgid "CONSOLE43"
+msgstr "Mirror lamp"
+
+msgid "CEILING43"
+msgstr "Ceiling light"
+
+msgid "BEDSIDE43"
+msgstr "Bedside lamp"

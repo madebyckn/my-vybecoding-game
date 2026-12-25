@@ -581,3 +581,117 @@ msgstr "Фотография у зеркала бледнеет до белог�
 
 msgid "OPTICS41"
 msgstr "Ошибка запуска события. Оптика отключена в настройках."
+
+msgid "CAT11"
+msgstr "Искажение потолка"
+
+msgid "CAT12"
+msgstr "Мерцание освещения"
+
+msgid "HEIGHT43"
+msgstr "Высота потолка, м"
+
+msgid "SPEED43"
+msgstr "Скорость изменения высоты, м/с"
+
+msgid "UP43"
+msgstr "Поднять потолок"
+
+msgid "DOWN43"
+msgstr "Опустить потолок"
+
+msgid "MAX43"
+msgstr "Максимальное искажение"
+
+msgid "RESET_HEIGHT43"
+msgstr "Восстановить потолок"
+
+msgid "FLICKER43"
+msgstr "Включить мерцание"
+
+msgid "FREQ_LIGHT43"
+msgstr "Частота мерцания, Гц"
+
+msgid "POWER43"
+msgstr "Интенсивность мерцания"
+
+msgid "DURATION43"
+msgstr "Длительность мерцания, с"
+
+msgid "ROOM43"
+msgstr "Выбор комнаты"
+
+msgid "LAMP43"
+msgstr "Выбор конкретной лампы"
+
+msgid "SINGLE43"
+msgstr "Вызвать одиночное мерцание"
+
+msgid "RANDOM43"
+msgstr "Вызвать случайное мерцание"
+
+msgid "ROOM_OFF43"
+msgstr "Отключить свет в комнате"
+
+msgid "ALL_OFF43"
+msgstr "Отключить свет во всей квартире"
+
+msgid "HALL_OFF43"
+msgstr "Последовательное отключение света в коридоре"
+
+msgid "RESTORE_LIGHT43"
+msgstr "Восстановить освещение"
+
+msgid "ALL_LAMPS43"
+msgstr "Все лампы"
+
+msgid "STUDY43"
+msgstr "Кабинет"
+
+msgid "SALON43"
+msgstr "Гостиная"
+
+msgid "HALL43"
+msgstr "Коридор"
+
+msgid "ENTRY43"
+msgstr "Прихожая"
+
+msgid "BATH43"
+msgstr "Ванная"
+
+msgid "BED43"
+msgstr "Спальня"
+
+msgid "KITCHEN43"
+msgstr "Кухня"
+
+msgid "CHANDELIER43"
+msgstr "Люстра"
+
+msgid "DESK43"
+msgstr "Лампа на рабочем столе"
+
+msgid "TABLE43"
+msgstr "Настольная лампа"
+
+msgid "FLOOR43"
+msgstr "Торшер"
+
+msgid "LEFT43"
+msgstr "Левое бра"
+
+msgid "RIGHT43"
+msgstr "Правое бра"
+
+msgid "CENTRE43"
+msgstr "Центральный подвес"
+
+msgid "CONSOLE43"
+msgstr "Лампа у зеркала"
+
+msgid "CEILING43"
+msgstr "Потолочный свет"
+
+msgid "BEDSIDE43"
+msgstr "Прикроватная лампа"

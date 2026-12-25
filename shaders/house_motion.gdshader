@@ -3,6 +3,8 @@ render_mode cull_disabled;
 uniform sampler2D cloth : source_color, repeat_enable, filter_linear_mipmap;
 uniform int mode;
 uniform float breath;
+uniform float study_light = 1.;
+uniform float salon_light = 1.;
 uniform vec4 tint : source_color;
 uniform float strength;
 uniform float phase;
@@ -35,5 +37,8 @@ void vertex() {
 void fragment() {
 	ALBEDO = mode == 0 ? texture(cloth,(INV_VIEW_MATRIX*vec4(VERTEX,1.)).xy).rgb : tint.rgb;
 	ROUGHNESS = mode == 4 ? .14 : .69;
-	EMISSION = tint.rgb*strength*(.93+.07*sin(TIME*7.+phase+VERTEX.x));
+	// Both chandeliers share one imported batch, split at the party wall.
+	float brightness = mode == 3 ? ((INV_VIEW_MATRIX*vec4(VERTEX,1.)).x < 0. ? study_light : salon_light) : 1.;
+	ALBEDO *= mix(.3,1.,brightness);
+	EMISSION = tint.rgb*brightness*strength*(.93+.07*sin(TIME*7.+phase+VERTEX.x));
 }

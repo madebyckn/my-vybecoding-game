@@ -1,6 +1,16 @@
 class_name RealityDebugPanel
 extends CanvasLayer
 ## Constructed only by debug builds. The apartment continues to animate while testing.
+const Lighting=preload("res://scripts/horror/DebugLighting.gd")
+var lights: Lighting
+var rooms:=OptionButton.new()
+var lamps:=OptionButton.new()
+var flicker: CheckBox
+var ceiling: HSlider
+var height_text: Label
+var direction: float
+var speed: float=1.2
+var event_controls: Array[Control]=[]
 var logic: SanityController
 var page: VBoxContainer
 var sliders: Array[HSlider] = []
@@ -63,7 +73,7 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size",23)
 	title.modulate = Color("efd39f")
 	page.add_child(category)
-	for i: int in 11:
+	for i: int in 13:
 		category.add_item("CAT"+str(i))
 	category.item_selected.connect(_filter)
 	_slider("SANITY",100.,func(v: float) -> void: GameState.sanity=v)
@@ -94,7 +104,10 @@ func _ready() -> void:
 	_slider("FREQ41",2.,func(v: float) -> void:
 		logic.manager.frequency=v
 		sync())
+	_build_ceiling()
+	_build_lights()
 	section=-1
+	var event_start:=page.get_child_count()
 	controls=_line()
 	_check("PAUSE41",not logic.manager.automatic,func(v: bool) -> void: logic.manager.automatic=not v)
 	reduced = _check("REALITY_REDUCE",GameState.reduce_distortion,func(v: bool) -> void: GameState.reduce_distortion=v)
@@ -117,9 +130,11 @@ func _ready() -> void:
 		logic.manager.reset_temporary()
 		status.text = "CLEARED")
 	count=_label(controls,"")
+	for i: int in range(event_start,page.get_child_count()): event_controls.append(page.get_child(i))
 	status = _label(page,"DEBUG_HINT")
 	status.modulate = Color("dfc59b")
 	page.add_child(history)
+	event_controls.append(history)
 	history.item_selected.connect(_recall)
 	controls=null
 	_button("ENDWORLD41",logic.collapse)
@@ -127,11 +142,121 @@ func _ready() -> void:
 		logic.restore()
 		status.text = "CLEARED")
 	logic.controls_changed.connect(sync)
+	logic.reset_debug_overrides.connect(_reset_overrides)
 	EventBus.reality_event_started.connect(_started)
 	EventBus.reality_event_ended.connect(_ended)
 	_filter(0)
 	sync()
 	_log()
+
+
+func _build_ceiling() -> void:
+	section=11
+	ceiling=_range("HEIGHT43",4.,7.4,.01,4.,_set_height)
+	_range("SPEED43",.1,3.,.1,speed,func(v: float) -> void: speed=v)
+	controls=_line()
+	_button("UP43",func() -> void: direction=1.)
+	_button("DOWN43",func() -> void: direction=-1.)
+	controls=_line()
+	_button("MAX43",_set_height.bind(7.4))
+	_button("RESET_HEIGHT43",_set_height.bind(4.))
+	controls=null
+
+
+func _build_lights() -> void:
+	section=12
+	lights=Lighting.new(logic.state.home)
+	flicker=_check("FLICKER43",false,func(v: bool) -> void:
+		lights.enabled=v
+		lights.cycle=0.
+		lights.tick(0.))
+	_range("FREQ_LIGHT43",.2,2.5,.1,lights.frequency,func(v: float) -> void: lights.frequency=v)
+	_range("POWER43",.05,1.,.01,lights.intensity,func(v: float) -> void: lights.intensity=v)
+	_range("DURATION43",.3,8.,.1,lights.duration,func(v: float) -> void: lights.duration=v)
+	_row("ROOM43").add_child(rooms)
+	_row("LAMP43").add_child(lamps)
+	for key: String in Lighting.ROOMS: rooms.add_item(key)
+	rooms.item_selected.connect(_choose_room)
+	lamps.item_selected.connect(func(i: int) -> void: lights.lamp=i)
+	_choose_room(0)
+	for key: String in ["SINGLE43","RANDOM43","ROOM_OFF43","ALL_OFF43","HALL_OFF43","RESTORE_LIGHT43"]:
+		controls=_line()
+		_button(key,_lighting_action.bind(key))
+	controls=null
+
+
+func _range(key: String, low: float, high: float, step: float, start: float, change: Callable) -> HSlider:
+	var row:=_row(key)
+	var slider:=HSlider.new()
+	slider.name=key
+	slider.custom_minimum_size.x=132.
+	slider.min_value=low
+	slider.max_value=high
+	slider.step=step
+	slider.value=start
+	row.add_child(slider)
+	var number:=_label(row,"%.2f"%start)
+	number.custom_minimum_size.x=54.
+	number.size_flags_horizontal=Control.SIZE_SHRINK_END
+	number.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	if key=="HEIGHT43": height_text=number
+	slider.value_changed.connect(func(v: float) -> void:
+		number.text="%.2f"%v
+		change.call(v))
+	return slider
+
+
+func _set_height(metres: float) -> void:
+	direction=0.
+	var arch:=logic.state.architecture
+	arch.ceiling_override=metres-DreamArchitecture.BASE_HEIGHT
+	arch.pose_ceiling()
+	_sync_height()
+
+
+func _sync_height() -> void:
+	var height:=DreamArchitecture.BASE_HEIGHT+logic.state.architecture.rise
+	ceiling.set_value_no_signal(height)
+	height_text.text="%.2f"%height
+
+
+func _choose_room(index: int) -> void:
+	lights.room=Lighting.ROOMS.keys()[index]
+	lights.lamp=0
+	lamps.clear()
+	lamps.add_item("ALL_LAMPS43")
+	for row: Array in Lighting.ROOMS[lights.room]: lamps.add_item(row[1])
+	lamps.select(0)
+
+
+func _lighting_action(key: String) -> void:
+	match key:
+		"SINGLE43","RANDOM43": lights.trigger(key=="RANDOM43")
+		"ROOM_OFF43","ALL_OFF43": lights.blackout(key=="ALL_OFF43")
+		"HALL_OFF43": lights.corridor()
+		"RESTORE_LIGHT43":
+			lights.restore()
+			flicker.set_pressed_no_signal(false)
+	status.text=key
+
+
+func _reset_overrides() -> void:
+	direction=0.
+	logic.state.architecture.ceiling_override=-1.
+	lights.restore()
+	flicker.set_pressed_no_signal(false)
+
+
+func _process(delta: float) -> void:
+	# Keep previews running after F3 closes, independently of the event scheduler.
+	lights.tick(delta)
+	if direction!=0.:
+		var arch:=logic.state.architecture
+		var target:=DreamArchitecture.MAX_RISE if direction>0. else 0.
+		arch.ceiling_override=move_toward(arch.rise,target,delta*speed)
+		arch.pose_ceiling()
+		if arch.rise==target: direction=0.
+	if visible and category.selected==11: _sync_height()
 
 
 func _line() -> HBoxContainer:
@@ -145,7 +270,10 @@ func _filter(index: int) -> void:
 	search.clear()
 	for row: Control in sections:
 		row.visible=sections[row]==index
-	_search("")
+	for row: Control in event_controls: row.visible=index<11
+	if index<11: _search("")
+	else: status.text="DEBUG_HINT"
+	_sync_height()
 
 
 func _search(query: String) -> void:
@@ -154,7 +282,7 @@ func _search(query: String) -> void:
 	for event: RealityEvent in logic.manager.events:
 		var id:=event.id
 		if query.is_empty():
-			if group>1 and id not in CATEGORIES[group]: continue
+			if CATEGORIES.has(group) and id not in CATEGORIES[group]: continue
 		elif (tr("EVENT_"+id)+" "+tr("DESC_"+id)+" "+id).findn(query)<0:
 			continue
 		choices.add_item("EVENT_"+id)
@@ -267,6 +395,7 @@ func _check(key: String, value: bool, callback: Callable) -> CheckBox:
 
 
 func sync() -> void:
+	_sync_height()
 	stages.select(GameState.apartment_stage)
 	patients.set_value_no_signal(GameState.completed_patients)
 	reduced.set_pressed_no_signal(GameState.reduce_distortion)
