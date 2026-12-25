@@ -1,7 +1,8 @@
 extends Node
 ## One scheduler per apartment. Debug stage is local and never changes GameState.
 const Effect=preload("res://scripts/horror/InspectionDistortion.gd")
-const CHANCE:=[0.,.12,.24,.39,.58,.76]
+const CHANCE:=[0.,.15,.30,.55,.80,1.]
+const DELAYS:=[Vector2.ZERO,Vector2(8,15),Vector2(8,15),Vector2(5,10),Vector2(3,6),Vector2(0,3)]
 const OPEN:={"watch":["lid"],"locket":["lid"],"box":["lid"],"matches":["tray"],"book":["cover"],"notes":["cover"],"pen":["cap"],"razor":["blade"],"letter":["fold"],"recipe":["fold"]}
 var objects:Dictionary[String,OfficeClue]={}
 var logic:SanityController
@@ -14,6 +15,12 @@ var cooldown:Dictionary[String,float]={}
 var automatic:=true
 var manual:=false
 var preview_only:=false
+var no_delay:=false
+var guaranteed:=false
+var seen:Dictionary[String,bool]={}
+var operated:=false
+var fallback:=0.
+var earliest:=0.
 var stage:=0
 var clock:=0.
 var wait:=0.
@@ -71,12 +78,13 @@ func _stage(value:int)->void:
 	_clear_glint()
 	if not manual:
 		clear_effect()
-		if view and not preview_only: _schedule()
+		if view and not preview_only: _schedule(true)
 
 func _reset()->void:
 	_clear_glint()
 	clear_effect()
 	cooldown.clear()
+	seen.clear()
 	glint_time=0.
 	if freeze: freeze.set_pressed_no_signal(false)
 
@@ -86,9 +94,13 @@ func attach(v:InspectionView,debug:bool)->void:
 	preview_only=debug
 	stage=GameState.apartment_stage
 	v.prop.operated.connect(_mute)
-	if not debug: _schedule()
+	operated=false
+	if not debug:
+		_schedule()
+		seen[v.prop.kind]=true
 
 func _mute(_part:String,_opening:bool)->void:
+	operated=true
 	if active: active.sound.stop()
 
 func detach()->void:
@@ -101,68 +113,92 @@ func detach()->void:
 func clear_effect()->void:
 	trigger=""
 	if active:
+		view.prop.set_process(true)
 		active.clear()
 		active=null
 
-func _schedule()->void:
+func choose_trigger(id:String,mechanical:bool,reopened:bool)->String:
+	var options:=["wait","turn","zoom","return"]
+	var weights:=PackedFloat32Array([30.,18.,15.,11.])
+	if OPEN.has(id):
+		options.append("open")
+		weights.append(24.)
+	if mechanical:
+		options.append("part")
+		weights.append(16.)
+	if reopened:
+		options.append("reopen")
+		weights.append(19.)
+	return options[rng.rand_weighted(weights)]
+
+func _schedule(changed:bool=false)->void:
 	var id:=view.prop.kind
-	if not automatic or stage==0 or id not in objects or clock<cooldown.get(id,0.): return
-	cooldown[id]=clock+rng.randf_range(5.,11.)
-	var weight:=1.17 if id in ["watch","ledger","locket","box"] else .92
-	if rng.randf()>CHANCE[stage]*weight: return
-	wait=rng.randf_range(.63,1.72)
+	if not automatic or stage==0 or id not in Effect.IDS: return
+	earliest=clock
+	if not changed and not no_delay:
+		earliest=maxf(clock,cooldown.get(id,0.))
+		if stage==5: earliest=minf(earliest,clock+3.)
+		elif earliest>clock: return
+	if not guaranteed and stage<5 and rng.randf()>=CHANCE[stage]: return
 	away=false
-	var pick:=rng.randf()
-	trigger="wait"
-	if OPEN.has(id) and pick<.53: trigger="open"
-	elif pick<.19: trigger="return"
-	elif pick<.34: trigger="zoom"
-	elif pick<.56: trigger="turn"
+	trigger=choose_trigger(id,not view.prop.joints.is_empty(),not changed and seen.has(id))
+	wait=.14 if trigger=="reopen" else rng.randf_range(.35,1.15)
+	fallback=.52 if stage==5 else rng.randf_range(1.65,3.15)
 
 func _ready_to_play()->bool:
 	var facing:=view.pivot.basis.z.z
 	if facing<-.35: away=true
+	if clock<earliest: return false
+	if fallback<=0.: return true
 	match trigger:
 		"open": return view.prop.amounts[OPEN[view.prop.kind][0]]>.8
+		"part": return operated or view.dragging
 		"return": return away and facing>.81
-		"zoom": return view.zoom>1.21
-		"turn": return facing<.68
-	return true
+		"zoom": return view.zoom>1.15
+		"turn": return facing<.8
+	return wait<=0.
 
 func _start(level:int,variant:int)->void:
 	clear_effect()
 	if level==0: return
 	active=Effect.new()
 	active.start(view,level,variant)
-	limit=INF if manual or rng.randf()<.23 else rng.randf_range(3.9,7.8)
-	retreat=not manual and rng.randf()<.32
+	limit=INF if manual or level==5 or rng.randf()<.23 else rng.randf_range(3.9,7.8)
+	retreat=not manual and level<5 and rng.randf()<.32
 	if manual:
 		active.update(1.6,1.)
 		active.frozen=freeze.button_pressed
-		if active.frozen: active.sound.stop()
+		if active.frozen:
+			view.prop.set_process(false)
+			active.sound.stop()
 
 func _process(delta:float)->void:
 	clock+=delta
 	if is_instance_valid(glint) and (glint_time-clock<8.46 or GameState.reduce_distortion): _clear_glint()
 	if not view: return
 	if story.speech:
-		if active: clear_effect()
+		if active:
+			clear_effect()
+			if stage==5 and not preview_only: _schedule(true)
 		return
-	if active and active.low!=GameState.reduce_distortion: clear_effect()
+	if active and active.low!=GameState.reduce_distortion:
+		_start(active.stage,active.mode)
 	if not manual and (stage==0 or not automatic or preview_only): return
 	if not active:
 		if trigger=="" or manual: return
 		wait-=delta
-		if wait>0. or not _ready_to_play(): return
-		cooldown[view.prop.kind]=clock+rng.randf_range(18.,38.)
-		_start(stage,0 if stage>=3 and rng.randf()<.74 else 1)
+		fallback-=delta
+		if not _ready_to_play(): return
+		var duration:Vector2=DELAYS[stage]
+		if not no_delay: cooldown[view.prop.kind]=clock+rng.randf_range(duration.x,duration.y)
+		_start(stage,0)
 	if active.frozen: return
 	var t:=active.elapsed
 	if retreat and view.zoom>active.start_zoom+.23: limit=minf(limit,t+.7)
 	if t>=limit:
 		clear_effect()
 		return
-	var gain:=1. if manual else smoothstep(0.,.89,t)*smoothstep(0.,.73,limit-t)
+	var gain:=1. if manual else smoothstep(0.,.36 if stage==5 else .75,t+delta)*smoothstep(0.,.73,limit-t)
 	active.update(delta,gain)
 
 func _menu()->void:
@@ -187,7 +223,14 @@ func _menu()->void:
 	panel.controls=null
 	freeze=panel._check("D57_freeze",false,_freeze)
 	off=panel._check("D57_disable",false,_disable)
-	panel._label(panel._line(),"D57_keys")
+	panel._check("D571_delay",false,func(on:bool)->void:
+		no_delay=on
+		if on:
+			cooldown.clear()
+			earliest=clock)
+	panel._check("D571_force",false,func(on:bool)->void: guaranteed=on)
+	var help:=panel._label(panel._line(),"D57_keys")
+	help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	panel.section=-1
 	panel._filter(panel.category.selected)
 
@@ -206,45 +249,51 @@ func _disable(disabled:bool)->void:
 		if not manual: clear_effect()
 
 func force()->void:
-	last=Vector3i(selected.selected,levels.selected,variants.selected)
 	repeat()
 
 func repeat()->void:
-	if not manual: _open_preview()
-	if not manual: return
+	last=Vector3i(selected.selected,levels.selected,variants.selected)
+	if not manual:
+		if story.modal: return
+		story._inspect(null,objects[Effect.IDS[last.x]],true)
+		if not view: return
+		manual=true
+		banner=view.label_at("",Rect2(25,2,1230,64),17,view.GOLD,true)
+		view._outlined(banner)
+	if not active: _pose()
 	_start(last.y,last.z)
 	_status()
 
-func _open_preview()->void:
-	if not manual:
-		if story.modal: return
-		var id:String=Effect.IDS[last.x]
-		story._inspect(null,objects[id],true)
-		if not view: return
-		manual=true
-		banner=view.label_at("D57_keys",Rect2(50,14,1180,40),18,view.GOLD,true)
-		view._outlined(banner)
-		for part:String in OPEN.get(id,[]): view.prop.pose(1.,part)
-		if id=="watch": view.pivot.rotation.y=PI
-		if id=="cup": view.pivot.rotation.x=.83
+func _pose()->void:
+	if view.prop.moving!="" or view.dragging: return
+	var id:=view.prop.kind
+	var show_detail:=last.y>0
+	if not show_detail:
+		for key:String in ["floor","ring","leaf","page"]:
+			if view.prop.joints.has(key): view.prop.pose(0.,key)
+	for part:String in OPEN.get(id,[]): view.prop.pose(float(show_detail),part)
+	if id=="watch": view.pivot.rotation.y=PI if show_detail else 0.
+	if id=="cup": view.pivot.rotation.x=.83 if show_detail else .16
 
 func reset_preview()->void:
-	if not manual:
-		last=Vector3i(selected.selected,levels.selected,variants.selected)
-		_open_preview()
-		_status()
-	else:
-		clear_effect()
-		_status()
+	clear_effect()
+	freeze.set_pressed_no_signal(false)
+	_status()
+	if not manual: panel.status.text="D571_reset"
 
 func _freeze(value:bool)->void:
 	if active:
 		active.frozen=value
+		view.prop.set_process(not value)
 		if value: active.sound.stop()
 	_status()
 
 func _status()->void:
-	if is_instance_valid(banner): banner.text="D57_normal" if not active else ("D57_frozen" if active.frozen else "D57_keys")
+	if not is_instance_valid(banner): return
+	var state:="normal" if not active else ("frozen" if active.frozen else "active")
+	banner.text="%s   ·   %s %d   ·   %s   ·   %s\n%s"%[
+		tr(selected.get_item_text(last.x)),tr("D57_stage"),last.y,
+		tr(variants.get_item_text(last.z)),tr("D571_"+state),tr("D57_keys")]
 
 func handle(event:InputEvent)->bool:
 	if not manual or not event is InputEventKey or not event.pressed: return false
@@ -254,5 +303,13 @@ func handle(event:InputEvent)->bool:
 		KEY_T: freeze.button_pressed=not freeze.button_pressed
 		KEY_X: reset_preview()
 		KEY_F3: story._close()
+		KEY_0,KEY_1,KEY_2,KEY_3,KEY_4,KEY_5:
+			levels.select(code-KEY_0)
+			clear_effect()
+			last.y=levels.selected
+			repeat()
+		KEY_TAB:
+			variants.select((variants.selected+1)%variants.item_count)
+			repeat()
 		_: return false
 	return true

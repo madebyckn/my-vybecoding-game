@@ -1327,7 +1327,7 @@ msgid "D57_disable"
 msgstr "Отключить автоматические искажения предметов"
 
 msgid "D57_keys"
-msgstr "R · Повтор   T · Стоп-кадр   X · Сброс   Esc · Назад"
+msgstr "0–5 Стадия · Tab Эффект · R Повтор · T Пауза · X Сброс · Esc Назад"
 
 msgid "D57_normal"
 msgstr "Без искажений    R · Повтор    Esc · Назад"
@@ -1436,3 +1436,21 @@ msgstr "… … …"
 
 msgid "D57_silence"
 msgstr "ТИШИНА"
+
+msgid "D571_delay"
+msgstr "Без перерывов между искажениями"
+
+msgid "D571_force"
+msgstr "100% срабатывание в игре (стадии 1–5)"
+
+msgid "D571_active"
+msgstr "Искажение активно"
+
+msgid "D571_normal"
+msgstr "Без искажений"
+
+msgid "D571_frozen"
+msgstr "Стоп-кадр"
+
+msgid "D571_reset"
+msgstr "Искажение сброшено"

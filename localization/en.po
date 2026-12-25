@@ -1327,7 +1327,7 @@ msgid "D57_disable"
 msgstr "Disable automatic object distortions"
 
 msgid "D57_keys"
-msgstr "R · Replay   T · Freeze   X · Reset   Esc · Back"
+msgstr "0–5 Stage · Tab Effect · R Replay · T Freeze · X Reset · Esc Back"
 
 msgid "D57_normal"
 msgstr "Undistorted    R · Replay    Esc · Back"
@@ -1436,3 +1436,21 @@ msgstr "… … …"
 
 msgid "D57_silence"
 msgstr "SILENCE"
+
+msgid "D571_delay"
+msgstr "Ignore cooldowns"
+
+msgid "D571_force"
+msgstr "Always trigger in game (stages 1–5)"
+
+msgid "D571_active"
+msgstr "Active"
+
+msgid "D571_normal"
+msgstr "Normal"
+
+msgid "D571_frozen"
+msgstr "Frozen"
+
+msgid "D571_reset"
+msgstr "Distortion reset"

@@ -45,7 +45,14 @@ func _ready()->void:
 	await capture("menu")
 	check(tr("D57_title")=="Искажения предметов","Russian")
 	d.panel.find_child("D57_reset",true,false).pressed.emit()
-	check(d.manual and d.active==null,"F3 reset")
+	check(not d.manual and not story.modal and d.active==null,"F3 reset")
+	force.pressed.emit()
+	press(KEY_0)
+	check(d.active==null and story.view.prop.amounts.lid==0.,"Zero preview")
+	press(KEY_3)
+	press(KEY_TAB)
+	check(d.active.stage==3 and d.active.mode==1 and d.banner.text.contains("3"),"Live switching")
+	d.variants.select(0)
 	press(KEY_R)
 	check(d.active!=null,"Repeat key")
 	press(KEY_T)
@@ -74,6 +81,8 @@ func _ready()->void:
 			check(d.manual and (d.active!=null)==(s>0),id+" stage "+str(s))
 			cases+=1
 			await get_tree().process_frame
+			if s in [0,3,5]:
+				await capture(id+str(s))
 			if s>0:
 				d.freeze.button_pressed=true
 				var phase:=d.active.elapsed
