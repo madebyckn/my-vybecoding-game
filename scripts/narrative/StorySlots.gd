@@ -30,6 +30,7 @@ static func read_slot(path: String) -> Dictionary:
 	if not data.get("story") is Dictionary or not data.get("reality") is Dictionary: return {}
 	for key in ["found","memories","notes","history"]:
 		if not _strings(data.story.get(key)): return {}
+	if not _strings(data.story.get("details",[])): return {}
 	if not _strings(data.reality.get("changes")): return {}
 	for key in ["sanity","patients","blood"]:
 		if typeof(data.reality.get(key))!=TYPE_FLOAT: return {}

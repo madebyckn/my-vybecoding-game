@@ -28,6 +28,10 @@ var modal:=false
 var original_mouse: Input.MouseMode
 var hud_visible:=true
 var history: Array[String]=[]
+var details:Array[String]=[]
+const DISCOVERY:Dictionary[String,String]={
+	"watch":"lid","locket":"lid","box":"floor","ledger":"leaf","letter":"fold","notes":"leaf"
+}
 var preview_history: Array[String]=[]
 var _shown:=false
 var _restore_f3:=false
@@ -93,8 +97,18 @@ func _inspect(_who: Node, obj: OfficeClue, debug: bool=false) -> void:
 	view=InspectionView.new()
 	root.add_child(view)
 	view.present(obj,obj.memory.discovered() and not preview)
+	if DISCOVERY.has(obj.target_id):
+		if not preview and obj.target_id in details: view.discovery.text="detail_"+obj.target_id
+		view.prop.settled.connect(_detail.bind(view))
 	_shown=false
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+
+func _detail(part:String,opened:bool,source:InspectionView)->void:
+	if not opened or source!=view: return
+	var id:=source.target.target_id
+	if DISCOVERY.get(id)!=part: return
+	source.discovery.text="detail_"+id
+	if not preview and id not in details: details.append(id)
 
 func _close() -> void:
 	if not modal: return
@@ -226,7 +240,7 @@ func serialize() -> Dictionary:
 	for m: MemoryData in ENTRIES:
 		if m.discovered(): memories.append(m.id)
 		if GameState.has_clue(m.clue.id): found.append(m.clue.id)
-	return {"found":found,"memories":memories,"history":history.duplicate(),"notes":GameState.get_flag("office/notes",[]).duplicate()}
+	return {"details":details.duplicate(),"found":found,"memories":memories,"history":history.duplicate(),"notes":GameState.get_flag("office/notes",[]).duplicate()}
 
 func deserialize(data: Dictionary) -> void:
 	if modal: return
@@ -234,6 +248,8 @@ func deserialize(data: Dictionary) -> void:
 	for m: MemoryData in ENTRIES:
 		if m.clue.id in data.get("found",[]): GameState.discover_clue(m.clue.id)
 		if m.id in data.get("memories",[]): GameState.set_flag("memory/"+m.id)
+	for id:String in data.get("details",[]):
+		if DISCOVERY.has(id) and id not in details: details.append(id)
 	history.assign(data.get("history",[]))
 	GameState.set_flag("office/history",history.duplicate())
 	GameState.set_flag("office/notes",data.get("notes",[]))
@@ -244,6 +260,7 @@ func _reset(story: bool) -> void:
 		if story: GameState.flags.erase("memory/"+m.id)
 	if story:
 		history.clear()
+		details.clear()
 		GameState.flags.erase("office/history")
 		GameState.flags.erase("office/notes")
 	if panel: panel.status.text="s5_done"

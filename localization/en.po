@@ -1229,3 +1229,21 @@ msgstr "Three drops at bedtime."
 
 msgid "paper_inside"
 msgstr "Do not ring on Thursday."
+
+msgid "detail_watch"
+msgstr "My initials inside the case. A thumb has worn the numbers thin."
+
+msgid "detail_locket"
+msgstr "September ’91. I can still make out the pearls at her throat."
+
+msgid "detail_box"
+msgstr "A slip of paper beneath the velvet. I left the year off again."
+
+msgid "detail_ledger"
+msgstr "I corrected the date in my own hand. I left the weekday alone."
+
+msgid "detail_letter"
+msgstr "I was asked not to ring on Thursday. I folded this edge twice."
+
+msgid "detail_notes"
+msgstr "September seventeenth. Why did I circle the date?"

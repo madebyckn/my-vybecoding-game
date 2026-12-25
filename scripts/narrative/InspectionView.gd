@@ -8,6 +8,7 @@ var pressed:=""
 var start_point:=Vector2.ZERO
 var dragging:=false
 var hint:Label
+var discovery:Label
 var last_point:=Vector2.INF
 var zoom:=1.
 var progress:=0.
@@ -83,6 +84,8 @@ func present(item: OfficeClue, known: bool) -> void:
 	_outlined(controls)
 	hint=label_at("",Rect2(42,608,700,48),19,GOLD,true)
 	_outlined(hint)
+	discovery=label_at("",Rect2(782,108,430,103),20,GOLD)
+	_outlined(discovery)
 	if not prop.joints.is_empty():
 		controls.text="parts_focus" if item.supports_focus else "parts_controls"
 		prop.operated.connect(_sound)
@@ -115,6 +118,7 @@ func update_focus(amount: float) -> void:
 func conversation(active: bool) -> void:
 	if active: pointer_mode(false)
 	hint.visible=not active
+	discovery.visible=not active
 	caption.visible=not active
 	dial.visible=not active
 	controls.visible=not active
