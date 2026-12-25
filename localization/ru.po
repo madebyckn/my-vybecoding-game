@@ -926,3 +926,21 @@ msgstr "Воспоминания"
 
 msgid "CAT16"
 msgstr "Наставник"
+
+msgid "S51_AUTO"
+msgstr "Автосохранение · Записи обновлены"
+
+msgid "S51_SAVED"
+msgstr "Прогресс сохранён"
+
+msgid "S51_LOADED"
+msgstr "Прогресс загружен"
+
+msgid "S51_WRITE_ERROR"
+msgstr "Не удалось сохранить прогресс"
+
+msgid "S51_READ_ERROR"
+msgstr "Сохранение отсутствует или повреждено"
+
+msgid "S51_KEYS"
+msgstr "В игре     F5   Сохранить     ·     F9   Загрузить     ·     F8   Загрузить автосохранение"

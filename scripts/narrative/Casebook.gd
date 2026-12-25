@@ -18,6 +18,7 @@ func _ready() -> void:
 	put(leaf,Rect2(0,0,1280,720))
 	leaf.draw.connect(_draw_leaf)
 	section(0)
+	label_at("S51_KEYS",Rect2(100,679,1080,36),18,IVORY,true)
 
 func section(index: int) -> void:
 	tab=index

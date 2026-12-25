@@ -926,3 +926,21 @@ msgstr "Memories"
 
 msgid "CAT16"
 msgstr "Mentor"
+
+msgid "S51_AUTO"
+msgstr "Autosave · Notes updated"
+
+msgid "S51_SAVED"
+msgstr "Progress saved"
+
+msgid "S51_LOADED"
+msgstr "Progress loaded"
+
+msgid "S51_WRITE_ERROR"
+msgstr "Could not save progress"
+
+msgid "S51_READ_ERROR"
+msgstr "Save missing or damaged"
+
+msgid "S51_KEYS"
+msgstr "In game     F5   Save     ·     F9   Load     ·     F8   Load autosave"

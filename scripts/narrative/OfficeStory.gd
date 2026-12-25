@@ -9,6 +9,10 @@ const ENTRIES: Array[MemoryData]=[
 	preload("res://resources/clues/watch.tres")
 ]
 const Office=preload("res://resources/dialogue/office.gd")
+const Slots = preload("res://scripts/narrative/StorySlots.gd")
+var notice := Label.new()
+var fade_notice: Tween
+var before_inspection: Dictionary
 var items: Array[OfficeClue]=[]
 var root:=Control.new()
 var panel: RealityDebugPanel
@@ -43,6 +47,15 @@ func _ready() -> void:
 	add_child(root)
 	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	root.size=Vector2(1280,720)
+	root.add_child(notice)
+	notice.position=Vector2(250,36)
+	notice.size=Vector2(780,42)
+	notice.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	notice.add_theme_font_override("font",PaperUI.FONT)
+	notice.add_theme_font_size_override("font_size",22)
+	notice.add_theme_color_override("font_color",PaperUI.IVORY)
+	notice.add_theme_constant_override("outline_size",6)
+	notice.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_resize()
 	get_viewport().size_changed.connect(_resize)
 	history.assign(GameState.get_flag("office/history",[]))
@@ -71,6 +84,7 @@ func _begin(debug: bool=false) -> bool:
 
 func _inspect(_who: Node, obj: OfficeClue, debug: bool=false) -> void:
 	if not _begin(debug): return
+	before_inspection=serialize()
 	obj.inspecting=true
 	obj.model.hide()
 	if not preview: GameState.discover_clue(obj.target_id)
@@ -82,7 +96,10 @@ func _inspect(_who: Node, obj: OfficeClue, debug: bool=false) -> void:
 
 func _close() -> void:
 	if not modal: return
+	var changed:=view!=null and not preview and before_inspection!=serialize()
 	_restore_control()
+	if changed and get_parent().scene_file_path=="res://scenes/apartment/apartment.tscn":
+		_notify("S51_AUTO" if Slots.save_slot(Slots.AUTO,self) else "S51_WRITE_ERROR")
 	if _restore_f3 and panel and is_inside_tree(): panel.open_panel()
 
 func _restore_control() -> void:
@@ -158,10 +175,27 @@ func _end_dialogue(_completed: bool) -> void:
 		view.target.concentrate(false,1.,player)
 	else: _close()
 
+func _notify(key: String) -> void:
+	if fade_notice: fade_notice.kill()
+	notice.text=key
+	notice.modulate.a=1.
+	fade_notice=create_tween()
+	fade_notice.tween_interval(2.)
+	fade_notice.tween_property(notice,"modulate:a",0.,.35)
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.echo: return
 	if not modal:
 		if panel and panel.visible: return
+		if GameState.is_player_input_locked or GameState.is_in_cutscene or GameState.is_in_dialogue: return
+		if event is InputEventKey and event.pressed and event.keycode in [KEY_F5,KEY_F8,KEY_F9]:
+			get_viewport().set_input_as_handled()
+			if event.keycode==KEY_F5:
+				_notify("S51_SAVED" if Slots.save_slot(Slots.MANUAL,self) else "S51_WRITE_ERROR")
+			else:
+				var slot:=Slots.AUTO if event.keycode==KEY_F8 else Slots.MANUAL
+				_notify("S51_LOADED" if Slots.load_slot(slot,self) else "S51_READ_ERROR")
+			return
 		if event is InputEventKey and event.pressed and (event.keycode==KEY_J or event.physical_keycode==KEY_J) and _begin():
 			get_viewport().set_input_as_handled()
 			book=Casebook.new()

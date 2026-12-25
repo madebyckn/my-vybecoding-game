@@ -98,6 +98,20 @@ func _ready() -> void:
 	var data:=story.serialize()
 	story.deserialize(JSON.parse_string(JSON.stringify(data)))
 	check(data==story.serialize(),"Save round trip")
+	# Keep acceptance checks isolated from player slots.
+	var slot:="user://test51_%s.json"%OS.get_process_id()
+	check(OfficeStory.Slots.save_slot(slot,story),"Write checkpoint")
+	story._reset(true)
+	check(OfficeStory.Slots.load_slot(slot,story) and story.serialize()==data,"Load checkpoint")
+	var bad:=FileAccess.open(slot,FileAccess.WRITE)
+	bad.store_string('{"version":1}')
+	bad.close()
+	check(not OfficeStory.Slots.load_slot(slot,story) and story.serialize()==data,"Invalid checkpoint")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(slot))
+	var lines:=preload("res://resources/dialogue/office.tres")
+	check(lines.voices.size()==12,"Dialogue coverage")
+	for stream: AudioStream in lines.voices.values():
+		check(stream!=null and stream.get_length()>.5,"Voice asset")
 	await key(KEY_J)
 	if story.book:
 		story.book.section(2)
@@ -111,5 +125,6 @@ func _ready() -> void:
 		check(story.panel.visible and data==story.serialize(),"F3 preview")
 		await key(KEY_F3)
 	check(player.is_physics_processing() and (DisplayServer.get_name()=="headless" or Input.mouse_mode==Input.MOUSE_MODE_CAPTURED),"Player restored")
+	await wait_seconds(.35)
 	print("STEP 5 PASS" if failures==0 else "STEP 5 FAIL")
 	get_tree().quit(failures)
