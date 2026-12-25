@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, fog_disabled, blend_mix;
+render_mode cull_back, fog_disabled, blend_mix, depth_draw_never;
 uniform sampler2D view_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform float downpour;
 uniform float dream_time;
@@ -45,8 +45,9 @@ void fragment() {
 	vec2 edge = min(UV,1.-UV);
 	float mist = frost+.48*(1.-smoothstep(.0,.082,min(edge.x,edge.y)));
 	vec2 knot=pane_position*.52;
-	float rune=abs(length(knot)-.169-.045*cos(6.*atan(knot.y,knot.x)));
-	float signum=glyph*(1.-smoothstep(.002,.013,rune));
+	float angle=atan(knot.y,knot.x+.00001);
+	float rune=abs(length(knot)-.162-.036*cos(6.*angle+.15*sin(3.*angle))-.007*sin(9.*angle)-.003*sin(37.*angle));
+	float signum=glyph*(1.-smoothstep(.001,.018,rune))*(.49+.28*sin(angle*4.)+.23*flow.z);
 	mist+=signum*.96;
 	vec2 slope = flow.xy + lens*drop;
 	vec3 ray = mat3(INV_VIEW_MATRIX) * VIEW;
@@ -61,6 +62,6 @@ void fragment() {
 	SPECULAR = .105;
 	ROUGHNESS = .31+.36*mist;
 	NORMAL = normalize(NORMAL + vec3(slope*3.,0.));
-	EMISSION = vec3(.22,.29,.34)*signum + mix(street,vec3(.19,.246,.31),.032+.29*mist) + glint*1.17 + rain*(.027+.036*surge) + sheen*vec3(.06,.045,.031);
+	EMISSION = vec3(.09,.145,.18)*signum + mix(street,vec3(.19,.246,.31),.032+.29*mist) + glint*1.17 + rain*(.027+.036*surge) + sheen*vec3(.06,.045,.031);
 	ALPHA = .88;
 }

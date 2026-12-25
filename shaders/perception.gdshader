@@ -21,12 +21,15 @@ void fragment(){
 	q+=d*edge*.066*extra.z*wave;
 	q*=1.+architecture*corridor*.31*exp(-dot(d,d)*14.);
 	q.x+=architecture*(.17*d.x*d.y+.092*d.x*sin(d.y*8.));
-	vec2 uv=clamp(.5+q,vec2(.001),vec2(.999));
-	vec2 fringe=d*(power*.004+peripheral*.002+extra.y*.023)*edge;
+	// Taper displacement into the original image, never sample a clamped border.
+	vec2 margin=min(SCREEN_UV,1.-SCREEN_UV);
+	vec2 safe=smoothstep(vec2(0.),vec2(.14),margin);
+	vec2 uv=SCREEN_UV+(q-d)*safe*.51;
+	vec2 fringe=d*(power*.002+peripheral*.001+extra.y*.009)*edge*safe;
 	vec3 color=texture(screen,uv).rgb;
 	color.r=texture(screen,uv+fringe).r;
 	color.b=texture(screen,uv-fringe).b;
-	color=mix(color,texture(screen,uv+vec2(.019,.003)*extra.x).rgb,.32*extra.x);
+	color=mix(color,texture(screen,uv+vec2(.009,.0015)*extra.x*safe).rgb,.25*extra.x);
 	float luma=dot(color,vec3(.299,.587,.114));
 	color=mix(color,vec3(luma),loss*.23);
 	color*=mix(vec3(1.),vec3(.94,.956,1.066),loss);

@@ -2,7 +2,8 @@ class_name DreamCity
 extends RefCounted
 var home: Node3D
 var moon := MeshInstance3D.new()
-var distant: Dictionary[MeshInstance3D,bool]={}
+var courtyard: Dictionary[MeshInstance3D,bool]={}
+var skyline: Dictionary[MeshInstance3D,float]={}
 var fragments: Array[MeshInstance3D] = []
 var originals: Dictionary[MeshInstance3D,Transform3D] = {}
 var cathedral: Dictionary[MeshInstance3D,bool] = {}
@@ -28,17 +29,23 @@ func _init(owner: Node3D,glasses: Array[ShaderMaterial]) -> void:
 		if not n is MeshInstance3D: continue
 		var mesh := n as MeshInstance3D
 		var p := mesh.position
-		if mesh.name.begins_with("cupola") or p.z<=-26.4:
+		# Filigree batches have world-space vertices and zero node origins.
+		# Classify them by the same material groups as asset_generation/city.py.
+		if mesh.name.begins_with("cupola") or mesh.name in [&"Street10",&"Street14",&"Street21",&"Street27"] or p.z<=-26.4:
 			cathedral[mesh]=true
-		elif absf(p.z)<8. or p.y< -7.9 and p.z<0.:continue
+		elif p.z>=5.8 or mesh.name==&"Petersburg20":
+			courtyard[mesh]=true
+		elif p.z<=-22. and p.z>=-25.1:
+			skyline[mesh]=roundf((p.x+4.35)/8.7)*8.7-4.35
+		elif not mesh.name.begins_with("Street") and (p.z> -16. or p.y< -7.91):
+			continue
 		originals[mesh]=mesh.transform
-		if absf(p.x)>13. and p.z< -12. and not cathedral.has(mesh): distant[mesh]=mesh.visible
 		if mesh.mesh is BoxMesh and mesh.mesh.size.x>.7 and mesh.mesh.size.y>1.2 and mesh.mesh.size.z<.09:
 			lit.append(mesh)
 	var quad := QuadMesh.new()
-	quad.size=Vector2(15.,15.)
+	quad.size=Vector2(13.,13.)
 	moon.mesh=quad
-	moon.position=Vector3(-13,18,-20)
+	moon.position=Vector3(-11.6,16.5,-33)
 	moon.layers=2
 	var mat:=ShaderMaterial.new()
 	mat.shader=preload("res://shaders/eclipse.gdshader")
@@ -55,7 +62,7 @@ func _init(owner: Node3D,glasses: Array[ShaderMaterial]) -> void:
 	var first:=stone.finish(exterior,StandardMaterial3D.new())
 	var basalt:=first.material_override as StandardMaterial3D
 	basalt.vertex_color_use_as_albedo=true
-	for i: int in 32:
+	for i: int in 14:
 		var part:=first if i==0 else first.duplicate() as MeshInstance3D
 		part.layers=2
 		part.hide()
@@ -68,35 +75,43 @@ func apply(amount: float,env: Environment,original: Environment,low: bool) -> vo
 	var relight:= (amount>=.45)!=(strength>=.45)
 	reduced=low
 	strength=amount
-	for piece: MeshInstance3D in distant:
-		piece.visible=distant[piece] and amount<.94
 	var high:=smoothstep(.52,1.,amount)
 	var reach:=smoothstep(.34,1.,amount)
 	env.background_color=original.background_color.lerp(Color("641b39"),high).lerp(Color("10091b"),high*.76)
-	moon.visible=high>.01
-	moon.scale=Vector3.ONE*maxf(.001,high)
+	var eclipse:=smoothstep(.75,1.,amount)
+	moon.visible=eclipse>.01
+	moon.scale=Vector3.ONE*maxf(.001,eclipse)
+	# Shared transforms keep portico, cupola, rails, glazing and lintels together.
+	var dome:=_around(Vector3(-3.,1.,-32.),Basis.from_scale(Vector3.ONE*(1.+high*.39)))
+	dome.origin+=Vector3(0.,-high*.72,reach*1.35)
+	var court:=_around(Vector3(0,1.6,0),Basis.from_scale(Vector3(1.,1.+high*1.42,1.)))
+	var street_basis:=Basis(Vector3.BACK,.048*reach).scaled(Vector3(1.,1.+high*.19,1.))
+	var street:=_around(Vector3(-3.,-3.,-19.),street_basis)
+	var blocks: Dictionary[float,Transform3D]={}
 	for n: MeshInstance3D in originals:
-		var base: Transform3D=originals[n]
-		var p:=base.origin
+		var base:=originals[n]
 		if amount==0.:
 			n.transform=base
 		elif cathedral.has(n):
-			var pivot:=Vector3(-3,1,-32)
-			n.transform=base.scaled_local(Vector3.ONE*(1.+high*.92))
-			n.position=pivot+(p-pivot)*(1.+high*.92)+Vector3.BACK*reach*6.2
-		elif p.z>0.:
-			var extend:=Vector3(1.,1.+high*2.45,1.)
-			n.transform=base.scaled(extend)
+			n.transform=dome*base
+		elif courtyard.has(n):
+			n.transform=court*base
+		elif skyline.has(n):
+			var x:=skyline[n]
+			if not blocks.has(x):
+				var lean:=Basis(Vector3.BACK,.129*reach*sin(x*.62))*Basis(Vector3.UP,high*.109*cos(x))
+				var stretch:=1.+high*(.62+.34*cos(x))
+				blocks[x]=_around(Vector3(x,-3.,-25.),lean.scaled(Vector3(1.,stretch,1.)))
+			n.transform=blocks[x]*base
 		else:
-			var anchor:=Vector3(round((p.x+3.)/6.)*6.-3.,-7.8,p.z)
-			var lean:=reach*.123*sin(anchor.x*.74)
-			var bend:=Basis(Vector3.BACK,lean)*Basis(Vector3.UP,high*.19*cos(anchor.x+p.y*.14))
-			var height:=1.+high*(.7+.39*sin(anchor.x)) if absf(anchor.x+3.)>3. else 1.
-			var warp:=bend.scaled(Vector3(1.,height,1.))
-			n.transform=Transform3D(warp*base.basis,anchor+warp*(p-anchor))
+			n.transform=street*base
 	for n: MeshInstance3D in fragments:
 		n.visible=high>.01
 	if relight: update_lights()
+
+
+func _around(pivot: Vector3,basis: Basis) -> Transform3D:
+	return Transform3D(basis,pivot-basis*pivot)
 
 
 func update_lights() -> void:
@@ -120,10 +135,10 @@ func tick(delta: float) -> void:
 	for mat: ShaderMaterial in panes:
 		mat.set_shader_parameter("dream_time",phase)
 		mat.set_shader_parameter("altered",reverse or freeze or strength>.68)
-	if not moon.visible:return
+	if strength<=.52:return
 	for i: int in fragments.size():
 		var part:=fragments[i]
-		var a:=i*1.773+time*(.018 if reduced else .13)
-		part.position=Vector3(-3.+sin(i*12.56+i)*11.,4.+sin(a)*5.,-14.-i%7)
+		var a:=i*1.773+time*(.011 if reduced else .072)
+		part.position=Vector3(-3.+(-1. if i%2 else 1.)*(4.7+absf(sin(i))*6.),6.+sin(a)*2.7,-15.-i%3)
 		part.rotation=Vector3(a,a*.33,a*.45)
-		part.scale=Vector3(.79,.86+.08*(i%6),.73)*smoothstep(.52,1.,strength)
+		part.scale=Vector3(.64,.71+.08*(i%6),.58)*maxf(.001,smoothstep(.52,1.,strength))
