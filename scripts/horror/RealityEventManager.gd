@@ -322,10 +322,12 @@ func _start_extra(key: String,node: Node3D) -> Callable:
 			arch.overrides[key]=true
 			group.show()
 			group.scale=Vector3.ONE
+			if key=="machine": arch.preview_on_wall=arch.weight<.54
 			if key=="steps": group.position.y=-.05
 			arch.apply(arch.weight,arch.low)
 			return func() -> void:
 				arch.overrides.erase(key)
+				if key=="machine": arch.preview_on_wall=false
 				group.hide()
 				arch.apply(arch.weight,arch.low)
 		"spoon":

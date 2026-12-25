@@ -52,6 +52,19 @@ func _ready() -> void:
 			continue
 		snapshot[mesh]=[mesh.transform,mesh.mesh,mesh.material_overlay,mesh.material_override,mesh.visible]
 	var count := get_child_count(true)
+	panel.sliders[0].value=37.
+	_check(GameState.apartment_stage==4 and panel.stages.selected==4,"Sanity slider")
+	panel.patients.value=3.
+	_check(GameState.completed_patients==3,"Patient count")
+	panel.patients.value=0.
+	for i: int in 4:
+		panel.sliders[i+1].value=.18+i*.12
+		_check(is_equal_approx(logic.amounts[i],.18+i*.12),"Profile slider "+str(i))
+	await _click("REALITY_REDUCE")
+	_check(logic.state.low_motion,"Reduce distortion")
+	await _click("REALITY_REDUCE")
+	_check(not logic.state.low_motion,"Restore optics")
+	await _click("NORMAL41")
 	for i: int in range(5,10):
 		panel.sliders[i].value=.42
 		var knobs: Array[float]=[logic.state.scale_all,logic.state.architecture_gain,logic.state.exterior_gain,logic.state.camera_gain,manager.frequency]
@@ -109,6 +122,9 @@ func _ready() -> void:
 		var prior: Array=snapshot[mesh]
 		_check(mesh.transform.is_equal_approx(prior[0]) and mesh.mesh==prior[1] and mesh.material_overlay==prior[2]
 			and mesh.material_override==prior[3] and mesh.visible==prior[4],str(mesh.get_path()))
+	Input.parse_input_event(key)
+	await get_tree().create_timer(.1).timeout
+	_check(not panel.visible and logic.state.player.is_physics_processing(),"Return to player")
 	print("F3 events ",manager.events.size()," • meshes ",snapshot.size()," • failures ",failures)
 	print("STEP 4.1 PASS" if failures==0 else "STEP 4.1 FAIL")
 	get_tree().quit(failures)

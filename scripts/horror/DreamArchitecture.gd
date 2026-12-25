@@ -33,6 +33,8 @@ var walls: Dictionary[MeshInstance3D, BoxMesh] = {}
 var curved: Dictionary[MeshInstance3D, ArrayMesh] = {}
 var swing: float
 var clock: float
+var gear_phase: float
+var preview_on_wall: bool
 var low: bool
 var room_fade: float
 var returns: Array[Node3D]=[]
@@ -189,14 +191,15 @@ func _build_clock() -> void:
 
 func seat_clock() -> void:
 	var clock_group:=groups.machine
-	if overrides.has("machine") and weight<.54:
+	if overrides.has("machine") and preview_on_wall:
 		# A manual preview at normal ceiling height sits on the solid study wall.
 		clock_group.position=Vector3(-.23,2.69,-5.93)
 		clock_group.rotation.y=-PI*.5
 		clock_group.scale=Vector3.ONE*.44
 	else:
 		var size:=maxf(.001,weight*1.21)
-		clock_group.position=Vector3(-3.,3.84+1.25*size,-7.99)
+		# Keep the back of the mounting plate flush even as the assembly grows.
+		clock_group.position=Vector3(-3.,3.84+1.25*size,-8.25+.34*size)
 		clock_group.rotation.y=0.
 		clock_group.scale=Vector3.ONE*size
 
@@ -374,7 +377,8 @@ func apply(amount: float, reduced: bool) -> void:
 	for roof: Node3D in roofs:
 		roof.position=roofs[roof]+Vector3.UP*rise
 	for top: MeshInstance3D in tops:
-		top.scale.y=rise+.016
+		# The lower edge meets the existing wall at exactly 4 m.
+		top.scale.y=maxf(.001,rise)
 		top.position.y=4.+rise*.5
 	groups.arches.scale.y=(3.94+rise)/4.68
 	groups.columns.scale.y=(3.95+rise)/5.76
@@ -410,7 +414,10 @@ func pose_lights() -> void:
 
 func tick(delta: float,eye: Vector3) -> void:
 	eye_position=eye
-	clock+=delta*(.16 if low else 1.)
+	var step:=delta*(.16 if low else 1.)
+	clock+=step
+	# Integrate speed changes. Multiplying total elapsed time jumps the teeth on replay.
+	gear_phase+=step*(1.7 if overrides.has("machine") else 1.)
 	if swing>0.:pose_lights()
 	if weight<=.001:
 		if not overrides.is_empty(): animate_objects()
@@ -432,7 +439,7 @@ func tick(delta: float,eye: Vector3) -> void:
 
 func animate_objects() -> void:
 	for i: int in gears.size():
-		gears[i].rotation.z=clock*(1.7 if overrides.has("machine") else 1.)*(.151 if i in [1,2] else -.151)/gears[i].scale.x
+		gears[i].rotation.z=gear_phase*(.151 if i in [1,2] else -.151)/gears[i].scale.x
 	for i: int in debris.size():
 		var p: Node3D = debris[i]
 		var book:=i<21
