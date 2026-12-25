@@ -112,6 +112,8 @@ func _detail(part:String,opened:bool,source:InspectionView)->void:
 
 func _close() -> void:
 	if not modal: return
+	if view and is_instance_valid(view.target):
+		InspectionView.Foley.play(self, InspectionView.Foley.contact(view.target.target_id), -10., .9)
 	var changed:=view!=null and not preview and before_inspection!=serialize()
 	_restore_control()
 	if changed and get_parent().scene_file_path=="res://scenes/apartment/apartment.tscn":

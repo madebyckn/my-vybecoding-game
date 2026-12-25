@@ -1,5 +1,6 @@
 class_name InspectionView
 extends PaperUI
+const Foley = preload("res://scripts/narrative/PropAudio.gd")
 var viewport:=SubViewport.new()
 var pivot:=Node3D.new()
 var prop:=preload("res://scripts/narrative/InspectionMechanism.gd").new()
@@ -67,7 +68,7 @@ func _ready() -> void:
 
 func present(item: OfficeClue, known: bool) -> void:
 	target=item
-	foley(preload("res://assets/audio/story/take.ogg"))
+	Foley.play(self, Foley.contact(item.target_id), -13., 1.08)
 	revealed=known
 	progress=0.
 	zoom=1.
@@ -92,6 +93,7 @@ func present(item: OfficeClue, known: bool) -> void:
 	if not prop.joints.is_empty():
 		controls.text="parts_focus" if item.supports_focus else "parts_controls"
 		prop.operated.connect(_sound)
+		prop.settled.connect(_settled_sound)
 	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	modulate.a=0.
 	entrance=create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -152,11 +154,13 @@ func _draw_dial() -> void:
 	dial.draw_arc(p,14,0,TAU,48,Color(IVORY,.25),2.,true)
 	dial.draw_arc(p,14,-PI/2.,TAU*progress-PI/2.,48,GOLD,3.,true)
 
-func _sound(key:String,_opening:bool)->void:
-	if key in ["page","leaf","fold"]:
-		foley(preload("res://assets/audio/story/page.ogg"))
-	else:
-		foley(preload("res://assets/audio/story/s5_small.ogg"))
+func _sound(key:String,opening:bool)->void:
+	Foley.play(self, Foley.motion(prop.kind,key,opening), -10., 1.04 if opening else .89)
+
+func _settled_sound(key:String,opened:bool)->void:
+	if key in ["lid","blade","floor","tray","cap","cover"]:
+		var stop:=Foley.WOOD if key in ["floor","cover","tray"] or prop.kind=="box" else Foley.CLICK
+		Foley.play(self, stop, -17. if opened else -12., .94 if opened else 1.12)
 
 func pointer_mode(active:bool)->void:
 	if prop.joints.is_empty() or active==pointer: return
