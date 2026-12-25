@@ -205,6 +205,9 @@ func _input(event: InputEvent) -> void:
 			book.entries=ENTRIES
 			root.add_child(book)
 		return
+	if view and not speech and view.handle_parts(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed:
 		get_viewport().set_input_as_handled()
 		if speech: speech.handle(event)

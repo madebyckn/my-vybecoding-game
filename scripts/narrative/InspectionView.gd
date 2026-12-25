@@ -2,7 +2,13 @@ class_name InspectionView
 extends PaperUI
 var viewport:=SubViewport.new()
 var pivot:=Node3D.new()
-var prop: OfficeProp
+var prop:=preload("res://scripts/narrative/InspectionMechanism.gd").new()
+var pointer:=false
+var pressed:=""
+var start_point:=Vector2.ZERO
+var dragging:=false
+var hint:Label
+var last_point:=Vector2.INF
 var zoom:=1.
 var progress:=0.
 var caption: Label
@@ -62,8 +68,7 @@ func present(item: OfficeClue, known: bool) -> void:
 	progress=0.
 	zoom=1.
 	pivot.basis=Basis.IDENTITY
-	prop=OfficeProp.new()
-	prop.build(item.memory,true)
+	prop.prepare(item.memory)
 	pivot.add_child(prop)
 	if item.supports_focus: prop.mark.visible=known
 	else:
@@ -76,6 +81,11 @@ func present(item: OfficeClue, known: bool) -> void:
 	caption=label_at(data.surface_description,Rect2(782,334,418,245),24)
 	_outlined(caption)
 	_outlined(controls)
+	hint=label_at("",Rect2(42,608,700,48),19,GOLD,true)
+	_outlined(hint)
+	if not prop.joints.is_empty():
+		controls.text="parts_focus" if item.supports_focus else "parts_controls"
+		prop.operated.connect(_sound)
 	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	modulate.a=0.
 	entrance=create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -103,6 +113,8 @@ func update_focus(amount: float) -> void:
 	dial.queue_redraw()
 
 func conversation(active: bool) -> void:
+	if active: pointer_mode(false)
+	hint.visible=not active
 	caption.visible=not active
 	dial.visible=not active
 	controls.visible=not active
@@ -112,10 +124,17 @@ func conversation(active: bool) -> void:
 	surface.position=Vector2(290,-30) if active else Vector2(42,56)
 
 func _process(delta: float) -> void:
-	if not prop: return
+	if not target: return
 	var fit:=minf(1.15, .99/prop.height)
 	if target.target_id=="watch": fit=.78
 	if not target.supports_focus: fit=1.07/prop.bounds.size.length()
+	fit=minf(fit,prop.fit_limit)
+	prop.position=-prop.framing*prop.scale.x
+	if pointer and pressed=="" and prop.moving=="":
+		var point:=surface.get_local_mouse_position()
+		if last_point!=point:
+			last_point=point
+			hover(point)
 	var factor:=lerpf(prop.scale.x,fit*zoom,1.-exp(-15.*delta))
 	prop.scale=Vector3.ONE*factor
 
@@ -124,3 +143,63 @@ func _draw_dial() -> void:
 	var p:=Vector2(990,569)
 	dial.draw_arc(p,14,0,TAU,48,Color(IVORY,.25),2.,true)
 	dial.draw_arc(p,14,-PI/2.,TAU*progress-PI/2.,48,GOLD,3.,true)
+
+func _sound(key:String,_opening:bool)->void:
+	if key in ["page","leaf","fold"]:
+		foley(preload("res://assets/audio/story/page.ogg"))
+	else:
+		foley(preload("res://assets/audio/story/s5_small.ogg"))
+
+func pointer_mode(active:bool)->void:
+	if prop.joints.is_empty() or active==pointer: return
+	if dragging: prop.animate(pressed,prop.drag_start>.5)
+	dragging=false
+	pressed=""
+	pointer=active
+	prop.highlight("")
+	last_point=Vector2.INF
+	hint.text="parts_pick" if active else ""
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if active else Input.MOUSE_MODE_CAPTURED
+	if active: get_viewport().warp_mouse(surface.get_global_rect().get_center())
+
+func hover(point:Vector2)->String:
+	var key:=""
+	if Rect2(Vector2.ZERO,surface.size).has_point(point):
+		key=prop.pick(viewport.get_camera_3d(),point*Vector2(viewport.size)/surface.size)
+	prop.highlight(key)
+	hint.text="parts_pick" if key=="" else "part_"+key+("_back" if prop.amounts[key]>.5 else "")
+	return key
+
+func handle_parts(event:InputEvent)->bool:
+	if event is InputEventKey and event.keycode==KEY_SHIFT:
+		pointer_mode(event.pressed)
+		return true
+	if not pointer or not event is InputEventMouse: return false
+	var point:=surface.get_global_transform().affine_inverse()*event.position
+	if event is InputEventMouseMotion:
+		if pressed!="" and pressed in ["tray","crown","cap"]:
+			var delta:Vector2=point-start_point
+			if delta.length()>6.: dragging=true
+			if dragging:
+				var axis:=Vector3.RIGHT if pressed=="crown" else Vector3.UP
+				var screen_axis:=prop.global_basis*axis
+				var direction:=Vector2(screen_axis.x,-screen_axis.y).normalized()
+				if pressed=="tray": direction=-direction
+				prop.pose(clampf(prop.drag_start+delta.dot(direction)/125.,0.,1.),pressed)
+		return true
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			pressed=hover(point)
+			start_point=point
+			if pressed!="": prop.drag_start=prop.amounts[pressed]
+		else:
+			if dragging: prop.animate(pressed,prop.amounts[pressed]>=.5)
+			elif pressed!="" and point.distance_to(start_point)<7. and hover(point)==pressed:
+				prop.activate(pressed)
+			pressed=""
+			dragging=false
+			hint.text="parts_pick"
+			last_point=Vector2.INF
+		return true
+	last_point=Vector2.INF
+	return false

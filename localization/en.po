@@ -1115,3 +1115,78 @@ msgstr "The almond scent reminds me of home."
 
 msgid "object_controls"
 msgstr "Mouse   Rotate     ·     Wheel   Zoom     ·     E / Esc   Close"
+
+msgid "parts_focus"
+msgstr "Mouse · rotate    Shift · parts    Wheel · zoom    RMB · focus    E / Esc · close"
+
+msgid "parts_controls"
+msgstr "Mouse · rotate    Hold Shift · parts    Wheel · zoom    E / Esc · close"
+
+msgid "parts_pick"
+msgstr "LMB · click a movable part"
+
+msgid "part_lid"
+msgstr "Open lid"
+
+msgid "part_lid_back"
+msgstr "Close lid"
+
+msgid "part_cover"
+msgstr "Open binding"
+
+msgid "part_cover_back"
+msgstr "Close binding"
+
+msgid "part_crown"
+msgstr "Wind · drag right"
+
+msgid "part_crown_back"
+msgstr "Turn crown back"
+
+msgid "part_tray"
+msgstr "Slide out · drag down"
+
+msgid "part_tray_back"
+msgstr "Slide in · drag up"
+
+msgid "part_blade"
+msgstr "Fold blade"
+
+msgid "part_blade_back"
+msgstr "Unfold blade"
+
+msgid "part_cap"
+msgstr "Remove · drag up"
+
+msgid "part_cap_back"
+msgstr "Replace"
+
+msgid "part_ring"
+msgstr "Lift ring"
+
+msgid "part_ring_back"
+msgstr "Replace ring"
+
+msgid "part_floor"
+msgstr "Lift velvet lining"
+
+msgid "part_floor_back"
+msgstr "Lower lining"
+
+msgid "part_fold"
+msgstr "Unfold sheet"
+
+msgid "part_fold_back"
+msgstr "Refold sheet"
+
+msgid "part_page"
+msgstr "Turn page"
+
+msgid "part_page_back"
+msgstr "Turn back"
+
+msgid "part_leaf"
+msgstr "Turn page"
+
+msgid "part_leaf_back"
+msgstr "Turn back"

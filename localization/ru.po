@@ -1115,3 +1115,78 @@ msgstr "Запах миндаля напоминает мне о доме."
 
 msgid "object_controls"
 msgstr "Мышь   Вращать     ·     Колесо   Масштаб     ·     E / Esc   Закрыть"
+
+msgid "parts_focus"
+msgstr "Мышь · вращать    Shift · детали    Колесо · масштаб    ПКМ · фокус    E / Esc · закрыть"
+
+msgid "parts_controls"
+msgstr "Мышь · вращать    Удерживать Shift · детали    Колесо · масштаб    E / Esc · закрыть"
+
+msgid "parts_pick"
+msgstr "ЛКМ · нажмите на деталь"
+
+msgid "part_lid"
+msgstr "Открыть крышку"
+
+msgid "part_lid_back"
+msgstr "Закрыть крышку"
+
+msgid "part_cover"
+msgstr "Открыть переплёт"
+
+msgid "part_cover_back"
+msgstr "Закрыть переплёт"
+
+msgid "part_crown"
+msgstr "Завести часы · тянуть вправо"
+
+msgid "part_crown_back"
+msgstr "Повернуть головку обратно"
+
+msgid "part_tray"
+msgstr "Выдвинуть · тянуть вниз"
+
+msgid "part_tray_back"
+msgstr "Задвинуть · тянуть вверх"
+
+msgid "part_blade"
+msgstr "Сложить лезвие"
+
+msgid "part_blade_back"
+msgstr "Разложить лезвие"
+
+msgid "part_cap"
+msgstr "Снять · тянуть вверх"
+
+msgid "part_cap_back"
+msgstr "Вернуть на место"
+
+msgid "part_ring"
+msgstr "Вынуть кольцо"
+
+msgid "part_ring_back"
+msgstr "Вернуть кольцо"
+
+msgid "part_floor"
+msgstr "Приподнять бархатное дно"
+
+msgid "part_floor_back"
+msgstr "Опустить дно"
+
+msgid "part_fold"
+msgstr "Развернуть лист"
+
+msgid "part_fold_back"
+msgstr "Свернуть лист"
+
+msgid "part_page"
+msgstr "Перевернуть страницу"
+
+msgid "part_page_back"
+msgstr "Листать назад"
+
+msgid "part_leaf"
+msgstr "Перевернуть страницу"
+
+msgid "part_leaf_back"
+msgstr "Листать назад"
