@@ -1247,3 +1247,54 @@ msgstr "I was asked not to ring on Thursday. I folded this edge twice."
 
 msgid "detail_notes"
 msgstr "September seventeenth. Why did I circle the date?"
+
+msgid "parts_reverse"
+msgstr "Winding mechanism on reverse · release Shift and rotate"
+
+msgid "parts_lower"
+msgstr "Lower the lining first"
+
+msgid "parts_lining"
+msgstr "Lift the tab or replace the ring"
+
+msgid "parts_jewel"
+msgstr "Lift the ring or close the lid"
+
+msgid "poem_frontpage_1"
+msgstr "Along black waters"
+
+msgid "poem_frontpage_2"
+msgstr "a lantern sails."
+
+msgid "poem_backpage_1"
+msgstr "Upon the bridge"
+
+msgid "poem_backpage_2"
+msgstr "the wind is still."
+
+msgid "poem_frontleaf_1"
+msgstr "Snow in the arch"
+
+msgid "poem_frontleaf_2"
+msgstr "has yet to thaw."
+
+msgid "poem_backleaf_1"
+msgstr "Across the street"
+
+msgid "poem_backleaf_2"
+msgstr "a light goes out."
+
+msgid "sleep_1"
+msgstr "Near dawn again."
+
+msgid "sleep_2"
+msgstr "I woke at three."
+
+msgid "sleep_3"
+msgstr "Write it down at once."
+
+msgid "sleep_4"
+msgstr "The watch runs slow."
+
+msgid "poem_end"
+msgstr "End of the volume"

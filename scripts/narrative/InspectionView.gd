@@ -162,16 +162,24 @@ func pointer_mode(active:bool)->void:
 	pointer=active
 	prop.highlight("")
 	last_point=Vector2.INF
-	hint.text="parts_pick" if active else ""
+	hint.text=_idle_hint() if active else ""
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if active else Input.MOUSE_MODE_CAPTURED
 	if active: get_viewport().warp_mouse(surface.get_global_rect().get_center())
+
+func _idle_hint()->String:
+	if prop.kind in ["clock","watch"] and pivot.basis.z.z>0.: return "parts_reverse"
+	if prop.kind=="box" and prop.amounts.lid==1.:
+		if prop.amounts.floor>0.: return "parts_lower"
+		if prop.amounts.ring==1.: return "parts_lining"
+		return "parts_jewel"
+	return "parts_pick"
 
 func hover(point:Vector2)->String:
 	var key:=""
 	if Rect2(Vector2.ZERO,surface.size).has_point(point):
 		key=prop.pick(viewport.get_camera_3d(),point*Vector2(viewport.size)/surface.size)
 	prop.highlight(key)
-	hint.text="parts_pick" if key=="" else "part_"+key+("_back" if prop.amounts[key]>.5 else "")
+	hint.text=_idle_hint() if key=="" else "part_"+key+("_back" if prop.amounts[key]>.5 else "")
 	return key
 
 func handle_parts(event:InputEvent)->bool:
@@ -189,10 +197,12 @@ func handle_parts(event:InputEvent)->bool:
 				var screen_axis:=prop.global_basis*axis
 				var direction:=Vector2(screen_axis.x,-screen_axis.y).normalized()
 				if pressed=="tray": direction=-direction
+				if pressed=="crown": direction=Vector2.RIGHT
 				prop.pose(clampf(prop.drag_start+delta.dot(direction)/125.,0.,1.),pressed)
 		return true
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			if pressed!="": return true
 			pressed=hover(point)
 			start_point=point
 			if pressed!="": prop.drag_start=prop.amounts[pressed]

@@ -1247,3 +1247,54 @@ msgstr "Меня просили не звонить в четверг. Я заг
 
 msgid "detail_notes"
 msgstr "Семнадцатое сентября. Зачем я обвёл эту дату?"
+
+msgid "parts_reverse"
+msgstr "Заводной механизм на обороте · отпустите Shift и поверните"
+
+msgid "parts_lower"
+msgstr "Сначала опустите бархатное дно"
+
+msgid "parts_lining"
+msgstr "Потяните за язычок или верните кольцо"
+
+msgid "parts_jewel"
+msgstr "Можно вынуть кольцо или закрыть крышку"
+
+msgid "poem_frontpage_1"
+msgstr "Вдоль чёрных вод"
+
+msgid "poem_frontpage_2"
+msgstr "фонарь плывёт."
+
+msgid "poem_backpage_1"
+msgstr "А на мосту"
+
+msgid "poem_backpage_2"
+msgstr "ни ветерка."
+
+msgid "poem_frontleaf_1"
+msgstr "Под аркой снег"
+
+msgid "poem_frontleaf_2"
+msgstr "ещё не тает."
+
+msgid "poem_backleaf_1"
+msgstr "В окне напротив"
+
+msgid "poem_backleaf_2"
+msgstr "гаснет свет."
+
+msgid "sleep_1"
+msgstr "Вновь под утро."
+
+msgid "sleep_2"
+msgstr "Проснулся в три."
+
+msgid "sleep_3"
+msgstr "Записать сразу."
+
+msgid "sleep_4"
+msgstr "Часы отстают."
+
+msgid "poem_end"
+msgstr "Конец тетради"

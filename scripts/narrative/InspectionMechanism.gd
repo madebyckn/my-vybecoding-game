@@ -114,7 +114,7 @@ func pose(value:float,key:String)->void:
 			else: node.rotate_y(TAU*value)
 			for i in gears.size():
 				var ratio:float=[-.0625,-.75][i] if kind=="clock" else (1. if i%2==0 else -1.)*(1.+.25*i)
-				gears[i].rotation.z=TAU*value*ratio
+				gears[i].rotation.z=(TAU*value+gear_phase)*ratio
 		"tray": node.position.y-=.52*value
 		"floor": node.rotate_x(-1.85*value)
 		"ring":
@@ -122,21 +122,28 @@ func pose(value:float,key:String)->void:
 			node.position.x+=.63*smoothstep(.38,1.,value)
 			node.rotate_x(.62*value)
 		"fold": node.rotate_x(-PI*value)
-		"cover": node.rotate_y(-3.09*value)
+		"cover": node.rotate_y(-PI*value)
 		"page","leaf":
 			node.rotate_y(-PI*value)
 			if key=="leaf": node.position.z+=.016*value
+			if kind!="ledger": node.position.z+=.02*value
 			_bend(node,value)
 	_frame_open()
 
 var gears:Array[Node3D]=[]
 var fluid:Node3D
+var gear_phase:=0.
 var elapsed:=0.
 
 func _process(delta:float)->void:
+	if kind=="watch" and amounts.get("crown",0.)>0.:
+		var tick:=delta*.38*amounts.crown
+		gear_phase+=tick
+		for i in gears.size():
+			gears[i].rotate_z(tick*(1. if i%2==0 else -1.)*(1.+.25*i))
 	if not fluid: return
 	elapsed+=delta
-	var tilt:=clampf(global_basis.x.y,-.22,.22)
+	var tilt:=clampf(global_basis.x.normalized().y,-.075,.075)
 	fluid.rotation.z=lerpf(fluid.rotation.z,-tilt+.026*sin(elapsed*3.),1.-exp(-4.*delta))
 
 func _frame_open()->void:
@@ -174,7 +181,7 @@ func _assemble()->void:
 		"recipe","letter": _paper()
 		"pen":
 			var first:=get_child_count()
-			_stem(.379,.245,.069,.064,JADE)
+			_stem(.379,.245,.069,.064,JADE).mesh.cap_bottom=false
 			for y:float in [.268,.288,.493]: _stem(y,.011,.072,.072,GOLD)
 			_oval(0,.505,0,.129,.052,.129,GOLD)
 			_box(0,.405,.066,.023,.174,.016,GOLD)
@@ -185,6 +192,7 @@ func _assemble()->void:
 					n.rotate_z(-PI/2)
 		"clock":
 			var knob:Node3D=get_child(-1)
+			knob.scale.x=.74
 			for i in 2:
 				var hand:Node3D=get_child(get_child_count()-3+i)
 				var pin:=Node3D.new()
@@ -194,7 +202,12 @@ func _assemble()->void:
 				hand.position-=pin.position
 				gears.append(pin)
 				move_child(pin,0)
-			joint("crown",knob)
+			var first:=get_child_count()
+			var pin_center:=knob.position
+			for i in 8:
+				var a:=i*PI/4.
+				_disc(pin_center.x+.052*cos(a),pin_center.y+.052*sin(a),pin_center.z-.036,.009,.008,INK)
+			_attach(first-1,"crown",pin_center)
 		"razor":
 			var blade:Node3D=$Blade
 			blade.position.z+=.054
@@ -249,14 +262,21 @@ func _bottle()->void:
 	var radius:=.193 if kind=="wine" else (.43 if kind=="ink" else .31)
 	for part in get_children():
 		if part is MeshInstance3D and part.mesh is CylinderMesh and part.mesh.height>.045 and part.rotation==Vector3.ZERO:
+			part.mesh.cap_top=false
+			part.mesh.cap_bottom=false
 			var glass:=StandardMaterial3D.new()
+			glass.cull_mode=BaseMaterial3D.CULL_DISABLED
 			glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 			glass.albedo_color=Color("bb957657") if kind!="scent" else Color("da8eaf66")
 			glass.roughness=.16
 			part.material_override=glass
+	for band in get_children():
+		if band is MeshInstance3D and band.mesh is CylinderMesh and band.rotation==Vector3.ZERO and band.mesh.height<.045 and band.position.y>-.41:
+			band.mesh.cap_top=false
+			band.mesh.cap_bottom=false
 	var start:=get_child_count()
-	_stem(-.25,.38,radius*.93,radius*.93,"5b1820" if kind!="ink" else "182033")
-	_stem(-.059,.008,radius*.94,radius*.94,"ae6936" if kind!="ink" else JADE)
+	_stem(-.25,.38,radius*.79,radius*.89,"5b1820" if kind!="ink" else "182033")
+	_stem(-.059,.008,radius*.89,radius*.89,"ae6936" if kind!="ink" else JADE)
 	_group(start,"Liquid",Vector3(0,-.25,0))
 	fluid=get_child(-1)
 	fluid.position-=center
@@ -375,43 +395,66 @@ func _book()->void:
 		_print("СТИХИ" if kind=="book" else "s5_habit",0,.332,.16,.076,GOLD)
 		_rosette(0,-.044,.162,.201,9)
 		_print("•  А. В.  •",0,-.383,.162,.055,GOLD)
-		_attach(start,"cover",Vector3(-.481,0,.122))
+		_attach(start,"cover",Vector3(-.481,0,.094))
 		if kind=="notes":
 			mark=_print("s5_notes_mark",0,-.284,.164,.045,IVORY)
 			mark.reparent(joints.cover,false)
 			mark.position-=joints.cover.position
 	_box(x+page_width*.5,0,z,page_width,h,.004,"ddbc89",PAPER)
-	_writing("page_last",x+page_width*.5,.07*h,z+.003,.055*h)
+	_writing("poem_end" if kind=="book" else "page_last",x+page_width*.5,.07*h,z+.003,.055*h)
 	_writing("17 • IX • 1891",x+page_width*.5,-.1*h,z+.003,.047*h)
+	if kind=="notes":
+		var circle:=_ring(x+page_width*.5,-.1*h,z+.004,.255,.002,WINE)
+		circle.scale.z=.24
 	for key:String in ["leaf","page"]:
 		var base:=z+(.008 if key=="leaf" else .016)
 		var first:=get_child_count()
-		for i in 24:
-			var strip:=BoxMesh.new()
-			strip.size=Vector3(page_width/24.+.00003,h,.002)
-			_part(strip,Vector3(x+(i+.5)*page_width/24.,0,base),IVORY,PAPER)
-		var mid:=x+.5*page_width
-		_writing("page_"+kind+"_"+key,mid,h*.215,base+.002,h*.048)
-		_writing("page_time" if key=="page" else "page_fix",mid,.027*h,base+.002,h*.05)
-		_box(mid,.147*h,base+.002,.84*page_width,.002,.001,BRONZE)
-		_print("43" if key=="page" else "45",mid,-.419*h,base+.002,.047*h)
-		_writing("page_margin",mid,.126*h,base-.002,.05*h,true)
-		_print("44" if key=="page" else "46",mid,-.412*h,base-.002,.045*h).rotation.y=PI
+		for back:bool in [false,true]:
+			var face:=MeshInstance3D.new()
+			face.position=Vector3(x,0,base)
+			face.set_meta("side",-1. if back else 1.)
+			face.set_meta("height",h)
+			add_child(face)
 		_attach(first,key,Vector3(x,0,base))
-		for child:Node3D in joints[key].get_children(): child.set_meta("flat",child.transform)
+		for face:MeshInstance3D in joints[key].get_children():
+			var paper:=SubViewport.new()
+			paper.size=Vector2i(600,840)
+			paper.disable_3d=true
+			paper.render_target_update_mode=SubViewport.UPDATE_ONCE
+			add_child(paper)
+			var ink:=preload("res://scripts/narrative/InspectionPage.gd").new()
+			ink.kind=kind
+			ink.key=key
+			ink.back=face.get_meta("side")<0.
+			ink.size=Vector2(paper.size)
+			paper.add_child(ink)
+			var material:=StandardMaterial3D.new()
+			material.albedo_texture=paper.get_texture()
+			material.roughness=1.
+			material.albedo_color=Color(.83,.8,.73)
+			face.material_override=material
+		_bend(joints[key],0.)
 
-# Integrate tangents of a circular arc, keeping the sheet length and binding fixed.
+# The two surfaces share a circular neutral axis, with constant arc length.
 func _bend(sheet:Node3D,t:float)->void:
-	var bend:=.58*sin(TAU*t)
-	for child:Node3D in sheet.get_children():
-		var flat:Transform3D=child.get_meta("flat")
-		child.transform=flat
-		child.visible=true
-		if absf(bend)<.001: continue
-		var angle:=bend*flat.origin.x/page_width
-		var r:=page_width/bend
-		child.position.x=r*sin(angle)
-		child.position.z+=r*(1.-cos(angle))
-		child.rotate_y(-angle)
-		if child is Label3D or flat.origin.z!=0.:
-			child.visible=absf(bend)<.04
+	var bend:=.86*sin(TAU*t)
+	for face:MeshInstance3D in sheet.get_children():
+		var side:float=face.get_meta("side")
+		var h:float=face.get_meta("height")
+		var mesh:=SurfaceTool.new()
+		mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in 33:
+			var u:=i/32.
+			var a:=bend*u
+			var x:=page_width*(sin(a)/bend if absf(bend)>.001 else u)
+			var z:=page_width*((1.-cos(a))/bend if absf(bend)>.001 else 0.)
+			var normal:=side*Vector3(-sin(a),0.,cos(a))
+			for j in 2:
+				mesh.set_normal(normal)
+				mesh.set_uv(Vector2(u if side>0. else 1.-u,j))
+				mesh.add_vertex(Vector3(x,(.5-j)*h,z)+normal*.0008)
+			if i==0: continue
+			for index:int in ([0,2,1,1,2,3] if side>0. else [1,2,0,3,2,1]):
+				mesh.add_index((i-1)*2+index)
+		face.mesh=mesh.commit()
+		faces.erase(face)
