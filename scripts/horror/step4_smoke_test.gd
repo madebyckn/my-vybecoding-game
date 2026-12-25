@@ -58,6 +58,7 @@ func _ready() -> void:
 	_check(GameState.sanity == 100. and events.active.is_empty(), "Unexpected event in normal reality")
 	await _automatic_lighting(logic)
 	print("STEP 4 PASS" if failures == 0 else "STEP 4 FAIL")
+	await preload("res://scripts/core/audio_test_cleanup.gd").drain(self)
 	get_tree().quit(failures)
 
 

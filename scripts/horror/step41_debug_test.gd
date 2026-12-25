@@ -128,6 +128,7 @@ func _ready() -> void:
 	_check(not panel.visible and logic.state.player.is_physics_processing(),"Return to player")
 	print("F3 events ",manager.events.size()," • meshes ",snapshot.size()," • failures ",failures)
 	print("STEP 4.1 PASS" if failures==0 else "STEP 4.1 FAIL")
+	await preload("res://scripts/core/audio_test_cleanup.gd").drain(self)
 	get_tree().quit(failures)
 
 

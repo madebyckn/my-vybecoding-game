@@ -1,6 +1,9 @@
 class_name HouseholdControl
 extends Interactable3D
 
+const FlatAudio = preload("res://scripts/core/flat_audio.gd")
+var _water: AudioStreamPlayer3D
+
 enum Kind { LIGHT, TAP, DRAWER, CUPBOARD }
 
 @export var kind: Kind
@@ -20,6 +23,10 @@ var switch_revision: int = 0
 
 func _ready() -> void:
 	_rest = position
+	if kind == Kind.TAP:
+		_water = FlatAudio.source(self, preload("res://assets/audio/flat/water.ogg"), -12.0, 6.0)
+		if active:
+			_water.play()
 	if kind == Kind.LIGHT:
 		_lamp = get_node(lamp_path) as Light3D
 		_energy = _lamp.light_energy
@@ -54,6 +61,19 @@ func interact(interactor: Node) -> void:
 func set_active(value: bool, immediate: bool = false) -> void:
 	if _tween and _tween.is_running():
 		_tween.kill()
+	if kind == Kind.TAP and active != value:
+		if value:
+			_water.play()
+		else:
+			_water.stop()
+	if not immediate and active != value:
+		match kind:
+			Kind.LIGHT, Kind.TAP:
+				FlatAudio.play(self, preload("res://assets/audio/flat/switch.ogg"), -9.0, 1.1 if value else .88)
+			Kind.DRAWER:
+				FlatAudio.play(self, preload("res://assets/audio/flat/drawer.ogg"), -10.0, 1.03 if value else .96)
+			Kind.CUPBOARD:
+				FlatAudio.play(self, FlatAudio.SWING, -14.0, 1.23)
 	active = value
 	_update_text()
 	_tween = create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
@@ -72,5 +92,7 @@ func set_active(value: bool, immediate: bool = false) -> void:
 			_tween.tween_property(self, "position", _rest + Vector3.BACK * travel if active else _rest, 0.46)
 		Kind.CUPBOARD:
 			_tween.tween_property(self, "rotation:y", deg_to_rad(travel) if active else 0.0, 0.53)
+			if not immediate and not active:
+				_tween.chain().tween_callback(FlatAudio.play.bind(self, FlatAudio.SHUT, -12.0, 1.45))
 	if immediate:
 		_tween.custom_step(1.0)

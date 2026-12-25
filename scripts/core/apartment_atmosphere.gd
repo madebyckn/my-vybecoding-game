@@ -1,5 +1,7 @@
 extends Node3D
 ## Keep the original rendering path available to the earlier test rooms.
+const FlatAudio = preload("res://scripts/core/flat_audio.gd")
+var _wall_tick: AudioStreamPlayer3D
 var _overlay: CanvasLayer
 var _was_visible: bool
 var _clocks: Array[Node] = []
@@ -25,6 +27,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	var torch: SpotLight3D = $Player/Head/Camera3D/Flashlight
 	torch.light_energy = 1.35
+	FlatAudio.ambience(self)
+	_wall_tick = FlatAudio.source($Minute, FlatAudio.TICK, -12.0, 5.0)
 	_prepare_evening()
 	var sanity := SanityController.new()
 	sanity.name = "SanityController"
@@ -92,6 +96,9 @@ func _process(delta: float) -> void:
 	# All four dials share a 19:48 start. Pendulums keep real seconds.
 	var seconds: float = 71280.0 + _elapsed * 12.0
 	if not freeze_clocks:
+		if int(_elapsed) != int(_elapsed - delta):
+			_wall_tick.pitch_scale = 1.24 if int(_elapsed) % 2 else 1.12
+			_wall_tick.play()
 		$Minute.rotation.z = -TAU * fmod(seconds, 3600.0) / 3600.0
 		$Hour.rotation.z = -TAU * fmod(seconds, 43200.0) / 43200.0
 		for clock: Node in _clocks:
