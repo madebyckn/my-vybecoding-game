@@ -41,3 +41,11 @@ func rule(x: float,y: float,w: float,color: Color=GOLD) -> void:
 	draw_line(Vector2(x,y),Vector2(x+w,y),Color(color,.58),1.)
 	var p:=Vector2(x+w*.5,y)
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-6,0),p+Vector2(0,4),p+Vector2(6,0),p-Vector2(0,4)]),color)
+
+func foley(clip: AudioStream) -> void:
+	var sound := AudioStreamPlayer.new()
+	sound.bus = &"SFX"
+	sound.stream = clip
+	add_child(sound)
+	sound.finished.connect(sound.queue_free)
+	sound.play()

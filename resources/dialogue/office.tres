@@ -1,6 +1,32 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://resources/dialogue/office.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_small.ogg" id="s5_small"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_work.ogg" id="s5_work"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_breathe.ogg" id="s5_breathe"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_who.ogg" id="s5_who"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_window.ogg" id="s5_window"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_compare.ogg" id="s5_compare"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_pages.ogg" id="s5_pages"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_ledger_memory.ogg" id="s5_ledger_memory"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_photo_memory.ogg" id="s5_photo_memory"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_letter_memory.ogg" id="s5_letter_memory"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_notes_memory.ogg" id="s5_notes_memory"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/s5_watch_memory.ogg" id="s5_watch_memory"]
 
 [resource]
 script = ExtResource("1")
+voices = Dictionary[String, AudioStream]({
+"s5_small": ExtResource("s5_small"),
+"s5_work": ExtResource("s5_work"),
+"s5_breathe": ExtResource("s5_breathe"),
+"s5_who": ExtResource("s5_who"),
+"s5_window": ExtResource("s5_window"),
+"s5_compare": ExtResource("s5_compare"),
+"s5_pages": ExtResource("s5_pages"),
+"s5_ledger_memory": ExtResource("s5_ledger_memory"),
+"s5_photo_memory": ExtResource("s5_photo_memory"),
+"s5_letter_memory": ExtResource("s5_letter_memory"),
+"s5_notes_memory": ExtResource("s5_notes_memory"),
+"s5_watch_memory": ExtResource("s5_watch_memory")
+})

@@ -50,6 +50,7 @@ func _ready() -> void:
 
 func present(item: OfficeClue, known: bool) -> void:
 	target=item
+	foley(preload("res://assets/audio/story/take.ogg"))
 	revealed=known
 	progress=0.
 	zoom=1.
@@ -80,6 +81,7 @@ func update_focus(amount: float) -> void:
 	var mat:=shade.material as ShaderMaterial
 	mat.set_shader_parameter("tint",shift)
 	mat.set_shader_parameter("focus",amount)
+	mat.set_shader_parameter("echo_gain",0. if GameState.reduce_distortion else amount)
 	prop.mark.visible=revealed or progress>.24
 	prop.mark.modulate.a=1. if revealed else smoothstep(.24,1.,progress)
 	if revealed: caption.text=target.memory.text_key

@@ -7,12 +7,16 @@ var headings: Array[String]=[]
 var bodies: Array[String]=[]
 var paper:=Control.new()
 var bookmark: Tween
+var leaf := Control.new()
+var turn := 1.0
 
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
 	put(paper,Rect2(0,0,1280,720))
 	paper.pivot_offset=Vector2(640,360)
 	paper.draw.connect(_illustrate)
+	put(leaf,Rect2(0,0,1280,720))
+	leaf.draw.connect(_draw_leaf)
 	section(0)
 
 func section(index: int) -> void:
@@ -56,9 +60,32 @@ func _page(index: int) -> void:
 	paper_take(label_at("—   %02d   —"%(tab*2+2),Rect2(711,572,366,35),17,INK,true))
 	paper.queue_redraw()
 	if bookmark: bookmark.kill()
+	foley(preload("res://assets/audio/story/page.ogg"))
+	_turn(1.)
 	if not GameState.reduce_distortion:
 		bookmark=create_tween().set_trans(Tween.TRANS_SINE)
-		bookmark.tween_property(paper,"scale:x",1.,.21).from(.935)
+		bookmark.tween_method(_turn,0.,1.,.42)
+
+func _turn(t: float) -> void:
+	turn=t
+	leaf.queue_redraw()
+
+func _draw_leaf() -> void:
+	if turn>=1.: return
+	var lift:=sin(PI*turn)
+	var width:=509.*cos(PI*turn)
+	var opacity:=1.-smoothstep(.69,1.,turn)
+	for i in 24:
+		var u:=i/24.
+		var v:=(i+1)/24.
+		var points:=PackedVector2Array()
+		for f: float in [u,v,v,u]:
+			var bend:=lift*sin(f*PI)
+			var bottom:=points.size()>=2
+			points.append(Vector2(640.+width*f+32.*bend,(643. if bottom else 74.)+(1. if bottom else -1.)*lift*(18.*f+9.*bend)))
+		var color:=Color("edd7ac").darkened(.24*lift*(1.-u))
+		color.a=opacity
+		leaf.draw_colored_polygon(points,color)
 
 func paper_take(c: Control) -> void:
 	c.reparent(paper,false)
