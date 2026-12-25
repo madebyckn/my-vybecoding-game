@@ -30,6 +30,8 @@ var shades: Dictionary[String,MeshInstance3D] = {}
 var originals: Dictionary[String,Material] = {}
 var dimmed: Dictionary[String,StandardMaterial3D] = {}
 var colors: Dictionary[String,Color] = {}
+var nominal: Dictionary[String,float] = {}
+var borrowed: Dictionary[String,bool] = {}
 var dark: Dictionary[String,bool] = {}
 var pulse: Array[String] = []
 var cycle: float = 0.
@@ -45,6 +47,7 @@ func _init(home: Node3D) -> void:
 		for row: Array in rows:
 			var id: String=row[0]
 			sources[id]=home.get_node(id)
+			nominal[id]=sources[id].light_energy
 			if row.size()==3:
 				var shade: MeshInstance3D=home.get_node(row[2])
 				shades[id]=shade
@@ -92,7 +95,15 @@ func restore() -> void:
 	sequence=-1.
 	dark.clear()
 	pulse.clear()
+	for id: String in borrowed.keys(): _release(id)
 	for id: String in colors.keys(): _level(id,1.)
+
+
+func _release(id: String) -> void:
+	# Never overwrite an in-flight switch tween that took the light back.
+	if is_equal_approx(sources[id].light_energy,nominal[id]):
+		sources[id].light_energy=0.
+	borrowed.erase(id)
 
 
 func tick(delta: float) -> void:
@@ -104,18 +115,27 @@ func tick(delta: float) -> void:
 	if not pulse.is_empty():
 		age+=delta
 		if age>=duration: pulse.clear()
-	if not enabled and pulse.is_empty() and dark.is_empty() and colors.is_empty(): return
+	if not enabled and pulse.is_empty() and dark.is_empty() and colors.is_empty() and borrowed.is_empty(): return
 	var targets: Array[String]=[]
 	if enabled: targets=selected()
 	cycle=fmod(cycle+delta,duration+.45)
 	var wave:=_wave(cycle)
 	for id: String in sources:
+		var testing:=id in pulse or (id in targets and not dark.has(id))
+		var source:=sources[id]
+		if borrowed.has(id) and not is_equal_approx(source.light_energy,nominal[id]):
+			borrowed.erase(id)
+		if testing and source.light_energy==0.:
+			borrowed[id]=true
+			source.light_energy=nominal[id]
+		if not testing and borrowed.has(id): _release(id)
 		var value:=1.
 		if id in targets: value=wave
 		if dark.has(id): value=0.
 		if id in pulse:
-			# A manual test remains visible even after a debug blackout.
-			value=1.-_wave(age) if dark.has(id) else _wave(age)
+			value=_wave(age)
+		# A switched-off lamp glows briefly instead of dimming further.
+		if testing and (borrowed.has(id) or dark.has(id)): value=1.-value
 		_level(id,value)
 
 

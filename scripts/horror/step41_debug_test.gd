@@ -183,6 +183,10 @@ func _environment_controls(logic: SanityController) -> void:
 	for stage: int in [0,5]:
 		TranslationServer.set_locale("ru" if stage==0 else "en")
 		logic.select_stage(stage)
+		if stage==5:
+			await _pick(panel.category,0)
+			await _click("PAUSE41")
+		_check(logic.manager.automatic==(stage==5),"Scheduler state")
 		await _pick(panel.category,11)
 		await _click("RESET_HEIGHT43")
 		_check(arch.rise==0. and not arch.rose.visible,"Reset ceiling")
@@ -215,6 +219,13 @@ func _environment_controls(logic: SanityController) -> void:
 		_check(lights.enabled and lights.colors.size()==1 and lights.colors.has("Desk846/DeskGlow"),"Flicker target")
 		await _click("FLICKER43")
 		_check(not lights.enabled and lights.colors.is_empty(),"Stop flicker")
+		$Desk846/DeskLamp.set_active(false,true)
+		await _click("SINGLE43")
+		lights.tick(.4)
+		_check($Desk846/DeskGlow.light_energy>0. and not $Desk846/DeskLamp.active,"Unlit lamp preview")
+		lights.tick(lights.duration)
+		_check($Desk846/DeskGlow.light_energy==0. and lights.borrowed.is_empty(),"Unlit lamp recovery")
+		$Desk846/DeskLamp.set_active(true,true)
 		for i: int in panel.rooms.item_count:
 			await _pick(panel.rooms,i)
 			for j: int in range(1,panel.lamps.item_count):
@@ -247,6 +258,9 @@ func _environment_controls(logic: SanityController) -> void:
 		_check(arch.rise==0. and panel.direction==0. and not lights.enabled and not panel.flicker.button_pressed,"Global reset")
 		for id: String in lights.sources:
 			_check(lights.sources[id].light_color==start_colors[id],"Restored "+id)
+		if stage==5:
+			await _pick(panel.category,0)
+			await _click("PAUSE41")
 		print("F3 ceiling and lighting • stage ",stage," • ",lights.sources.size()," lamps • failures ",failures)
 	TranslationServer.set_locale("ru")
 	logic.gradual=old_gradual
