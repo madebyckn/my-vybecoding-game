@@ -529,7 +529,7 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if visible: close_panel()
-	elif not GameState.is_player_input_locked and not get_tree().paused: _request_access()
+	elif not GameState.is_in_cutscene and not GameState.is_player_input_locked and not get_tree().paused: _request_access()
 
 
 func close_panel() -> void:

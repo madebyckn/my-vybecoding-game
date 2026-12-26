@@ -1763,3 +1763,15 @@ msgstr "Язык интерфейса"
 
 msgid "opt_speed"
 msgstr "Скорость появления текста"
+
+msgid "e61_vision"
+msgstr "Переход в концертный зал"
+
+msgid "e63_close"
+msgstr "Наставник     ·     Закройте глаза, Андрей. Слушайте."
+
+msgid "e63_return"
+msgstr "R  ·  Вернуться в кабинет"
+
+msgid "e63_retry"
+msgstr "Вернуться в концертный зал"

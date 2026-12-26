@@ -1763,3 +1763,15 @@ msgstr "Interface language"
 
 msgid "opt_speed"
 msgstr "Text speed"
+
+msgid "e61_vision"
+msgstr "Enter the concert hall"
+
+msgid "e63_close"
+msgstr "Mentor     ·     Close your eyes, Andrey. Listen."
+
+msgid "e63_return"
+msgstr "R  ·  Return to the study"
+
+msgid "e63_retry"
+msgstr "Return to the concert hall"

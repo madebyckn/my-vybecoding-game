@@ -9,6 +9,8 @@ const OUTSIDE:=Vector3(-4.43,0,6.65)
 const PATH:=[Vector3(-4.43,0,4.15),Vector3(-4.51,0,1.85),Vector3(-4.49,0,.65),
 	Vector3(-3.46,0,-.52),Vector3(-3.46,0,-2.84),Vector3(-3.46,0,-4.11)]
 const TRUST:={"e61_welcome":1,"e61_health":2,"e61_address":-1}
+const Threshold=preload("res://scripts/session/Threshold.gd")
+var session:Threshold
 var phase:=Phase.WAITING_FOR_VISITOR
 var trust:=0
 var choice:=""
@@ -58,7 +60,7 @@ func _ready()->void:
 	if panel:
 		panel.section=panel.category.item_count
 		panel.category.add_item("e61_section")
-		for key:String in ["start","knock","spawn","intro","walk","seat","reset"]:
+		for key:String in ["start","knock","spawn","intro","walk","seat","vision","reset"]:
 			panel.controls=panel._line()
 			panel._button("e61_"+key,debug_action.bind(key))
 		panel.controls=null
@@ -171,7 +173,7 @@ func _knocking()->void:
 	countdown=0.
 
 func _physics_process(delta:float)->void:
-	if panel and panel.visible: return
+	if session or (panel and panel.visible): return
 	if phase==Phase.WAITING_FOR_VISITOR:
 		if story.modal or GameState.is_in_cutscene or GameState.is_in_dialogue or (not preview and not GameState.get_flag("memory/ledger_trace")): return
 		countdown-=delta
@@ -315,7 +317,11 @@ func _walk(delta:float)->void:
 const REPLIES:={"e62_listen":1,"e62_room":0,"e62_doubt":-1,"e62_gift":1,"e62_pincheck":0}
 
 func _consult(_who:Node)->void:
-	if phase!=Phase.READY_FOR_CONSULTATION or consulted or not story._begin(preview): return
+	if phase!=Phase.READY_FOR_CONSULTATION or session or story.modal: return
+	if consulted:
+		_begin_session(false)
+		return
+	if not story._begin(preview): return
 	pending.clear()
 	_quiet(true)
 	story._talk("elena_open" if trust>=2 else ("elena_wary" if trust<0 else "strings"))
@@ -332,14 +338,37 @@ func _finish_consultation(completed:bool)->void:
 	for id in answers: trust+=REPLIES[id]
 	consulted=true
 	conversation.can_interact=false
-	story._notify("e62_done")
+	_begin_session(false)
 	_checkpoint()
+
+func _begin_session(resume:bool)->void:
+	if session: return
+	conversation.can_interact=false
+	session=Threshold.new()
+	home.add_child(session)
+	session.begin(self,resume)
+
+func _end_session()->void:
+	if not session: return
+	session.finish()
+	session=null
+	conversation.prompt_text="e63_retry"
+	conversation.can_interact=true
+
+func _input(event:InputEvent)->void:
+	if not session or not session.ready_to_walk or story.modal or (panel and panel.visible): return
+	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_R or event.keycode==KEY_R):
+		get_viewport().set_input_as_handled()
+		if preview: debug_action("reset")
+		else:
+			_end_session()
+			_checkpoint()
 
 func snapshot()->Dictionary:
 	if preview: return previous.duplicate(true)
 	var data:={"phase":int(phase),"timer":countdown,"beats":beats,"choice":choice,
 		"study":study._open,"open":door._open,"closing":closing,"auto":auto_intro,
-		"consulted":consulted,"answers":answers.duplicate(),"waypoint":waypoint,"pause":pause}
+		"hall":session!=null,"consulted":consulted,"answers":answers.duplicate(),"waypoint":waypoint,"pause":pause}
 	if actor:
 		data["x"]=actor.position.x
 		data["z"]=actor.position.z
@@ -347,6 +376,7 @@ func snapshot()->Dictionary:
 	return data
 
 func _clear()->void:
+	_end_session()
 	_quiet(false)
 	if actor:
 		for sound in actor.find_children("*","AudioStreamPlayer3D",false,false): sound.stop()
@@ -410,7 +440,10 @@ func restore(raw:Variant)->void:
 				if REPLIES.has(id) and answers.size()<2:
 					answers.append(id)
 					trust+=REPLIES[id]
-		conversation.can_interact=not consulted
+		conversation.can_interact=true
+		if consulted:
+			conversation.prompt_text="e63_retry"
+			if data.get("hall",false)==true: _begin_session(true)
 	if phase>=Phase.SEATED: rig.animate(0.,0.,1.-smoothstep(0.,1.34,pause),0.)
 
 func debug_action(key:String)->void:
@@ -433,7 +466,7 @@ func debug_action(key:String)->void:
 	phase=Phase.DOOR_OPENED
 	if key=="intro": _conversation()
 	if key=="walk": _enter()
-	if key=="seat":
+	if key in ["seat","vision"]:
 		door.is_locked=true
 		door.restore_pose(false)
 		actor.position=seat
@@ -441,3 +474,6 @@ func debug_action(key:String)->void:
 		phase=Phase.READY_FOR_CONSULTATION
 		conversation.can_interact=true
 		rig.animate(0.,0.,1.,0.)
+		if key=="vision":
+			consulted=true
+			_begin_session(false)

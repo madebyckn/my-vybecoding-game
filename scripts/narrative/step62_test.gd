@@ -52,6 +52,7 @@ func _ready()->void:
 				check(story.speech.voice.stream==story.speech.source.voices[id],"Reply audio")
 				check(story.history.count("s5_andrey\t"+id)>=1 and not story.history.has("◇\t"+id),"Reply transcript")
 		check(count==2 and visit.consulted and not story.modal,"Completion")
+		check(visit.session!=null and GameState.is_in_cutscene,"Automatic session start")
 		var expected:int=baseline+[2,0,0][route]
 		check(visit.trust==expected,"Trust")
 		var slot:="user://test62.json"
