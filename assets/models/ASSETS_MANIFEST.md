@@ -47,3 +47,9 @@ Run scenes/apartment/apartment.tscn directly. The four clocks start at 19:48 on 
 The apartment uses a linear mask atlas at `assets/textures/atelier/patina.png`. Red holds seamless multi-scale grain, green holds branching fractures, and blue holds an absorption mask with satellite droplets. Regenerate from the repository root with `python -B tools/asset_generation/patina.py` in the same NumPy and Pillow environment used by the apartment tools. Only the packed PNG and its import settings are needed at runtime.
 
 After changes to generated furniture or node names, run `scenes/debug/step4_test.tscn` in Godot 4.8. Review the bindings in `ApartmentStateController.gd` and `RealityEventManager.gd` if the generator changes the order of numbered props.
+
+## Elena (6.1.1)
+
+`elena.glb` was built in Blender 5.2 LTS with Python. The reshaped head and hands use [MakeHuman base.obj](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj) with the [young female morph](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/targets/macrodetails/caucasian-female-young.target). Both source headers explicitly release these data files under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) in September 2020. No MakeHuman application code is bundled.
+
+The hair, costume, jewelry, skin coloring, fabric maps, rig, deformation keys and motion were created for this project. Keep embedded textures and named skins on import. The runtime depends on the exported mesh, bone and morph names.

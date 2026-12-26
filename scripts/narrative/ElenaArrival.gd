@@ -22,7 +22,7 @@ var preview:=false
 var previous:Dictionary={}
 var auto_intro:=false
 var actor:CharacterBody3D
-var rig:Skeleton3D
+var rig:Node3D
 var landing:Node3D
 var prompt:Interactable3D
 var knock:AudioStreamPlayer3D
@@ -209,6 +209,7 @@ func _physics_process(delta:float)->void:
 		seated=1.-smoothstep(0.,1.34,pause)
 		actor.position=stand.lerp(seat,smoothstep(0.,.85,seated))
 	rig.speaking=phase==Phase.INTRODUCTION and story.speech!=null and story.speech.line!=null and story.speech.line.character=="e61_name" and story.speech.subtitle.visible_characters<story.speech.subtitle.text.length()
+	rig.response=choice
 	rig.animate(delta,distance if phase<Phase.SEATED else 0.,seated,angle)
 
 func _knock(delta:float)->void:
