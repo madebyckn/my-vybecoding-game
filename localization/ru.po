@@ -1694,3 +1694,72 @@ msgstr "Попробуем вместе? Если захотите остано�
 
 msgid "e62_yes"
 msgstr "Хорошо. Только, пожалуйста… на этот раз дождитесь третьей."
+
+msgid "opt_sound"
+msgstr "Звук"
+
+msgid "opt_video"
+msgstr "Графика"
+
+msgid "opt_art"
+msgstr "Стилизация"
+
+msgid "opt_controls"
+msgstr "Управление"
+
+msgid "opt_access"
+msgstr "Язык и восприятие"
+
+msgid "opt_Master"
+msgstr "Общая громкость"
+
+msgid "opt_Music"
+msgstr "Музыка"
+
+msgid "opt_Ambience"
+msgstr "Звуки квартиры"
+
+msgid "opt_SFX"
+msgstr "Звуковые эффекты"
+
+msgid "opt_Voices"
+msgstr "Речь"
+
+msgid "opt_Mentor"
+msgstr "Голос Наставника"
+
+msgid "opt_Mental"
+msgstr "Искажения"
+
+msgid "opt_window"
+msgstr "Режим экрана"
+
+msgid "opt_windowed"
+msgstr "В окне"
+
+msgid "opt_full"
+msgstr "На весь экран"
+
+msgid "opt_vsync"
+msgstr "Вертикальная синхронизация"
+
+msgid "opt_fps"
+msgstr "Частота кадров"
+
+msgid "opt_free"
+msgstr "Без ограничения"
+
+msgid "opt_scale"
+msgstr "Масштаб 3D"
+
+msgid "opt_mouse"
+msgstr "Чувствительность мыши"
+
+msgid "opt_bob"
+msgstr "Покачивание при ходьбе"
+
+msgid "opt_language"
+msgstr "Язык интерфейса"
+
+msgid "opt_speed"
+msgstr "Скорость появления текста"

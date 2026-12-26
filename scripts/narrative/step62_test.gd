@@ -12,7 +12,7 @@ func _ready()->void:
 		ui._pause(true)
 		ui._menu(true)
 		ui._art()
-		found=ui.art_open and ui.page.find_child("SAVE",true,false)!=null
+		found=ui.art_open and ui.settings.find_child("SAVE",true,false)!=null
 		ui._menu(true)
 		ui._pause(false)
 	check(found,"Art settings without F3")

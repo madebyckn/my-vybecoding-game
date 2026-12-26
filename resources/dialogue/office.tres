@@ -14,9 +14,66 @@
 [ext_resource type="AudioStream" path="res://assets/audio/story/s5_notes_memory.ogg" id="s5_notes_memory"]
 [ext_resource type="AudioStream" path="res://assets/audio/story/s5_watch_memory.ogg" id="s5_watch_memory"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_doctor.ogg" id="e61_doctor"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_early.ogg" id="e61_early"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_thanks.ogg" id="e61_thanks"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_stairs.ogg" id="e61_stairs"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_referral.ogg" id="e61_referral"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_warm.ogg" id="e62_warm"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_wary.ogg" id="e62_wary"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_secret.ogg" id="e62_secret"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_night.ogg" id="e62_night"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_keys.ogg" id="e62_keys"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_tune.ogg" id="e62_tune"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_alone.ogg" id="e62_alone"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_gone.ogg" id="e62_gone"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_sold.ogg" id="e62_sold"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_brooch.ogg" id="e62_brooch"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_sister.ogg" id="e62_sister"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_rest.ogg" id="e62_rest"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_keep.ogg" id="e62_keep"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_yes.ogg" id="e62_yes"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_confirm.ogg" id="e61_confirm"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_time.ogg" id="e62_time"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_safe.ogg" id="e62_safe"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_noise.ogg" id="e62_noise"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_lock.ogg" id="e62_lock"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_offer.ogg" id="e62_offer"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_first.ogg" id="e62_first"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_second.ogg" id="e62_second"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_third.ogg" id="e62_third"]
+
 [resource]
 script = ExtResource("1")
 voices = Dictionary[String, AudioStream]({
+"e61_doctor": ExtResource("e61_doctor"),
+"e61_early": ExtResource("e61_early"),
+"e61_thanks": ExtResource("e61_thanks"),
+"e61_stairs": ExtResource("e61_stairs"),
+"e61_referral": ExtResource("e61_referral"),
+"e62_warm": ExtResource("e62_warm"),
+"e62_wary": ExtResource("e62_wary"),
+"e62_secret": ExtResource("e62_secret"),
+"e62_night": ExtResource("e62_night"),
+"e62_keys": ExtResource("e62_keys"),
+"e62_tune": ExtResource("e62_tune"),
+"e62_alone": ExtResource("e62_alone"),
+"e62_gone": ExtResource("e62_gone"),
+"e62_sold": ExtResource("e62_sold"),
+"e62_brooch": ExtResource("e62_brooch"),
+"e62_sister": ExtResource("e62_sister"),
+"e62_rest": ExtResource("e62_rest"),
+"e62_keep": ExtResource("e62_keep"),
+"e62_yes": ExtResource("e62_yes"),
+"e61_confirm": ExtResource("e61_confirm"),
+"e62_time": ExtResource("e62_time"),
+"e62_safe": ExtResource("e62_safe"),
+"e62_noise": ExtResource("e62_noise"),
+"e62_lock": ExtResource("e62_lock"),
+"e62_offer": ExtResource("e62_offer"),
+"e62_first": ExtResource("e62_first"),
+"e62_second": ExtResource("e62_second"),
+"e62_third": ExtResource("e62_third"),
 "s5_small": ExtResource("s5_small"),
 "s5_work": ExtResource("s5_work"),
 "s5_breathe": ExtResource("s5_breathe"),

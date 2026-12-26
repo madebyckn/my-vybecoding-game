@@ -1694,3 +1694,72 @@ msgstr "Shall we try together? Tell me if you want to stop."
 
 msgid "e62_yes"
 msgstr "All right. Only please… wait for the third one this time."
+
+msgid "opt_sound"
+msgstr "Sound"
+
+msgid "opt_video"
+msgstr "Graphics"
+
+msgid "opt_art"
+msgstr "Art direction"
+
+msgid "opt_controls"
+msgstr "Controls"
+
+msgid "opt_access"
+msgstr "Language and accessibility"
+
+msgid "opt_Master"
+msgstr "Master volume"
+
+msgid "opt_Music"
+msgstr "Music"
+
+msgid "opt_Ambience"
+msgstr "Ambience"
+
+msgid "opt_SFX"
+msgstr "Sound effects"
+
+msgid "opt_Voices"
+msgstr "Dialogue"
+
+msgid "opt_Mentor"
+msgstr "Mentor voice"
+
+msgid "opt_Mental"
+msgstr "Distortions"
+
+msgid "opt_window"
+msgstr "Display mode"
+
+msgid "opt_windowed"
+msgstr "Windowed"
+
+msgid "opt_full"
+msgstr "Fullscreen"
+
+msgid "opt_vsync"
+msgstr "Vertical sync"
+
+msgid "opt_fps"
+msgstr "Frame limit"
+
+msgid "opt_free"
+msgstr "Unlimited"
+
+msgid "opt_scale"
+msgstr "3D resolution"
+
+msgid "opt_mouse"
+msgstr "Mouse sensitivity"
+
+msgid "opt_bob"
+msgstr "Head bob"
+
+msgid "opt_language"
+msgstr "Interface language"
+
+msgid "opt_speed"
+msgstr "Text speed"
