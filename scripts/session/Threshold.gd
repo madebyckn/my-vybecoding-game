@@ -10,8 +10,13 @@ var camera:Camera3D
 var arch:DreamArchitecture
 var hall:Hall
 var cover:=CanvasLayer.new()
-var lids:Array[ColorRect]=[]
-var petals:Array[MeshInstance3D]=[]
+var petals: Node3D
+var veil:=TextureRect.new()
+var blend:=ShaderMaterial.new()
+var outside:Dictionary={}
+var paper:Dictionary={}
+var filter:=AudioEffectLowPassFilter.new()
+var amb_bus:=-1
 var keys:Array[Node3D]=[]
 var lifted:Dictionary={}
 var violet:OmniLight3D
@@ -60,7 +65,7 @@ func begin(arrival:Node,resume:bool)->void:
 	GameState.is_in_cutscene=true
 	player.velocity=Vector3.ZERO
 	player._update_interaction(0.,false)
-	home.set("freeze_clocks",true)
+	home.set("freeze_clocks",old_freeze)
 	house_running=home.get_node("HouseAudio").is_processing()
 	home.get_node("HouseAudio").set_process(false)
 	visit._quiet(true)
@@ -70,15 +75,15 @@ func begin(arrival:Node,resume:bool)->void:
 	hall.hide()
 	cover.layer=8
 	add_child(cover)
-	for i in 2:
-		var lid:=ColorRect.new()
-		lid.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		lid.color=Color("0e081a")
-		lid.anchor_right=1.
-		lid.anchor_top=i
-		lid.anchor_bottom=i
-		cover.add_child(lid)
-		lids.append(lid)
+	veil.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	veil.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	veil.material=blend
+	blend.shader=preload("res://shaders/threshold_veil.gdshader")
+	cover.add_child(veil)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.hide()
+	if visit.preview: add_to_group("dream_preview")
+	configure()
 	if resume:
 		_cross()
 		_release()
@@ -104,80 +109,128 @@ func _prepare()->void:
 	for id in ["Armchair848","Desk846","RotaryPhone847","Armchair849"]:
 		var item:Node3D=home.get_node(id)
 		lifted[item]=item.transform
-	var petal:=SphereMesh.new()
-	petal.radial_segments=8
-	petal.rings=4
-	petal.material=StandardMaterial3D.new()
-	petal.material.albedo_color=Color("bd78ff")
-	petal.material.emission_enabled=true
-	petal.material.emission=Color("643696")
-	for i in 116:
-		var n:=MeshInstance3D.new()
-		n.mesh=petal
-		n.hide()
-		add_child(n)
-		petals.append(n)
+	violet.shadow_enabled=true
+	violet.light_color=Color("8758e3")
+	petals=preload("res://scripts/session/PetalVeil.gd").new()
+	add_child(petals)
+	petals.prepare(visit.actor)
+	amb_bus=AudioServer.get_bus_index("Ambience")
+	if amb_bus>=0:
+		AudioServer.add_bus_effect(amb_bus,filter)
+	var ivory:=Hall.Piano.key_mesh(false)
+	var ebony:=Hall.Piano.key_mesh(true)
 	for i in 15:
 		var key:=MeshInstance3D.new()
-		var ivory:=BoxMesh.new()
-		ivory.size=Vector3(.29,.17,1.85)
-		ivory.material=StandardMaterial3D.new()
-		ivory.material.albedo_color=Color("f2dfc9")
 		key.mesh=ivory
 		add_child(key)
 		key.transform=Transform3D(visit.chair.basis,seat)
-		key.translate_object_local(Vector3((i-7)*.31,-.46,.76))
+		key.translate_object_local(Vector3((i-7)*.31,-.46,1.04+.17*sin(i*.4)))
+		key.rotate_object_local(Vector3.UP,PI*.5)
+		key.scale=Vector3(.18,.73,.46)
 		keys.append(key)
 		if i%7 not in [2,6]:
 			var black:=MeshInstance3D.new()
-			black.mesh=BoxMesh.new()
-			black.scale=Vector3(.14,.11,.81)
-			black.mesh.material=StandardMaterial3D.new()
-			black.mesh.material.albedo_color=Color("170e23")
+			black.mesh=ebony
 			key.add_child(black)
-			black.position=Vector3(.15,.13,-.5)
+			black.position=Vector3(2.06,.16,.33)
+	for child:Node in home.get_node("Exterior").find_children("*","GeometryInstance3D",true,false):
+		if child.visible: outside[child]=child.transparency
+	for wall:Node in home.get_children():
+		if wall is MeshInstance3D and wall.name.begins_with("Partition") and wall.position.z<0. and wall.position.x<0.:
+			var material:=wall.get_active_material(0) as BaseMaterial3D
+			if material and material.albedo_texture:
+				paper[wall]=wall.get_surface_override_material(0)
+				wall.set_surface_override_material(0,material.duplicate())
+
+func configure()->void:
+	hall.light_gain=visit.dream_controls.light
+	hall.density=visit.dream_controls.density
+	hall.fog_gain=visit.dream_controls.fog
+	hall.stopped=visit.dream_controls.paused
+	hall.apply_settings()
 
 func _process(delta:float)->void:
-	if restored or ready_to_walk: return
-	elapsed+=delta
+	if restored or ready_to_walk or visit.dream_controls.paused: return
+	var dt:float=delta*visit.dream_controls.speed
+	elapsed+=dt
 	var t:=elapsed
-	var blink:=smoothstep(5.55,6.55,t)*(1.-smoothstep(7.,8.55,t))
-	lids[0].anchor_bottom=.501*blink
-	lids[1].anchor_top=1.-.501*blink
 	if not crossed:
-		var fade:=smoothstep(.1,5.6,t)
+		quiet=GameState.reduce_distortion or GameState.dream.stillness
+		var still:=smoothstep(0.,3.6,t)
+		var fade:=smoothstep(.3,10.,t)
+		home.clock_speed=1.-still
+		home.freeze_clocks=old_freeze or still>=1.
+		if still<1.: visit.rig.animate(dt*(1.-still),0.,1.,0.)
+		filter.cutoff_hz=lerpf(18000.,580.,smoothstep(0.,4.,t))
 		home.get_node("Evening").volume_db=old_volume-60.*fade
 		home.get_node("HouseAudio").music.volume_db=music_volume-60.*fade
-		violet.light_energy=fade*4.
-		if t>2.: home.get_node("Exterior").hide()
+		var loss:=smoothstep(3.,9.,t)
+		violet.position=visit.seat+Vector3(1.7*loss,2.5-loss*.94,.2)
+		var gain:=1.3 if RenderingServer.get_current_rendering_method()=="gl_compatibility" else 3.1
+		violet.light_energy=gain*(.63 if GameState.dream.less_flash else 1.)*loss*(1.-.42*smoothstep(9.,11.7,t))
+		var dark:=smoothstep(3.2,8.,t)
+		for mesh:GeometryInstance3D in outside:
+			mesh.transparency=lerpf(outside[mesh],1.,dark)
+		if dark==1.: home.get_node("Exterior").hide()
 		if not quiet:
-			arch.ceiling_override=lerpf(initial_height,DreamArchitecture.MAX_RISE,smoothstep(1.,5.6,t))
+			arch.ceiling_override=lerpf(initial_height,DreamArchitecture.MAX_RISE,smoothstep(2.3,10.,t))
 			arch.pose_ceiling()
+			for wall:MeshInstance3D in paper:
+				wall.get_surface_override_material(0).uv1_offset=Vector3(.035*loss*sin(t*.73),loss*.11,0.)
+			var index:=0
 			for item:Node3D in lifted:
-				var height:=smoothstep(4.67 if item==visit.chair else 2.,6.5,t)
-				item.position=lifted[item].origin+Vector3.UP*height*(1.25 if item==visit.chair else 1.9)
-			for i in keys.size():
-				keys[i].position.y=-.46+.57*smoothstep(2.+i*.12,3.4+i*.12,t)
-			if t>3.65:
-				for i in petals.size():
-					var f:=maxf(0.,t-3.65-float(i%17)*.045)
-					var h:=float(i)/petals.size()
-					var radius:=(.09 if h>.82 else .25)+f*f*.18
-					var a:=i*2.4+f*2.
-					var n:=petals[i]
-					n.visible=f>0.
-					n.position=visit.seat+Vector3(cos(a)*radius,.23+h*1.16+f*f*.29,sin(a)*radius)
-					n.rotation=Vector3(a,f*3.,i+f)
-					n.scale=Vector3(.086,.019,.14)*smoothstep(0.,.38,f)
-				if t>4.65: visit.actor.hide()
-		if t>=6.65: _cross()
-	if t>=8.6: _release()
+				var start:=11.7 if item==visit.chair else (3.2 if index==2 else 5.1+.48*index)
+				var rise:=smoothstep(start,13.7,t)
+				var original:Transform3D=lifted[item]
+				item.position=original.origin+Vector3(0,rise*(.61 if item==visit.chair else 2.17),0)
+				if item!=visit.chair:
+					item.position-=visit.actor.basis.x*rise*.79
+				item.basis=Basis.from_euler(Vector3(.14,.27*sin(index+1.),.13*cos(index))*rise)*original.basis
+				index+=1
+		for i in keys.size():
+			var start:=4.4+.37*i
+			var height:=smoothstep(start,start+1.44,t)
+			keys[i].visible=not quiet and height>0.
+			keys[i].position.y=-.46+(.67+.058*sin(i*.46))*height
+			if height>.6 and not keys[i].has_meta("heard"):
+				keys[i].set_meta("heard",true)
+				_resonate(i,0)
+			if height>.89 and keys[i].get_child_count() and not keys[i].has_meta("sharp"):
+				keys[i].set_meta("sharp",true)
+				_resonate(i,1)
+		var amount:float=GameState.dream.motes*.01*hall.density
+		if quiet or GameState.dream.less_dust: amount*=.2
+		petals.pose((t-7.1)/4.5,amount,quiet)
+		if t>=13.35:
+			if DisplayServer.get_name()!="headless":
+				veil.texture=ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+				blend.set_shader_parameter("still",quiet)
+				veil.show()
+			_cross()
+	if crossed:
+		blend.set_shader_parameter("travel",smoothstep(13.35,16.85,t))
+	if t>=16.9: _release()
+
+func _resonate(i:int,sharp:int)->void:
+	var note:int=48+floori(i/7.)*12+Hall.Piano.NATURALS[i%7]+sharp
+	var sample:=3*roundi(note/3.)
+	hall.piano.voice(Hall.Piano.BANK[sample][0],hall.to_local(keys[i].global_position),-24.-sharp*5.,pow(2.,(note-sample)/12.))
+
+func _unfilter()->void:
+	if amb_bus<0: return
+	for i in AudioServer.get_bus_effect_count(amb_bus):
+		if AudioServer.get_bus_effect(amb_bus,i)==filter:
+			AudioServer.remove_bus_effect(amb_bus,i)
+			break
+	amb_bus=-1
 
 func _cross()->void:
 	crossed=true
 	if violet: violet.hide()
 	for key in keys: key.hide()
-	for petal in petals: petal.hide()
+	if petals: petals.hide()
+	home.freeze_clocks=true
+	_unfilter()
 	visit.actor.hide()
 	home.get_node("Exterior").hide()
 	home.get_node("Evening").volume_db=-80.
@@ -189,10 +242,12 @@ func _cross()->void:
 	player.get_node("Head").rotation.x=.0
 	player.velocity=Vector3.ZERO
 	player.reset_physics_interpolation()
-	play(DRONE,-16.,"Ambience")
+	play(DRONE,-16.,"DreamAir")
 
 func _release()->void:
 	ready_to_walk=true
+	hall.piano.player=player
+	veil.texture=null
 	GameState.is_in_cutscene=false
 	cover.hide()
 	visit.story._notify("e63_return")
@@ -202,7 +257,12 @@ func finish()->void:
 	restored=true
 	GameState.is_in_cutscene=false
 	visit._quiet(false)
+	_unfilter()
+	if petals: petals.restore()
 	visit.actor.show()
+	home.clock_speed=1.
+	for mesh:GeometryInstance3D in outside: mesh.transparency=outside[mesh]
+	for wall:MeshInstance3D in paper: wall.set_surface_override_material(0,paper[wall])
 	for item:Node3D in lifted: item.transform=lifted[item]
 	arch.ceiling_override=override_height
 	arch.pose_ceiling()
@@ -224,4 +284,5 @@ func finish()->void:
 	queue_free()
 
 func _exit_tree()->void:
+	_unfilter()
 	if not restored and not ready_to_walk: GameState.is_in_cutscene=false

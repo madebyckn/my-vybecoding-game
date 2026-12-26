@@ -1,4 +1,6 @@
 extends Node
+var dream := {"motes":80., "detail":100., "volumes":true, "atmosphere":true,
+	"stillness":false, "less_dust":false, "less_flash":false}
 ## Run state survives scene changes. Only endless progression survives a restart.
 
 enum GameMode { STORY, ENDLESS }

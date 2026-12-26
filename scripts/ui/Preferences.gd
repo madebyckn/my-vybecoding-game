@@ -3,7 +3,7 @@ extends MarginContainer
 signal back
 signal changed_language
 const FILE:="user://preferences.cfg"
-const BUSES:=["Master","Music","Ambience","SFX","Voices","Mentor","Mental"]
+const BUSES:=["Master","Music","Ambience","SFX","Voices","Mentor","Mental","DreamPiano","DreamAir"]
 const TABS:=["sound","video","art","controls","access"]
 const CAPS:=[0,30,60,90,120,144,165,240]
 const GOLD:=Color("e7c483")
@@ -48,6 +48,9 @@ static func apply(h:Node,key:String,v:Variant)->void:
 		"auto_flicker": GameState.auto_flicker=v
 		"language": TranslationServer.set_locale(v)
 		_:
+			if GameState.dream.has(key):
+				GameState.dream[key]=v
+				h.get_tree().call_group("living_hall","apply_settings")
 			if key in BUSES:
 				var index:=AudioServer.get_bus_index(key)
 				if index>=0:
@@ -192,6 +195,8 @@ func select_tab(index:int)->void:
 			names[0]="opt_free"
 			pick("fps",names,CAPS,Engine.max_fps)
 			slider("scale",get_viewport().scaling_3d_scale*100.,50,100)
+			for key in ["motes","detail"]: slider(key,GameState.dream[key],0,100)
+			for key in ["volumes","atmosphere"]: toggle(key,GameState.dream[key])
 		2:
 			var editor:=preload("res://scripts/horror/ArtEditor.gd").new()
 			content.add_child(editor)
@@ -213,6 +218,7 @@ func select_tab(index:int)->void:
 			if story: slider("speed",story.speed,10,85,"")
 			toggle("reduce_distortion",GameState.reduce_distortion,"REALITY_REDUCE")
 			toggle("auto_flicker",GameState.auto_flicker,"AUTO_LIGHT43")
+			for key in ["stillness","less_dust","less_flash"]: toggle(key,GameState.dream[key])
 
 func _reveal()->void:
 	modulate.a=1.

@@ -1775,3 +1775,75 @@ msgstr "R  ·  Return to the study"
 
 msgid "e63_retry"
 msgstr "Return to the concert hall"
+
+msgid "dream_section"
+msgstr "Elena’s mind"
+
+msgid "dream_begin"
+msgstr "Start transition"
+
+msgid "dream_repeat"
+msgstr "Replay transition"
+
+msgid "dream_skip"
+msgstr "Go straight to the hall"
+
+msgid "dream_dissolve"
+msgstr "Preview Elena dissolving"
+
+msgid "dream_petals"
+msgstr "Preview petals"
+
+msgid "dream_keys"
+msgstr "Test keys"
+
+msgid "dream_scale"
+msgstr "Play all notes"
+
+msgid "dream_stop"
+msgstr "Pause / resume animations"
+
+msgid "dream_speed"
+msgstr "Transition speed"
+
+msgid "dream_fog"
+msgstr "Fog intensity"
+
+msgid "dream_light"
+msgstr "Light intensity"
+
+msgid "dream_density"
+msgstr "Particle density"
+
+msgid "dream_return"
+msgstr "Return to apartment"
+
+msgid "dream_reset"
+msgstr "Reset scene"
+
+msgid "opt_motes"
+msgstr "Particle quality"
+
+msgid "opt_detail"
+msgstr "Dream detail"
+
+msgid "opt_volumes"
+msgstr "Volumetric lighting"
+
+msgid "opt_atmosphere"
+msgstr "Atmospheric effects"
+
+msgid "opt_DreamPiano"
+msgstr "Dream piano"
+
+msgid "opt_DreamAir"
+msgstr "Dream ambience"
+
+msgid "opt_stillness"
+msgstr "Reduce transition motion"
+
+msgid "opt_less_dust"
+msgstr "Reduce particle intensity"
+
+msgid "opt_less_flash"
+msgstr "Reduce flashes"

@@ -1775,3 +1775,75 @@ msgstr "R  ·  Вернуться в кабинет"
 
 msgid "e63_retry"
 msgstr "Вернуться в концертный зал"
+
+msgid "dream_section"
+msgstr "Сознание Елены"
+
+msgid "dream_begin"
+msgstr "Запустить переход"
+
+msgid "dream_repeat"
+msgstr "Повторить переход"
+
+msgid "dream_skip"
+msgstr "Перейти сразу в зал"
+
+msgid "dream_dissolve"
+msgstr "Проверить исчезновение Елены"
+
+msgid "dream_petals"
+msgstr "Проверить лепестки"
+
+msgid "dream_keys"
+msgstr "Проверить клавиши"
+
+msgid "dream_scale"
+msgstr "Проиграть все ноты"
+
+msgid "dream_stop"
+msgstr "Остановить анимации / продолжить"
+
+msgid "dream_speed"
+msgstr "Скорость перехода"
+
+msgid "dream_fog"
+msgstr "Интенсивность тумана"
+
+msgid "dream_light"
+msgstr "Интенсивность освещения"
+
+msgid "dream_density"
+msgstr "Плотность частиц"
+
+msgid "dream_return"
+msgstr "Вернуться в квартиру"
+
+msgid "dream_reset"
+msgstr "Сбросить сцену"
+
+msgid "opt_motes"
+msgstr "Качество частиц"
+
+msgid "opt_detail"
+msgstr "Детализация зала"
+
+msgid "opt_volumes"
+msgstr "Объёмное освещение"
+
+msgid "opt_atmosphere"
+msgstr "Атмосферные эффекты"
+
+msgid "opt_DreamPiano"
+msgstr "Фортепиано"
+
+msgid "opt_DreamAir"
+msgstr "Атмосфера сна"
+
+msgid "opt_stillness"
+msgstr "Уменьшить движение при переходе"
+
+msgid "opt_less_dust"
+msgstr "Снизить интенсивность частиц"
+
+msgid "opt_less_flash"
+msgstr "Смягчить вспышки"

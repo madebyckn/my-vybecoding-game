@@ -11,6 +11,7 @@ const PATH:=[Vector3(-4.43,0,4.15),Vector3(-4.51,0,1.85),Vector3(-4.49,0,.65),
 const TRUST:={"e61_welcome":1,"e61_health":2,"e61_address":-1}
 const Threshold=preload("res://scripts/session/Threshold.gd")
 var session:Threshold
+var dream_controls:={"speed":1.,"fog":1.,"light":1.,"density":1.,"paused":false}
 var phase:=Phase.WAITING_FOR_VISITOR
 var trust:=0
 var choice:=""
@@ -65,6 +66,15 @@ func _ready()->void:
 			panel._button("e61_"+key,debug_action.bind(key))
 		panel.controls=null
 		panel._label(panel._line(),"e61_preview")
+		panel.section=panel.category.item_count
+		panel.category.add_item("dream_section")
+		for pair in [["begin","repeat"],["skip","dissolve"],["petals","keys"],["scale","stop"],["return","reset"]]:
+			panel.controls=panel._line()
+			for action:String in pair:
+				panel._button("dream_"+action,_dream_action.bind(action))
+		panel.controls=null
+		for key:String in ["speed","fog","light","density"]:
+			panel._range("dream_"+key,.2 if key=="speed" else 0.,2.,.05,1.,_dream_value.bind(key))
 		panel.section=-1
 		panel._filter(panel.category.selected)
 
@@ -352,6 +362,7 @@ func _end_session()->void:
 	if not session: return
 	session.finish()
 	session=null
+	dream_controls.paused=false
 	conversation.prompt_text="e63_retry"
 	conversation.can_interact=true
 
@@ -445,6 +456,43 @@ func restore(raw:Variant)->void:
 			conversation.prompt_text="e63_retry"
 			if data.get("hall",false)==true: _begin_session(true)
 	if phase>=Phase.SEATED: rig.animate(0.,0.,1.-smoothstep(0.,1.34,pause),0.)
+
+func _dream_value(value:float,key:String)->void:
+	dream_controls[key]=value
+	if session: session.configure()
+
+func _dream_action(key:String)->void:
+	if story.modal: return
+	if key in ["return","reset"]:
+		if preview: debug_action("reset")
+		elif session: _end_session()
+		dream_controls.paused=false
+		if key=="reset":
+			for option:String in ["speed","fog","light","density"]:
+				panel.find_child("dream_"+option,true,false).value=1.
+		if panel.visible: panel.close_panel()
+		return
+	if key=="stop":
+		dream_controls.paused=not dream_controls.paused
+		if session: session.configure()
+		return
+	dream_controls.paused=false
+	# Never overwrite a live visit for a developer audition.
+	if not session or not session.ready_to_walk or key not in ["keys","scale"]:
+		if session and not preview: return
+		debug_action("vision")
+		if not session: return
+		if key in ["skip","keys","scale"]:
+			session._cross()
+			session._release()
+		elif key in ["dissolve","petals"]:
+			session.elapsed=6.95 if key=="dissolve" else 9.2
+	if panel.visible: panel.close_panel()
+	session.configure()
+	if key=="scale": session.hall.piano.audition()
+	if key=="keys":
+		session.hall.piano.audition(5,10)
+		player.get_node("Head").rotation.x=-.67
 
 func debug_action(key:String)->void:
 	if story.modal: return

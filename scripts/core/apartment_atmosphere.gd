@@ -7,6 +7,7 @@ var _was_visible: bool
 var _clocks: Array[Node] = []
 var _windows: Array[MeshInstance3D] = []
 var freeze_clocks: bool = false
+var clock_speed := 1.0
 var _elapsed: float = 0.0
 var _next_light: float = 3.0
 var _occlusion: bool
@@ -93,11 +94,12 @@ func _motion(mesh: MeshInstance3D, mode: int, tint: Color, strength: float = 0.0
 
 
 func _process(delta: float) -> void:
-	_elapsed += delta
+	var clock_delta := 0. if freeze_clocks else delta*clock_speed
+	_elapsed += clock_delta
 	# All four dials share a 19:48 start. Pendulums keep real seconds.
 	var seconds: float = 71280.0 + _elapsed * 12.0
 	if not freeze_clocks:
-		if int(_elapsed) != int(_elapsed - delta):
+		if int(_elapsed) != int(_elapsed - clock_delta):
 			_wall_tick.pitch_scale = 1.24 if int(_elapsed) % 2 else 1.12
 			_wall_tick.play()
 		$Minute.rotation.z = -TAU * fmod(seconds, 3600.0) / 3600.0

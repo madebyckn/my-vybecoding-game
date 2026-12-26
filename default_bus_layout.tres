@@ -12,6 +12,13 @@ wet = 0.13
 pan_pullout = 1.08
 time_pullout_ms = 4.0
 
+[sub_resource type="AudioEffectReverb" id="Nave"]
+room_size = 0.91
+damping = 0.58
+predelay_msec = 48.0
+wet = 0.31
+dry = 0.88
+
 [resource]
 bus/1/name = &"Ambience"
 bus/1/solo = false
@@ -52,3 +59,9 @@ bus/6/effect/1/effect = SubResource("Room")
 bus/6/effect/1/enabled = true
 bus/6/effect/2/effect = SubResource("Width")
 bus/6/effect/2/enabled = true
+bus/7/name = &"DreamPiano"
+bus/7/send = &"Master"
+bus/7/effect/0/effect = SubResource("Nave")
+bus/7/effect/0/enabled = true
+bus/8/name = &"DreamAir"
+bus/8/send = &"Master"
