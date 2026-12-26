@@ -1517,3 +1517,84 @@ msgstr "Завершить просмотр и восстановить эпиз
 
 msgid "e61_preview"
 msgstr "Предпросмотр · сброс вернёт прежний ход событий"
+
+msgid "ART_CATEGORY"
+msgstr "Художественная обработка"
+
+msgid "ART_PRESET_0"
+msgstr "Оригинал"
+
+msgid "ART_PRESET_1"
+msgstr "Лёгкая стилизация"
+
+msgid "ART_PRESET_2"
+msgstr "Старая сказка"
+
+msgid "ART_PRESET_3"
+msgstr "Ретро"
+
+msgid "ART_PRESET_4"
+msgstr "Распад"
+
+msgid "ART_CUSTOM"
+msgstr "Свои настройки"
+
+msgid "ART_GAIN"
+msgstr "Общая интенсивность"
+
+msgid "ART_POSTER"
+msgstr "Постеризация"
+
+msgid "ART_LEVELS"
+msgstr "Количество оттенков"
+
+msgid "ART_PIXELS"
+msgstr "Пикселизация"
+
+msgid "ART_BLOCK_SIZE"
+msgstr "Размер пикселя"
+
+msgid "ART_RETRO"
+msgstr "Эффект ретро-игры"
+
+msgid "ART_DITHER"
+msgstr "Дизеринг"
+
+msgid "ART_MATRIX_SIZE"
+msgstr "Размер матрицы"
+
+msgid "ART_GRAIN"
+msgstr "Плёночное зерно"
+
+msgid "ART_CONTRAST"
+msgstr "Контрастность"
+
+msgid "ART_SATURATION"
+msgstr "Насыщенность"
+
+msgid "ART_WARMTH"
+msgstr "Температура цвета"
+
+msgid "ART_SANITY"
+msgstr "Влияние рассудка"
+
+msgid "ART_RESET"
+msgstr "Сбросить"
+
+msgid "ART_SAVE"
+msgstr "Сохранить"
+
+msgid "ART_LOAD"
+msgstr "Загрузить"
+
+msgid "ART_COMPARE"
+msgstr "Удерживайте для сравнения с оригиналом"
+
+msgid "ART_SAVED"
+msgstr "Настройки сохранены"
+
+msgid "ART_LOADED"
+msgstr "Настройки загружены"
+
+msgid "ART_ERROR"
+msgstr "Проверьте файл настроек"

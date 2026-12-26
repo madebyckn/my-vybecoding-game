@@ -91,7 +91,10 @@ var is_in_dialogue: bool = false
 var is_player_input_locked: bool = false
 
 
+var art := preload("res://scripts/core/ArtDirection.gd").new()
+
 func _ready() -> void:
+	add_child(art)
 	load_meta()
 
 

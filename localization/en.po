@@ -1517,3 +1517,84 @@ msgstr "End preview and restore episode"
 
 msgid "e61_preview"
 msgstr "Preview · reset restores the original episode"
+
+msgid "ART_CATEGORY"
+msgstr "Art direction"
+
+msgid "ART_PRESET_0"
+msgstr "Original"
+
+msgid "ART_PRESET_1"
+msgstr "Light stylization"
+
+msgid "ART_PRESET_2"
+msgstr "Old Storybook"
+
+msgid "ART_PRESET_3"
+msgstr "Retro"
+
+msgid "ART_PRESET_4"
+msgstr "Disintegration"
+
+msgid "ART_CUSTOM"
+msgstr "Custom settings"
+
+msgid "ART_GAIN"
+msgstr "Overall intensity"
+
+msgid "ART_POSTER"
+msgstr "Posterization"
+
+msgid "ART_LEVELS"
+msgstr "Color levels"
+
+msgid "ART_PIXELS"
+msgstr "Pixelation"
+
+msgid "ART_BLOCK_SIZE"
+msgstr "Pixel size"
+
+msgid "ART_RETRO"
+msgstr "Retro game"
+
+msgid "ART_DITHER"
+msgstr "Dithering"
+
+msgid "ART_MATRIX_SIZE"
+msgstr "Matrix size"
+
+msgid "ART_GRAIN"
+msgstr "Film grain"
+
+msgid "ART_CONTRAST"
+msgstr "Contrast"
+
+msgid "ART_SATURATION"
+msgstr "Saturation"
+
+msgid "ART_WARMTH"
+msgstr "Color temperature"
+
+msgid "ART_SANITY"
+msgstr "Sanity influence"
+
+msgid "ART_RESET"
+msgstr "Reset"
+
+msgid "ART_SAVE"
+msgstr "Save"
+
+msgid "ART_LOAD"
+msgstr "Load"
+
+msgid "ART_COMPARE"
+msgstr "Hold to compare with original"
+
+msgid "ART_SAVED"
+msgstr "Settings saved"
+
+msgid "ART_LOADED"
+msgstr "Settings loaded"
+
+msgid "ART_ERROR"
+msgstr "Check the settings file"

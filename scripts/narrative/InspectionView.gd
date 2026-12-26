@@ -35,6 +35,10 @@ func _ready() -> void:
 	var mat:=ShaderMaterial.new()
 	mat.shader=preload("res://shaders/inspection.gdshader")
 	shade.material=mat
+	# Refresh the screen texture after perception so blur keeps the styled world.
+	var backdrop := BackBufferCopy.new()
+	backdrop.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(backdrop)
 	put(shade,Rect2(0,0,1280,720))
 	viewport.size=Vector2i(1400,1180)
 	viewport.own_world_3d=true
@@ -60,6 +64,7 @@ func _ready() -> void:
 		lamp.light_angular_distance=5.
 		lamp.light_specular=.65
 	surface.texture=viewport.get_texture()
+	surface.material=GameState.art.item
 	surface.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	put(surface,Rect2(42,56,700,590))
 	put(dial,Rect2(0,0,1280,720))

@@ -14,8 +14,7 @@ var player: FirstPersonPlayer
 var camera: Camera3D
 var original: Environment
 var env: Environment
-var screen: ColorRect
-var lens := ShaderMaterial.new()
+var lens: ShaderMaterial
 var wear: Array[DeteriorationMaterial] = []
 var surfaces: Dictionary[GeometryInstance3D, int] = {}
 var prints: Dictionary[MeshInstance3D, ShaderMaterial] = {}
@@ -37,16 +36,8 @@ func _init(apartment: Node3D) -> void:
 	camera = player.get_node("Head/Camera3D")
 	original = home.get_node("Twilight").environment
 	env = original.duplicate() as Environment
-	var layer := CanvasLayer.new()
-	layer.layer = 4
-	home.add_child(layer)
-	screen = ColorRect.new()
-	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(screen)
-	lens.shader = preload("res://shaders/perception.gdshader")
-	screen.material = lens
-	screen.hide()
+	lens = GameState.art.world
+	home.tree_exiting.connect(GameState.art.set_disturbed.bind(false), CONNECT_ONE_SHOT)
 	for kind: int in 6:
 		wear.append(DeteriorationMaterial.new(kind))
 	for child: Node in home.get_children():
@@ -112,7 +103,7 @@ func apply(level: float, amounts: Vector4) -> void:
 	city.apply(loss*exterior_gain,env,original,low_motion)
 	var cold: float = smoothstep(1.0, 5.0, level)
 	strength = amounts.w
-	screen.visible = enabled
+	GameState.art.set_disturbed(enabled)
 	lens.set_shader_parameter("loss", loss)
 	env.ambient_light_energy = original.ambient_light_energy * (1.0 - cold * 0.56)
 	env.ambient_light_color = original.ambient_light_color.lerp(Color("526594"), cold * 0.72)
@@ -145,7 +136,7 @@ func refresh() -> void:
 func perceive(time: float, delta: float) -> void:
 	architecture.tick(delta,camera.global_position)
 	city.tick(delta)
-	if not screen.visible:
+	if not last_enabled:
 		return
 	var pos: Vector3 = camera.global_position
 	var corridor: float = (1. - smoothstep(.72,1.27,absf(pos.z))) * smoothstep(.6,.96,absf(camera.global_basis.z.x))

@@ -29,6 +29,11 @@ var previous_mouse: Input.MouseMode
 var previous_input: bool
 var previous_physics: bool
 var category := OptionButton.new()
+var art_editor := preload("res://scripts/horror/ArtEditor.gd").new()
+var art_section := -1
+var standard_rows: Array[Control] = []
+var panel := PanelContainer.new()
+var scroll := ScrollContainer.new()
 var search := LineEdit.new()
 var description: Label
 var count: Label
@@ -53,7 +58,6 @@ func _ready() -> void:
 	logic = get_parent()
 	layer = 60
 	hide()
-	var panel := PanelContainer.new()
 	add_child(panel)
 	panel.position = Vector2(12,12)
 	var style := StyleBoxFlat.new()
@@ -66,7 +70,6 @@ func _ready() -> void:
 	theme.default_font = preload("res://assets/fonts/Serif.ttf")
 	theme.default_font_size = 16
 	panel.theme = theme
-	var scroll := ScrollContainer.new()
 	panel.add_child(scroll)
 	scroll.custom_minimum_size = Vector2(508, minf(632.,get_viewport().get_visible_rect().size.y-60.))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -146,6 +149,11 @@ func _ready() -> void:
 	_button("NORMAL41",func() -> void:
 		logic.restore()
 		status.text = "CLEARED")
+	for row: Control in page.get_children():
+		if row != category and not sections.has(row) and row not in event_controls:
+			standard_rows.append(row)
+	# OfficeStory registers fixed legacy sections during the same ready cycle.
+	_add_art.call_deferred()
 	logic.controls_changed.connect(sync)
 	logic.reset_debug_overrides.connect(_reset_overrides)
 	EventBus.reality_event_started.connect(_started)
@@ -153,6 +161,14 @@ func _ready() -> void:
 	_filter(0)
 	sync()
 	_log()
+
+
+func _add_art() -> void:
+	art_section = category.item_count
+	category.add_item("ART_CATEGORY")
+	page.add_child(art_editor)
+	sections[art_editor] = art_section
+	art_editor.hide()
 
 
 func _build_ceiling() -> void:
@@ -316,6 +332,11 @@ func _line() -> HBoxContainer:
 
 
 func _filter(index: int) -> void:
+	for row in standard_rows:
+		row.visible = index != art_section
+	scroll.custom_minimum_size.x = 416 if index == art_section else 508
+	scroll.scroll_vertical = 0
+	panel.reset_size.call_deferred()
 	search.clear()
 	for row: Control in sections:
 		row.visible=sections[row]==index
@@ -468,6 +489,7 @@ func _input(event: InputEvent) -> void:
 
 
 func close_panel() -> void:
+	GameState.art.compare(false)
 	var player: FirstPersonPlayer = logic.state.player
 	hide()
 	player.set_process_unhandled_input(previous_input)
