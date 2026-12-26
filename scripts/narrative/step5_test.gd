@@ -90,6 +90,9 @@ func _ready() -> void:
 			if story.speech.answers.size()==2:
 				story.speech.answers[1].pressed.emit()
 				await key(KEY_SPACE)
+				check(story.speech.subtitle.text==tr("s5_verify"),"Selected reply")
+				await key(KEY_E)
+				await key(KEY_SPACE)
 				check(story.speech.subtitle.text==tr("s5_compare"),"Watch branch")
 		await key(KEY_E)
 		await key(KEY_ESCAPE)
@@ -118,7 +121,7 @@ func _ready() -> void:
 	check(not OfficeStory.Slots.load_slot(slot,story) and story.serialize()==data,"Invalid checkpoint")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(slot))
 	var lines:=preload("res://resources/dialogue/office.tres")
-	check(lines.voices.size()==40,"Dialogue coverage")
+	check(lines.voices.size()==48,"Dialogue coverage")
 	for stream: AudioStream in lines.voices.values():
 		check(stream!=null and stream.get_length()>.5,"Voice asset")
 	await key(KEY_J)

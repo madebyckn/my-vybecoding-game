@@ -127,7 +127,7 @@ func _process(delta: float) -> void:
 func _choose(response: DialogueResponse) -> void:
 	if waiting or closed or archive.visible: return
 	response_chosen.emit(response.text)
-	transcript.append("◇\t"+response.text)
+	# Each branch starts with the selected line, recorded once by _read.
 	_read(response.next_id)
 
 func handle(event: InputEventKey) -> void:

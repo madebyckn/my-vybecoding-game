@@ -43,9 +43,26 @@
 [ext_resource type="AudioStream" path="res://assets/audio/story/e62_second.ogg" id="e62_second"]
 [ext_resource type="AudioStream" path="res://assets/audio/story/e62_third.ogg" id="e62_third"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_welcome.ogg" id="e61_welcome"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_health.ogg" id="e61_health"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e61_address.ogg" id="e61_address"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_listen.ogg" id="e62_listen"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_room.ogg" id="e62_room"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_doubt.ogg" id="e62_doubt"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_gift.ogg" id="e62_gift"]
+[ext_resource type="AudioStream" path="res://assets/audio/story/e62_pincheck.ogg" id="e62_pincheck"]
+
 [resource]
 script = ExtResource("1")
 voices = Dictionary[String, AudioStream]({
+"e61_welcome": ExtResource("e61_welcome"),
+"e61_health": ExtResource("e61_health"),
+"e61_address": ExtResource("e61_address"),
+"e62_listen": ExtResource("e62_listen"),
+"e62_room": ExtResource("e62_room"),
+"e62_doubt": ExtResource("e62_doubt"),
+"e62_gift": ExtResource("e62_gift"),
+"e62_pincheck": ExtResource("e62_pincheck"),
 "e61_doctor": ExtResource("e61_doctor"),
 "e61_early": ExtResource("e61_early"),
 "e61_thanks": ExtResource("e61_thanks"),

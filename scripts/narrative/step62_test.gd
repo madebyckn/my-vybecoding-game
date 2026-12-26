@@ -43,9 +43,14 @@ func _ready()->void:
 			if story.speech.answers.is_empty():
 				await advance()
 			else:
-				story.speech.answers[route if count==0 else route%2].pressed.emit()
+				var index:int=route if count==0 else route%2
+				var id:String=["e62_listen","e62_room","e62_doubt"][index] if count==0 else ["e62_gift","e62_pincheck"][index]
+				story.speech.answers[index].pressed.emit()
 				count+=1
 				await tick(.25)
+				check(story.speech.line.character=="s5_andrey" and story.speech.line.text==id,"Selected reply")
+				check(story.speech.voice.stream==story.speech.source.voices[id],"Reply audio")
+				check(story.history.count("s5_andrey\t"+id)>=1 and not story.history.has("◇\t"+id),"Reply transcript")
 		check(count==2 and visit.consulted and not story.modal,"Completion")
 		var expected:int=baseline+[2,0,0][route]
 		check(visit.trust==expected,"Trust")

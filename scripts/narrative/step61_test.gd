@@ -53,6 +53,11 @@ func talk(index:int)->void:
 	if index==0: await shot("conversation",Vector3(.11,1.58,-1.97),1.27,52.)
 	story.speech.answers[index].pressed.emit()
 	await tick(.27)
+	var id:String=["e61_welcome","e61_health","e61_address"][index]
+	check(story.speech.line.character=="s5_andrey" and story.speech.line.text==id,"Selected reply")
+	check(story.speech.voice.stream==story.speech.source.voices[id],"Reply audio")
+	await advance()
+	if story.speech.line.text==id: await advance()
 	check(story.speech.line.text==["e61_thanks","e61_stairs","e61_referral"][index],"Reaction")
 	await advance()
 	if story.speech: await advance()
