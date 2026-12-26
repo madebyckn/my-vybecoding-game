@@ -66,7 +66,13 @@ func checkpoint()->void:
 	check(find_children("Visitor","CharacterBody3D",false,false).size()==1,"Unique actor")
 
 func _ready()->void:
+	_setup_apartment()
+	await _run_arrival()
+
+func _setup_apartment()->void:
 	super._ready()
+
+func _run_arrival()->void:
 	await get_tree().physics_frame
 	story=$OfficeStory
 	visit=story.get_node("Arrival")

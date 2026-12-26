@@ -36,7 +36,7 @@ func _ready()->void:
 	TranslationServer.set_locale("ru")
 	var data:=story.serialize()
 	var initial:=GameState.apartment_stage
-	press(KEY_F3)
+	d.panel.open_panel()
 	for i in d.panel.category.item_count:
 		if d.panel.category.get_item_text(i)=="D57_title": d.panel.category.select(i)
 	d.panel.category.item_selected.emit(d.panel.category.selected)

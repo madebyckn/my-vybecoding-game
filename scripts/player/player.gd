@@ -106,6 +106,8 @@ func _find_target() -> Interactable3D:
 	if hit == null:
 		return null
 	var target: Interactable3D = hit as Interactable3D
+	if hit is CharacterBody3D:
+		target=hit.get_node_or_null("Consultation") as Interactable3D
 	if target == null:
 		target = hit.get_parent() as Interactable3D
 	return target if target != null and target.can_interact else null

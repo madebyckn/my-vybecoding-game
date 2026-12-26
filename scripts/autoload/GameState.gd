@@ -189,3 +189,10 @@ func load_meta() -> void:
 	var best: Variant = data.get_value("endless", "best_streak", 0)
 	endless_unlocked = unlocked is bool and unlocked
 	endless_best_streak = best if best is int else 0
+
+# Local debug convenience only. Never serialized.
+var debug_pin:String:
+	get:
+		if debug_pin.is_empty():
+			debug_pin="%06d" % (Crypto.new().generate_random_bytes(4).decode_u32(0)%1000000)
+		return debug_pin

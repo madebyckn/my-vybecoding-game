@@ -8,6 +8,7 @@ const OPTIONS: String = "user://preferences.cfg"
 var panel: ColorRect
 var page: VBoxContainer
 var title: Label
+var art_open:=false
 var in_settings: bool = false
 
 
@@ -45,10 +46,14 @@ func _ready() -> void:
 
 
 func _menu(settings: bool) -> void:
+	art_open=false
+	title.add_theme_font_size_override("font_size",36)
+	panel.color=Color("100f12dc")
+	page.get_parent().set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	in_settings = settings
 	while page.get_child_count() > 2:
 		page.get_child(2).free()
-	title.text = "UI_LANGUAGE" if settings else "UI_PAUSE"
+	title.text = "UI_SETTINGS" if settings else "UI_PAUSE"
 	if settings:
 		_button("Русский", _select.bind("ru"))
 		_button("English", _select.bind("en"))
@@ -64,6 +69,7 @@ func _menu(settings: bool) -> void:
 		flicker.add_theme_font_override("font", FONT)
 		flicker.toggled.connect(_flicker)
 		page.add_child(flicker)
+		_button("ART_CATEGORY",_art)
 		_button("UI_BACK", _menu.bind(false))
 	else:
 		_button("UI_RESUME", _pause.bind(false))
@@ -75,6 +81,30 @@ func _menu(settings: bool) -> void:
 		hint.add_theme_font_override("font", FONT)
 		hint.text = "UI_KEYS"
 
+
+func _art()->void:
+	art_open=true
+	while page.get_child_count()>2: page.get_child(2).free()
+	title.text="ART_CATEGORY"
+	panel.color=Color.TRANSPARENT
+	var center:Control=page.get_parent()
+	center.anchor_right=0.
+	center.offset_left=14.
+	center.offset_right=484.
+	title.add_theme_font_size_override("font_size",29)
+	var frame:=PanelContainer.new()
+	page.add_child(frame)
+	var scroll:=ScrollContainer.new()
+	scroll.custom_minimum_size=Vector2(450,clampf(get_viewport().get_visible_rect().size.y-175.,120.,590.))
+	var bg:=StyleBoxFlat.new()
+	bg.bg_color=Color("171419f2")
+	bg.set_content_margin_all(8)
+	frame.add_theme_stylebox_override("panel",bg)
+	frame.add_child(scroll)
+	var editor:=preload("res://scripts/horror/ArtEditor.gd").new()
+	editor.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scroll.add_child(editor)
+	_button("UI_BACK",_menu.bind(true))
 
 func _button(key: String, action: Callable) -> void:
 	var button: Button = Button.new()
@@ -120,7 +150,9 @@ func _select(locale: String) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
-		if panel.visible and in_settings:
+		if panel.visible and art_open:
+			_menu(true)
+		elif panel.visible and in_settings:
 			_menu(false)
 		else:
 			_pause(not panel.visible)

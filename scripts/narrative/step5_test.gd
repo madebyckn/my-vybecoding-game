@@ -128,7 +128,7 @@ func _ready() -> void:
 		await key(KEY_J)
 	else: check(false,"Journal failed to open")
 	if story.panel:
-		await key(KEY_F3)
+		story.panel.open_panel()
 		story.panel.find_child("s5_replay",true,false).pressed.emit()
 		await key(KEY_ESCAPE)
 		check(story.panel.visible and data==story.serialize(),"F3 preview")

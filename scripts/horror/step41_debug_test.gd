@@ -42,7 +42,14 @@ func _ready() -> void:
 	key.pressed = true
 	Input.parse_input_event(key)
 	await get_tree().create_timer(.15).timeout
+	_check(not panel.visible and panel.gate.visible,"PIN required")
+	panel.pin.text="x"
+	panel._submit()
+	_check(not panel.visible,"Wrong PIN")
+	panel.pin.text=GameState.debug_pin
+	panel._submit()
 	_check(panel.visible,"F3")
+	await get_tree().create_timer(.15).timeout
 	await _click("PAUSE41")
 	_check(not manager.automatic,"Pause automatic events")
 	var snapshot: Dictionary[MeshInstance3D,Array] = {}

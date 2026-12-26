@@ -46,7 +46,7 @@ func _ready()->void:
 	var sanity:=GameState.sanity
 	var skip:CheckBox=director.panel.find_child("D571_delay",true,false)
 	var always:CheckBox=director.panel.find_child("D571_force",true,false)
-	press(KEY_F3)
+	director.panel.open_panel()
 	for i in director.panel.category.item_count:
 		if director.panel.category.get_item_text(i)=="D57_title": director.panel.category.select(i)
 	director.panel.category.item_selected.emit(director.panel.category.selected)

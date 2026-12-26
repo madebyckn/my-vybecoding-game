@@ -1598,3 +1598,99 @@ msgstr "Settings loaded"
 
 msgid "ART_ERROR"
 msgstr "Check the settings file"
+
+msgid "e62_admin"
+msgstr "Developer panel"
+
+msgid "e62_pin"
+msgstr "PIN from Godot console"
+
+msgid "e62_wrong"
+msgstr "Incorrect PIN. Try again"
+
+msgid "e62_talk"
+msgstr "Begin consultation"
+
+msgid "e62_done"
+msgstr "Elena is ready for the session."
+
+msgid "e62_warm"
+msgstr "When you asked how I was at the door, I nearly cried."
+
+msgid "e62_time"
+msgstr "Take your time. I’m listening."
+
+msgid "e62_wary"
+msgstr "Do you still want to know who gave me your address?"
+
+msgid "e62_safe"
+msgstr "That can wait. What brings you here?"
+
+msgid "e62_secret"
+msgstr "Please don’t write down my name."
+
+msgid "e62_night"
+msgstr "For three nights I’ve slept on a trunk in the hall. It’s quieter there."
+
+msgid "e62_noise"
+msgstr "What keeps you awake?"
+
+msgid "e62_keys"
+msgstr "The piano. At two someone plays one note. Then two more."
+
+msgid "e62_first"
+msgstr "Watch her hand, Andrey. She’s counting."
+
+msgid "e62_listen"
+msgstr "Can you hum those three notes?"
+
+msgid "e62_tune"
+msgstr "I’ve tried. As soon as I start, someone finishes the tune for me."
+
+msgid "e62_room"
+msgstr "Who else lives in the flat?"
+
+msgid "e62_alone"
+msgstr "I used to live with my sister. Now I live alone."
+
+msgid "e62_doubt"
+msgstr "Could it be one of your neighbours?"
+
+msgid "e62_gone"
+msgstr "I thought so too. Then I learnt the house next door was empty."
+
+msgid "e62_lock"
+msgstr "Have you tried locking the lid?"
+
+msgid "e62_sold"
+msgstr "Doctor, I sold the piano in the spring."
+
+msgid "e62_second"
+msgstr "Let the silence stand. She hasn’t finished."
+
+msgid "e62_brooch"
+msgstr "Yesterday I held my brooch in my fist. The pin trembled three times."
+
+msgid "e62_gift"
+msgstr "Who gave you the brooch?"
+
+msgid "e62_sister"
+msgstr "My sister. I used to sit beside her and turn the pages."
+
+msgid "e62_rest"
+msgstr "There was a three-beat rest. I always turned too soon."
+
+msgid "e62_pincheck"
+msgstr "May I see the clasp?"
+
+msgid "e62_keep"
+msgstr "You may look, but I won’t take it off. I lose count without it."
+
+msgid "e62_third"
+msgstr "Three notes. Three strings. Now you know what to look for."
+
+msgid "e62_offer"
+msgstr "Shall we try together? Tell me if you want to stop."
+
+msgid "e62_yes"
+msgstr "All right. Only please… wait for the third one this time."

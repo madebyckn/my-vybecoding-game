@@ -12,6 +12,10 @@ const TRUST:={"e61_welcome":1,"e61_health":2,"e61_address":-1}
 var phase:=Phase.WAITING_FOR_VISITOR
 var trust:=0
 var choice:=""
+var consulted:=false
+var answers:Array[String]=[]
+var pending:Array[String]=[]
+var conversation:Interactable3D
 var countdown:=38.
 var beats:=0
 var waypoint:=0
@@ -79,6 +83,13 @@ func _spawn()->void:
 	actor.position=OUTSIDE
 	actor.rotation.y=PI
 	home.add_child(actor)
+	conversation=Interactable3D.new()
+	conversation.name="Consultation"
+	conversation.target_id="elena_consultation"
+	conversation.prompt_text="e62_talk"
+	conversation.can_interact=false
+	actor.add_child(conversation)
+	conversation.interacted.connect(_consult)
 	actor.add_collision_exception_with(landing.get_node("Threshold"))
 	var shape:=CollisionShape3D.new()
 	var hull:=CapsuleShape3D.new()
@@ -197,6 +208,7 @@ func _physics_process(delta:float)->void:
 			Phase.SEATED:
 				if pause<=0.:
 					phase=Phase.READY_FOR_CONSULTATION
+					conversation.can_interact=true
 					_quiet(false)
 					_checkpoint()
 	var distance:=actor.position.distance_to(before)
@@ -208,7 +220,7 @@ func _physics_process(delta:float)->void:
 	if phase>=Phase.SEATED:
 		seated=1.-smoothstep(0.,1.34,pause)
 		actor.position=stand.lerp(seat,smoothstep(0.,.85,seated))
-	rig.speaking=phase==Phase.INTRODUCTION and story.speech!=null and story.speech.line!=null and story.speech.line.character=="e61_name" and story.speech.subtitle.visible_characters<story.speech.subtitle.text.length()
+	rig.speaking=phase in [Phase.INTRODUCTION,Phase.READY_FOR_CONSULTATION] and story.speech!=null and story.speech.line!=null and story.speech.line.character=="e61_name" and story.speech.subtitle.visible_characters<story.speech.subtitle.text.length()
 	rig.response=choice
 	rig.animate(delta,distance if phase<Phase.SEATED else 0.,seated,angle)
 
@@ -300,11 +312,34 @@ func _walk(delta:float)->void:
 		var floor_type:="felt" if actor.position.z< -2.8 else "oak"
 		Flat.play(actor,House.FLOORS[floor_type].pick_random(),-14.,1.04)
 
+const REPLIES:={"e62_listen":1,"e62_room":0,"e62_doubt":-1,"e62_gift":1,"e62_pincheck":0}
+
+func _consult(_who:Node)->void:
+	if phase!=Phase.READY_FOR_CONSULTATION or consulted or not story._begin(preview): return
+	pending.clear()
+	_quiet(true)
+	story._talk("elena_open" if trust>=2 else ("elena_wary" if trust<0 else "strings"))
+	story.speech.response_chosen.connect(_record)
+	story.speech.finished.connect(_finish_consultation)
+
+func _record(id:String)->void:
+	if REPLIES.has(id): pending.append(id)
+
+func _finish_consultation(completed:bool)->void:
+	_quiet(false)
+	if not completed: return
+	answers.assign(pending)
+	for id in answers: trust+=REPLIES[id]
+	consulted=true
+	conversation.can_interact=false
+	story._notify("e62_done")
+	_checkpoint()
+
 func snapshot()->Dictionary:
 	if preview: return previous.duplicate(true)
 	var data:={"phase":int(phase),"timer":countdown,"beats":beats,"choice":choice,
 		"study":study._open,"open":door._open,"closing":closing,"auto":auto_intro,
-		"waypoint":waypoint,"pause":pause}
+		"consulted":consulted,"answers":answers.duplicate(),"waypoint":waypoint,"pause":pause}
 	if actor:
 		data["x"]=actor.position.x
 		data["z"]=actor.position.z
@@ -328,6 +363,8 @@ func _clear()->void:
 	phase=Phase.WAITING_FOR_VISITOR
 	choice=""
 	trust=0
+	consulted=false
+	answers.clear()
 	pause=0.
 	beats=0
 	walked=0.
@@ -365,7 +402,15 @@ func restore(raw:Variant)->void:
 	door.is_locked=phase>Phase.ENTERING and not opened
 	door.can_interact=not opened or phase==Phase.DOOR_OPENED
 	door.restore_pose(opened)
-	if phase==Phase.READY_FOR_CONSULTATION: _quiet(false)
+	if phase==Phase.READY_FOR_CONSULTATION:
+		_quiet(false)
+		consulted=data.get("consulted",false)==true
+		if consulted and data.get("answers") is Array:
+			for id in data.answers:
+				if REPLIES.has(id) and answers.size()<2:
+					answers.append(id)
+					trust+=REPLIES[id]
+		conversation.can_interact=not consulted
 	if phase>=Phase.SEATED: rig.animate(0.,0.,1.-smoothstep(0.,1.34,pause),0.)
 
 func debug_action(key:String)->void:
@@ -394,4 +439,5 @@ func debug_action(key:String)->void:
 		actor.position=seat
 		actor.rotation.y=chair.rotation.y
 		phase=Phase.READY_FOR_CONSULTATION
+		conversation.can_interact=true
 		rig.animate(0.,0.,1.,0.)

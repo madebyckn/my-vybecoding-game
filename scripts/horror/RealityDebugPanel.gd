@@ -54,6 +54,50 @@ const CATEGORIES := {
 }
 
 
+var unlocked:=false
+var gate:AcceptDialog
+var pin:LineEdit
+var saved_mouse:int
+
+func _request_access()->void:
+	if unlocked:
+		open_panel()
+		return
+	if gate and gate.visible: return
+	if not gate:
+		gate=AcceptDialog.new()
+		add_child(gate)
+		gate.title="e62_admin"
+		gate.dialog_hide_on_ok=false
+		pin=LineEdit.new()
+		pin.secret=true
+		pin.max_length=6
+		pin.placeholder_text="e62_pin"
+		gate.add_child(pin)
+		gate.register_text_enter(pin)
+		gate.confirmed.connect(_submit)
+		gate.canceled.connect(_cancel_access)
+		print("F3 PIN ",GameState.debug_pin)
+	saved_mouse=Input.mouse_mode
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	gate.popup_centered(Vector2i(360,115))
+	pin.grab_focus()
+
+func _cancel_access()->void:
+	pin.clear()
+	gate.hide()
+	Input.mouse_mode=saved_mouse as Input.MouseMode
+
+func _submit()->void:
+	if pin.text!=GameState.debug_pin:
+		pin.clear()
+		pin.placeholder_text="e62_wrong"
+		pin.grab_focus()
+		return
+	unlocked=true
+	_cancel_access()
+	open_panel()
+
 func _ready() -> void:
 	logic = get_parent()
 	layer = 60
@@ -485,7 +529,7 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if visible: close_panel()
-	else: open_panel()
+	elif not GameState.is_player_input_locked and not get_tree().paused: _request_access()
 
 
 func close_panel() -> void:
@@ -506,5 +550,6 @@ func open_panel() -> void:
 	player.set_physics_process(false)
 	player._update_interaction(0.,false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if art_editor.is_node_ready(): art_editor._sync()
 	sync()
 	show()
