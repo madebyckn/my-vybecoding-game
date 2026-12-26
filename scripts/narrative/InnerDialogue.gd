@@ -1,6 +1,7 @@
 class_name InnerDialogue
 extends PaperUI
 signal finished(completed: bool)
+signal response_chosen(id:String)
 const Office=preload("res://resources/dialogue/office.gd")
 var resource: DialogueResource
 var source: Office=preload("res://resources/dialogue/office.tres")
@@ -68,7 +69,7 @@ func _read(key: String) -> void:
 	subtitle.text=tr(line.text)
 	var width:=FONT.get_string_size(subtitle.text,HORIZONTAL_ALIGNMENT_LEFT,-1,24).x
 	var rows:=1 if width<825. else 2
-	var extra:=48 if not line.responses.is_empty() else 0
+	var extra:=144 if line.responses.size()>2 else (48 if not line.responses.is_empty() else 0)
 	subtitle.size.y=34.*rows
 	subtitle.position.y=649.-extra-subtitle.size.y
 	speaker.position.y=subtitle.position.y-34.
@@ -85,6 +86,10 @@ func _read(key: String) -> void:
 	transcript.append(line.character+"\t"+line.text)
 	queue_redraw()
 
+func _answer_rect(i:int)->Rect2:
+	if line.responses.size()>2: return Rect2(221,510+i*48,838,44)
+	return Rect2(221+i*424,606,414,44)
+
 func _draw() -> void:
 	if not line: return
 	var accent:=GOLD if mentor else Color("aec6cf")
@@ -94,9 +99,9 @@ func _draw() -> void:
 	for x in [452.,730.]:
 		draw_line(Vector2(x,panel_top+25),Vector2(x+98,panel_top+25),Color(accent,.6),1.)
 	if not line.responses.is_empty():
-		for x in [221.,645.]:
-			draw_rect(Rect2(x,606,414,44),Color(accent,.10))
-			draw_rect(Rect2(x,606,414,44),Color(accent,.36),false,1.)
+		for x in line.responses.size():
+			draw_rect(_answer_rect(x),Color(accent,.10))
+			draw_rect(_answer_rect(x),Color(accent,.36),false,1.)
 
 func _process(delta: float) -> void:
 	if not line or waiting or closed or archive.visible: return
@@ -112,7 +117,7 @@ func _process(delta: float) -> void:
 		if answers.is_empty():
 			for response: DialogueResponse in line.responses:
 				if not response.is_allowed: continue
-				var rect:=Rect2(221+answers.size()*424,606,414,44)
+				var rect:=_answer_rect(answers.size())
 				var b:=button_at("◇   "+tr(response.text),rect,_choose.bind(response))
 				answers.append(b)
 				hint.text="Tab   "+tr("s5_history")
@@ -121,6 +126,7 @@ func _process(delta: float) -> void:
 
 func _choose(response: DialogueResponse) -> void:
 	if waiting or closed or archive.visible: return
+	response_chosen.emit(response.text)
 	transcript.append("◇\t"+response.text)
 	_read(response.next_id)
 

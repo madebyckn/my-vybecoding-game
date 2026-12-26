@@ -70,6 +70,9 @@ func _ready() -> void:
 	if panel: _debug_menu()
 	add_child(distortions)
 	distortions.setup(self,get_parent().get_node("SanityController"))
+	var arrival:=preload("res://scripts/narrative/ElenaArrival.gd").new()
+	arrival.name="Arrival"
+	add_child(arrival)
 
 func _resize() -> void:
 	var area:=get_viewport().get_visible_rect().size

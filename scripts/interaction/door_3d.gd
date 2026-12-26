@@ -11,6 +11,8 @@ const FlatAudio = preload("res://scripts/core/flat_audio.gd")
 @export var paired_leaf: Door3D
 @export var starts_open: bool = false
 
+var visitor_action:Callable
+var _motion:Tween
 var _closed_y: float
 var _open: bool
 var _moving: bool = false
@@ -30,6 +32,9 @@ func _ready() -> void:
 
 func interact(interactor: Node) -> void:
 	if not can_interact or _moving:
+		return
+	if visitor_action.is_valid():
+		visitor_action.call()
 		return
 	super.interact(interactor)
 	if is_locked:
@@ -58,13 +63,22 @@ func _swing(open: bool, primary: bool = false) -> void:
 	_moving = true
 	_open = open
 	var angle: float = _closed_y + (deg_to_rad(open_angle_deg) if open else 0.0)
+	if _motion: _motion.kill()
 	var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_motion=tween
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "rotation:y", angle, open_duration)
 	if primary and not open:
 		tween.tween_callback(FlatAudio.play.bind(self, FlatAudio.SHUT, -7.0))
 	tween.tween_callback(_finish)
 
+
+func restore_pose(open:bool)->void:
+	if _motion: _motion.kill()
+	if _feedback: _feedback.kill()
+	_open=open
+	rotation.y=_closed_y+(deg_to_rad(open_angle_deg) if open else 0.)
+	_finish()
 
 func _finish() -> void:
 	_moving = false

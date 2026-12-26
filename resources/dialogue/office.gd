@@ -1,6 +1,20 @@
 extends Resource
 ## Dialogue Manager script. Keys resolve in the current locale when displayed.
 const TEXT := """
+~ elena_arrival
+e61_name: e61_doctor
+s5_andrey: e61_confirm
+e61_name: e61_early
+- e61_welcome
+	e61_name: e61_thanks
+	=> END
+- e61_health
+	e61_name: e61_stairs
+	=> END
+- e61_address
+	e61_name: e61_referral
+	=> END
+
 ~ intro
 s5_mentor: s5_small
 s5_andrey: s5_who

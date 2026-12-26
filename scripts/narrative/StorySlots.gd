@@ -7,6 +7,7 @@ static func save_slot(path: String, story: OfficeStory) -> bool:
 	var state: SanityController = story.get_parent().get_node("SanityController")
 	var data := {"version":1, "story":story.serialize(), "reality":state.serialize(),
 		"suspicion":GameState.suspicion}
+	if story.has_node("Arrival"): data.arrival=story.get_node("Arrival").snapshot()
 	var temp := path + ".tmp"
 	var file := FileAccess.open(temp,FileAccess.WRITE)
 	if not file: return false
@@ -45,4 +46,5 @@ static func load_slot(path: String, story: OfficeStory) -> bool:
 	state.deserialize(data.reality)
 	story.deserialize(data.story)
 	GameState.suspicion=data.suspicion
+	if story.has_node("Arrival"): story.get_node("Arrival").restore(data.get("arrival",{}))
 	return true

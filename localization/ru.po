@@ -1454,3 +1454,66 @@ msgstr "Стоп-кадр"
 
 msgid "D571_reset"
 msgstr "Искажение сброшено"
+
+msgid "e61_name"
+msgstr "Елена"
+
+msgid "e61_doctor"
+msgstr "Доктор Воронцов?"
+
+msgid "e61_confirm"
+msgstr "Да. Вы, должно быть, Елена?"
+
+msgid "e61_early"
+msgstr "Простите, я немного раньше. Мне сказали, что вы сможете мне помочь."
+
+msgid "e61_welcome"
+msgstr "Проходите. Я вас ждал."
+
+msgid "e61_health"
+msgstr "Вы хорошо себя чувствуете?"
+
+msgid "e61_address"
+msgstr "Кто дал вам мой адрес?"
+
+msgid "e61_thanks"
+msgstr "Спасибо. Я уж боялась, что придётся ждать на лестнице."
+
+msgid "e61_stairs"
+msgstr "Немного кружится голова. Это от лестницы, должно быть. Можно присесть?"
+
+msgid "e61_referral"
+msgstr "Знакомая моей матери. Она просила не называть её имени. Можно войти?"
+
+msgid "e61_thought"
+msgstr "Уже? До назначенного часа ещё добрых четверть часа."
+
+msgid "e61_talk"
+msgstr "Заговорить с Еленой"
+
+msgid "e61_section"
+msgstr "Первый пациент — Елена"
+
+msgid "e61_start"
+msgstr "Начать приход Елены"
+
+msgid "e61_knock"
+msgstr "Вызвать стук"
+
+msgid "e61_spawn"
+msgstr "Показать Елену за дверью"
+
+msgid "e61_intro"
+msgstr "Начать знакомство"
+
+msgid "e61_walk"
+msgstr "Провести в кабинет"
+
+msgid "e61_seat"
+msgstr "Показать в кресле"
+
+msgid "e61_reset"
+msgstr "Завершить просмотр и восстановить эпизод"
+
+msgid "e61_preview"
+msgstr "Предпросмотр · сброс вернёт прежний ход событий"

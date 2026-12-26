@@ -1454,3 +1454,66 @@ msgstr "Frozen"
 
 msgid "D571_reset"
 msgstr "Distortion reset"
+
+msgid "e61_name"
+msgstr "Elena"
+
+msgid "e61_doctor"
+msgstr "Dr Vorontsov?"
+
+msgid "e61_confirm"
+msgstr "Yes. You must be Elena?"
+
+msgid "e61_early"
+msgstr "Forgive me, I’m a little early. I was told you might be able to help me."
+
+msgid "e61_welcome"
+msgstr "Come in. I’ve been expecting you."
+
+msgid "e61_health"
+msgstr "Are you feeling all right?"
+
+msgid "e61_address"
+msgstr "Who gave you my address?"
+
+msgid "e61_thanks"
+msgstr "Thank you. I was afraid I’d have to wait out on the stairs."
+
+msgid "e61_stairs"
+msgstr "I feel a little faint. It must be the stairs. May I sit down?"
+
+msgid "e61_referral"
+msgstr "A friend of my mother’s. She asked me not to give her name. May I come in?"
+
+msgid "e61_thought"
+msgstr "Already? She’s a good quarter of an hour early."
+
+msgid "e61_talk"
+msgstr "Speak to Elena"
+
+msgid "e61_section"
+msgstr "First patient — Elena"
+
+msgid "e61_start"
+msgstr "Start arrival"
+
+msgid "e61_knock"
+msgstr "Trigger knocking"
+
+msgid "e61_spawn"
+msgstr "Reveal Elena at the entrance"
+
+msgid "e61_intro"
+msgstr "Start introduction"
+
+msgid "e61_walk"
+msgstr "Send to the study"
+
+msgid "e61_seat"
+msgstr "Preview seated"
+
+msgid "e61_reset"
+msgstr "End preview and restore episode"
+
+msgid "e61_preview"
+msgstr "Preview · reset restores the original episode"

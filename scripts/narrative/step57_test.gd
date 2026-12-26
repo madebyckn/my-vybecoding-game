@@ -37,7 +37,8 @@ func _ready()->void:
 	var data:=story.serialize()
 	var initial:=GameState.apartment_stage
 	press(KEY_F3)
-	d.panel.category.select(d.panel.category.item_count-1)
+	for i in d.panel.category.item_count:
+		if d.panel.category.get_item_text(i)=="D57_title": d.panel.category.select(i)
 	d.panel.category.item_selected.emit(d.panel.category.selected)
 	var force:Button=d.panel.find_child("D57_force",true,false)
 	check(force.is_visible_in_tree(),"F3 category")
